@@ -1,0 +1,87 @@
+# Synthetic B2B SaaS world. Every rate is an assumption (see ASSUMPTIONS.md); the scale changes
+# counts only, never rates.
+
+dates:
+  start: 2022-01-01
+  end: 2025-12-31
+  production_start: 2024-01-01
+
+scales:
+  full: 30000
+  pilot: 6000
+  mc: 2000
+  tiny: 600
+
+capacity:
+  per_30000_accounts: 300      # weekly call capacity K at full scale, scaled in proportion
+  connect_rate: 0.85
+  holdout: 0.10
+  explore: 0.05
+  worked_cooldown_weeks: 13    # a called account is not called again for 90 days
+  holdout_lock_weeks: 26       # a holdout account is not called for its 180-day outcome window
+
+market:
+  regions: {Northeast: 0.17, Midwest: 0.21, South: 0.38, West: 0.24}
+  # fit by size class: a mid-market product fits 100 to 4,999 employees best
+  size_fit: {"20-99": -0.3, "100-499": 0.4, "500-999": 0.5, "1000-4999": 0.3, "5000-9999": -0.1, "10000+": -0.4}
+  sector_fit_sd: 1.0
+  fit_weights: {sector: 0.5, size: 0.4, noise: 0.75}
+  contacts_p: {"20-99": 0.15, "100-499": 0.3, "500-999": 0.45, "1000-4999": 0.6, "5000-9999": 0.75, "10000+": 0.85}
+  roles: {decision_maker: 0.2, champion: 0.25, user: 0.4, it: 0.15}
+
+intent:
+  account_mean_mu: -0.6
+  account_mean_sd: 0.5
+  ar_phi: 0.92
+  stationary_sd: 1.0
+  fiscal_bump: 0.6             # intent bump in the 12 weeks before the buyer's fiscal year end
+  fiscal_bump_width_weeks: 6
+  quarter_end_bump: 0.2        # last 2 weeks of each calendar quarter
+
+engagement:                    # weekly Poisson rates per contact: exp(a + b*intent + eta)
+  eta_sd: 0.7
+  visits: [-2.8, 0.8]
+  pricing: [-4.3, 1.2]
+  email_clicks: [-3.1, 0.45]
+  forms: [-5.6, 1.0]
+  webinars: [-5.6, 0.6]
+  role_shift: {decision_maker: -0.3, champion: 0.3, user: 0.2, it: -0.2}
+  sources: {organic: 0.35, paid_search: 0.25, content: 0.15, webinar: 0.1, event: 0.08, referral: 0.07}
+
+legacy:                         # marketing automation points rule used before production
+  points: {visit: 1, visit_cap: 20, pricing: 5, email_click: 3, form: 10, webinar: 8}
+  title_points: {decision_maker: 15, champion: 10, user: 0, it: 5}
+  recent_weeks: 4               # events in the last 4 weeks count fully, older (to 13 weeks) half
+  cutoff: 22
+  cherry_pick: 0.6              # weight of rep judgement (hidden intent signal) in picking from the queue
+  rep_signal_noise: 0.6
+
+outcome:
+  hazard: {a: -13.0, intent: 5.0, fit: 0.5, sleeping: 1.8}   # weekly inbound opportunity hazard (logit)
+  win_inbound: {a: -2.2, intent: 0.6, fit: 0.8}             # P(win | inbound opportunity) (logit)
+  call_open: {sure: 0.6, persuadable: 0.45, lost: 0.12, sleeping: 0.10}   # P(call opens an opportunity)
+  win_call: {persuadable_a: -0.9, persuadable_fit: 0.8, lost: 0.02, sleeping: 0.05}
+  sleeping_suppression: 0.10    # inbound hazard multiplier for 26 weeks after a connected call
+  lost_cooldown_days: 180
+  value_median: {"20-99": 8000, "100-499": 20000, "500-999": 45000, "1000-4999": 90000, "5000-9999": 180000, "10000+": 300000}
+  value_sigma: 0.6
+  cycle_days: {"20-99": [30, 60], "100-499": [45, 90], "500-999": [60, 120], "1000-4999": [90, 150], "5000-9999": [120, 180], "10000+": [120, 180]}
+
+response:                       # hidden response type of an account in a given week
+  intent_cuts: [0.6, 1.4]       # in market above the first; early research below the second
+  sure_p_opp: 0.5               # sure thing: P(opportunity within 26 weeks without any call) at least this
+  fit_floor: -0.8               # no fit below this
+  sleeping_sizes: ["20-99", "100-499"]
+  sleeping_trait_p: 0.5
+  share_range:                  # share among eligible account-weeks, checked by the tests
+    sure: [0.01, 0.10]
+    persuadable: [0.04, 0.30]
+    sleeping: [0.01, 0.12]
+    lost: [0.60, 0.92]
+
+drifts:
+  d1_consent: {start: 2024-03-01, unseen_share: 0.30}
+  d2_paid_social: {start: 2024-07-01, form_rate: [-4.6, 0.0]}
+  d3_title_optional: {start: 2024-10-01, missing_share: 0.25}
+  d4_budget_freeze: {start: 2025-02-01, sectors: ["52", "44-45"], hazard_mult: 0.25, win_mult: 0.3}
+  d5_price: {start: 2025-06-01, value_mult: 1.15}

@@ -89,7 +89,8 @@ jobs:
           READY=$(kubectl get deploy lead-scorer -o jsonpath='{.status.readyReplicas}' 2>/dev/null || true)
           python3 -c "import json, sys; h = json.load(open('hpa.json')); print(json.dumps({'cluster': {'kind': True, 'replicas_ready': int(sys.argv[1] or 0), 'hpa_status': h.get('status', {})}}))" "${READY:-0}" > cluster.json
           uv run python -m scripts.ci_deploy_report --model model_source.json --smoke smoke.json --hey hey.txt \
-            --image "$IMAGE" --extra cluster.json --out deploy_report.json
+            --image "$IMAGE" --image-id "$(docker image inspect --format '{{.Id}}' "$IMAGE")" \
+            --extra cluster.json --out deploy_report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

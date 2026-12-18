@@ -2,7 +2,7 @@
 line and the load tester's text summary (`hey`), whose latency percentiles are read here.
 
     python -m scripts.ci_deploy_report --model model_source.json --smoke smoke.json --hey hey.txt \
-        --image lead-scorer:ci --out deploy_report.json
+        --image lead-scorer:ci --image-id sha256:... --out deploy_report.json
 """
 from __future__ import annotations
 
@@ -34,13 +34,14 @@ def main(argv: list[str] | None = None) -> dict:
     ap.add_argument("--smoke", type=Path, required=True)
     ap.add_argument("--hey", type=Path, required=True)
     ap.add_argument("--image", required=True)
+    ap.add_argument("--image-id", default=None, help="docker image ID (sha256 of the image config)")
     ap.add_argument("--duration", default="30s")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--extra", type=Path, default=None, help="JSON merged in (cluster state)")
     ap.add_argument("--out", type=Path, default=Path("deploy_report.json"))
     args = ap.parse_args(argv)
     server, repo, run = (os.environ.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
-    rep = {"model": json.loads(args.model.read_text()), "image": args.image,
+    rep = {"model": json.loads(args.model.read_text()), "image": args.image, "image_id": args.image_id,
            "smoke": json.loads(args.smoke.read_text().strip().splitlines()[-1]),
            "load": {"tool": "hey", "duration": args.duration, "concurrency": args.concurrency,
                     "route": "POST /score through kubectl port-forward", **parse_hey(args.hey.read_text())},

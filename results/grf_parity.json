@@ -1,0 +1,23 @@
+{
+  "n_train": 4503,
+  "n_train_called": 4029,
+  "n_eval": 39664,
+  "grf_version": "2.6.1",
+  "arr180": {
+    "pearson": 0.559237003223326,
+    "spearman": 0.683935569868668,
+    "ate_grf": 108.670939012143,
+    "mean_cate_grf": 130.519313710047,
+    "mean_cate_econml": 69.4915801060441
+  },
+  "opp90": {
+    "pearson": 0.88572408695608,
+    "spearman": 0.873108189831345,
+    "ate_grf": 0.129199371717253,
+    "mean_cate_grf": 0.130211533229565,
+    "mean_cate_econml": 0.13529745125503
+  },
+  "criterion": "grf and econml CATEs on the same data correlate above 0.9",
+  "pass_arr180": false,
+  "pass_opp90": false
+}

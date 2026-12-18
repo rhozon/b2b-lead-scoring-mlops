@@ -26,7 +26,8 @@ Xe <- as.matrix(eval[, features])
 
 fit_one <- function(y, econml) {
   set.seed(32)
-  cf <- causal_forest(X, y, train$t, W.hat = train$e, num.trees = 2000, seed = 32)
+  cf <- causal_forest(X, y, train$t, W.hat = train$e, num.trees = 2000, seed = 32,
+                     num.threads = as.integer(Sys.getenv("GRF_THREADS", "4")))
   tau <- predict(cf, Xe)$predictions
   list(pearson = cor(tau, econml), spearman = cor(tau, econml, method = "spearman"),
        ate_grf = unname(average_treatment_effect(cf)[1]), mean_cate_grf = mean(tau),

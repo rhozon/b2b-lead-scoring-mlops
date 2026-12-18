@@ -7,12 +7,11 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
 from joblib import Parallel, delayed
 
 from .policies import NoCall
 from .rng import rep_seed
-from .scoring import account_features, fit_lgbm, lift_at_k
+from .scoring import account_features, calibration, fit_lgbm, lift_at_k
 from .types import DriftEvent, ProductionLog, RoutingPolicy, Truth
 from .world import HORIZON, Run, World, WorldConfig
 
@@ -104,16 +103,6 @@ def expected_auc(score, p) -> float:
     num = float(np.sum(P * q_below) + 0.5 * np.sum(P * Q - PQ))
     den = float(pp.sum() * q.sum() - np.sum(pp * q))
     return num / den if den > 0 else float("nan")
-
-
-def calibration(pred, p) -> tuple[float, float]:
-    """Calibration intercept and slope: logistic regression of the true probability on the logit of
-    the prediction (fractional response, so no outcome noise)."""
-    x = np.clip(np.asarray(pred, dtype=float), 1e-6, 1 - 1e-6)
-    y = np.clip(np.asarray(p, dtype=float), 0, 1)
-    X = sm.add_constant(np.log(x / (1 - x)))
-    fit = sm.GLM(y, X, family=sm.families.Binomial()).fit()
-    return float(fit.params[0]), float(fit.params[1])
 
 
 def true_performance(run: Run, scorer: Callable[[pd.DataFrame], Any], day: date,

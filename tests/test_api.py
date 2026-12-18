@@ -79,3 +79,14 @@ def test_reasons_skip_missing_values():
 
     X = pd.DataFrame({"pricing_4w": [np.nan, np.nan], "forms_13w": [3.0, 3.0]})
     assert reasons(Fake(), X) == [["Filled out a form 3 times in the last 13 weeks."], ["No single signal stands out."]]
+
+
+def test_day_counts_read_as_words():
+    from leadflow.reasons import TEMPLATES
+
+    assert TEMPLATES["days_since_touch"](1.0) == "Last engaged 1 day ago."
+    assert TEMPLATES["days_since_touch"](0.0) == "Last engaged today."
+    assert TEMPLATES["days_since_touch"](5.0) == "Last engaged 5 days ago."
+    assert TEMPLATES["lead_age_days"](1.0) == "Became a lead 1 day ago."
+    assert TEMPLATES["lead_age_days"](0.2) == "Became a lead today."
+    assert TEMPLATES["log_employees"](0.0) == "The company has about 1 employee."

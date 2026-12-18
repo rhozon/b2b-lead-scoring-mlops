@@ -20,6 +20,11 @@ def _count(v: float, one: str, many: str) -> str:
     return f"{n} {one if n == 1 else many}"
 
 
+def _ago(v: float) -> str:
+    n = int(round(v))
+    return "today" if n == 0 else f"{_count(n, 'day', 'days')} ago"
+
+
 ROLE_WORDS = {"executive": "an executive", "manager": "a manager", "it": "an IT role",
               "individual": "an individual contributor", "unknown": "missing"}
 
@@ -37,11 +42,12 @@ TEMPLATES: dict[str, Callable[[Any], str]] = {
     "webinars_13w": lambda v: f"Attended {_count(float(v), 'webinar', 'webinars')} in the last 13 weeks.",
     "downloads_13w": lambda v: f"Downloaded content {_times(float(v))} in the last 13 weeks.",
     "legacy_points": lambda v: f"Scores {float(v):.0f} points on the old marketing rule.",
-    "lead_age_days": lambda v: f"Became a lead {float(v):.0f} days ago.",
+    "lead_age_days": lambda v: f"Became a lead {_ago(float(v))}.",
     "days_since_touch": lambda v: ("Has not engaged in the last 13 weeks." if pd.isna(v)
-                                   else f"Last engaged {float(v):.0f} days ago."),
+                                   else f"Last engaged {_ago(float(v))}."),
     "account_calls_13w": lambda v: f"The account was called {_times(float(v))} in the last 13 weeks.",
-    "log_employees": lambda v: f"The company has about {math.exp(float(v)):,.0f} employees.",
+    "log_employees": lambda v: ("The company has about 1 employee." if round(math.exp(float(v))) == 1
+                                else f"The company has about {math.exp(float(v)):,.0f} employees."),
     "active_13w": lambda v: ("Engaged with marketing in the last 13 weeks." if float(v) > 0
                              else "Has been quiet for 13 weeks."),
     "customer": lambda v: "The account is already a customer." if float(v) > 0 else "The account is not a customer yet.",

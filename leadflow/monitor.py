@@ -24,3 +24,15 @@ def psi(ref: pd.Series, cur: pd.Series, bins: int = 10) -> float:
     pc = np.bincount(np.searchsorted(edges, c, side="left"), minlength=nb) / len(c)
     pr, pc = np.maximum(pr, _EPS), np.maximum(pc, _EPS)
     return float(np.sum((pc - pr) * np.log(pc / pr)))
+
+
+def segment_oe(y: pd.Series, p: pd.Series, segment: pd.Series) -> pd.Series:
+    """Observed over expected by segment: sum of outcomes over sum of predicted probabilities.
+
+    A drift that hits a few segments can leave the pooled ranking (AUC) almost unchanged while the
+    calibration of the hit segments breaks; this is the matured-label view of that.
+    """
+    df = pd.DataFrame({"y": np.asarray(y, dtype=float), "p": np.asarray(p, dtype=float),
+                       "s": np.asarray(segment)})
+    g = df.groupby("s", sort=True)[["y", "p"]].sum()
+    return g.y / g.p

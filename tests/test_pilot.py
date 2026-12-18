@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from leadflow.monitor import psi
+from leadflow.monitor import psi, segment_oe
 from leadflow.scoring import lift_at_k
 from leadflow.uplift import qini, t_learner
 
@@ -111,3 +111,36 @@ def test_truth_policy_value_nocall_is_zero():
     tv = truth_policy_value(load_world_config(scale="tiny", drifts=False), 7, NoCall(),
                             date(2022, 7, 1), date(2022, 9, 30), n_rep=2)
     assert tv.value == 0.0 and tv.mcse == 0.0
+
+
+def test_segment_oe():
+    y = pd.Series([1, 0, 0, 0, 1, 1, 0, 0])
+    p = pd.Series([0.5, 0.5, 0.5, 0.5, 0.25, 0.25, 0.25, 0.25])
+    seg = pd.Series(["a", "a", "a", "a", "b", "b", "b", "b"])
+    oe = segment_oe(y, p, seg)
+    assert oe["a"] == 0.5 and oe["b"] == 2.0
+
+
+def test_gate_uses_revised_checks_and_keeps_originals():
+    from scripts.pilot import CRITERIA_ORIGINAL, GATE, summarize
+
+    reps = []
+    for i in range(5):
+        j = 0.01 * i
+        reps.append({
+            "s2_opp": 1.5 + j, "s0_opp": 1.3, "s2_won": 2.0, "s0_won": 1.5, "lift_diff_opp": 0.2 + j,
+            "lift_diff_won": 0.5, "overlap": 0.25, "rel_opp": 4.0 + j, "rel_arr": 0.8, "rel_diff": 3.2 + j,
+            "qini_q1": -0.1, "qini_q2": -0.1, "qini_q3": -0.1, "qini_q4": -0.1 + j, "qini_q4_minus_q1": j,
+            "auc_pre": 0.63, "auc_post": 0.64, "auc_drop": -0.01 - j, "psi_max": 0.02,
+            "d4_oe_frozen_pre": 0.70, "d4_oe_frozen_post": 0.50 - j,
+            "d4_oe_other_pre": 0.60, "d4_oe_other_post": 0.62 + j,
+        })
+    checks = summarize(reps)
+    assert "3_loop_qini_falls" not in GATE and "4_d4_segment_calibration" in GATE
+    c4 = checks["4_d4_segment_calibration"]
+    assert c4["pass"] and c4["did_log_oe"]["mean"] < 0
+    assert c4["original_prediction"]["pass"] is False
+    assert c4["original_prediction"]["criterion"] == CRITERIA_ORIGINAL["4_d4_silent"]
+    c3 = checks["3_loop_qini_falls"]
+    assert c3["pass"] is False and "Task 8" not in c3["status"] and c3["status"]
+    assert all(checks[name]["pass"] for name in GATE)

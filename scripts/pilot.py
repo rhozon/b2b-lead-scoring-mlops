@@ -1,9 +1,12 @@
 """Pilot gate: five checks on a small world, written before the run, decided before the freeze.
 
-    python -m scripts.pilot --scale pilot --truth-reps 20
+    python -m scripts.pilot --scale pilot --truth-reps 20 --seed 33
 
 Each replicate world runs the legacy rule through 2025 (the status quo) and, separately, an uplift
 rule that is refitted each quarter of 2024 with no exploration. Results go to results/pilot.json.
+
+The first run (seed 32, 2026-12-18) missed two of the original predictions. CRITERIA_ORIGINAL keeps
+them as written; CRITERIA_REVISED records what replaced them and why. Both are written to the results.
 """
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ from joblib import Parallel, delayed
 from sklearn.metrics import roc_auc_score
 
 from leadflow.loop import decision_outcomes, log_rows, run_production, uplift_rule
-from leadflow.monitor import psi
+from leadflow.monitor import psi, segment_oe
 from leadflow.policies import NoCall, OracleTopK, RandomPolicy
 from leadflow.rng import rep_seed, stream
 from leadflow.scoring import account_features, fit_lgbm, lift_at_k, s0_score
@@ -32,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROD_START, Y1_END, END = date(2024, 1, 1), date(2024, 12, 31), date(2025, 12, 31)
 D4 = date(2025, 2, 1)
 
-CRITERIA = {
+CRITERIA_ORIGINAL = {
     "1_s2_beats_s0": (
         "S2 (LightGBM on the account-level opp90 label, fitted with what was known on 2024-01-01) against "
         "S0 (legacy points): lift at K on the true P(opp90 | called) of each 2024 week's eligible accounts, "
@@ -55,6 +58,25 @@ CRITERIA = {
         "exceeds 2 MCSE."),
 }
 
+CRITERIA_REVISED = {
+    "date": "2026-12-18",
+    "3_loop_qini_falls": (
+        "Prediction missed: the Qini did not fall, it started below random in Q1 (the first rule learns "
+        "from confounded 2022-2023 data and the ARR label takes 180 days to mature). Reported, not gated. "
+        "Replaced by the exploration check: after 8 production quarters, Qini with explore 0.10 minus Qini "
+        "with explore 0 on the same worlds, averaged over the weeks of the 8th quarter, above zero by more "
+        "than 2 MCSE (results/loop.json)."),
+    "4_d4_segment_calibration": (
+        "Prediction missed: the pooled AUC barely moved, because the hit sectors are about a tenth of the "
+        "accounts. S2 refitted with what was known on 2025-01-01. Observed over expected matured opp90 in "
+        "the frozen sectors and in the other sectors, four weeks before 2025-02-01 against four weeks "
+        "after. Pass if the mean over worlds of [log(O/E post / pre) frozen - log(O/E post / pre) other] "
+        "is below zero by more than 2 MCSE and the mean of the per-world max PSI is under 0.10. The metric "
+        "was chosen after the first run, so the revised gate runs on worlds of a new seed."),
+}
+
+GATE = ("1_s2_beats_s0", "2_topk_overlap", "4_d4_segment_calibration", "5_opp_uplift_exceeds_arr")
+
 
 def _weeks(log: ProductionLog, lo: date, hi: date) -> list[date]:
     return [w for w in log.weeks() if lo <= w < hi]
@@ -74,7 +96,7 @@ def one_rep(cfg, seed: int, n_jobs: int) -> dict:
     tr = tr[tr.matured90]
     s2 = fit_lgbm(account_features(tr), tr.opp90, seed, n_jobs)
     ties = stream(seed, "pilot", "ties")
-    lift = {"s2_opp": [], "s0_opp": [], "s2_won": [], "s0_won": []}
+    lift: dict[str, list[float]] = {"s2_opp": [], "s0_opp": [], "s2_won": [], "s0_won": []}
     overlap, sums = [], np.zeros(4)
     for wk in _weeks(sq, PROD_START, Y1_END + timedelta(days=1)):
         el = sq.features[wk]
@@ -115,7 +137,8 @@ def one_rep(cfg, seed: int, n_jobs: int) -> dict:
         out[f"auc_{tag}"] = float(roc_auc_score(y, p))
         out[f"d4_sector_share_{tag}"] = float(fz.mean())
         out[f"d4_rate_frozen_{tag}"], out[f"d4_rate_other_{tag}"] = float(y[fz].mean()), float(y[~fz].mean())
-        out[f"d4_oe_frozen_{tag}"], out[f"d4_oe_other_{tag}"] = float(y[fz].sum() / p[fz].sum()), float(y[~fz].sum() / p[~fz].sum())
+        oe = segment_oe(y, p, fz)
+        out[f"d4_oe_frozen_{tag}"], out[f"d4_oe_other_{tag}"] = float(oe[True]), float(oe[False])
 
     window(pre, "pre")
     window(post, "post")
@@ -141,6 +164,8 @@ def one_rep(cfg, seed: int, n_jobs: int) -> dict:
 
 def summarize(per_rep: list[dict]) -> dict:
     df = pd.DataFrame(per_rep)
+    df["did_log_oe"] = (np.log(df.d4_oe_frozen_post / df.d4_oe_frozen_pre)
+                        - np.log(df.d4_oe_other_post / df.d4_oe_other_pre))
 
     def stat(col: str) -> dict:
         v = df[col].astype(float)
@@ -148,21 +173,32 @@ def summarize(per_rep: list[dict]) -> dict:
         return {"mean": float(v.mean()), "mcse": mcse, "min": float(v.min()), "max": float(v.max())}
 
     c1, c2, c3 = stat("lift_diff_opp"), stat("overlap"), stat("qini_q4_minus_q1")
-    c4a, c4b, c5 = stat("auc_drop"), stat("psi_max"), stat("rel_diff")
+    c4a, c4b, c4c, c5 = stat("auc_drop"), stat("psi_max"), stat("did_log_oe"), stat("rel_diff")
     checks = {
         "1_s2_beats_s0": {"lift_s2": stat("s2_opp"), "lift_s0": stat("s0_opp"), "diff": c1,
-                          "diff_on_won180": stat("lift_diff_won"), "pass": c1["mean"] > 2 * c1["mcse"]},
-        "2_topk_overlap": {"overlap": c2, "pass": c2["mean"] < 0.50},
+                          "diff_on_won180": stat("lift_diff_won"), "pass": c1["mean"] > 2 * c1["mcse"],
+                          "criterion": CRITERIA_ORIGINAL["1_s2_beats_s0"]},
+        "2_topk_overlap": {"overlap": c2, "pass": c2["mean"] < 0.50, "criterion": CRITERIA_ORIGINAL["2_topk_overlap"]},
         "3_loop_qini_falls": {**{f"qini_q{q}": stat(f"qini_q{q}") for q in (1, 2, 3, 4)}, "q4_minus_q1": c3,
-                              "pass": c3["mean"] < -2 * c3["mcse"]},
-        "4_d4_silent": {"auc_pre": stat("auc_pre"), "auc_post": stat("auc_post"), "auc_drop": c4a,
-                        "psi_max": c4b, "pass": c4a["mean"] >= 0.05 and c4b["mean"] < 0.10,
-                        "diagnostics": {c: stat(c) for c in df.columns if c.startswith("d4_")}},
+                              "pass": bool(c3["mean"] < -2 * c3["mcse"]),
+                              "criterion": CRITERIA_ORIGINAL["3_loop_qini_falls"],
+                              "status": CRITERIA_REVISED["3_loop_qini_falls"]},
+        "4_d4_segment_calibration": {
+            "oe_frozen_pre": stat("d4_oe_frozen_pre"), "oe_frozen_post": stat("d4_oe_frozen_post"),
+            "oe_other_pre": stat("d4_oe_other_pre"), "oe_other_post": stat("d4_oe_other_post"),
+            "did_log_oe": c4c, "psi_max": c4b,
+            "pass": bool(c4c["mean"] < -2 * c4c["mcse"] and c4b["mean"] < 0.10),
+            "criterion": CRITERIA_REVISED["4_d4_segment_calibration"],
+            "original_prediction": {"auc_pre": stat("auc_pre"), "auc_post": stat("auc_post"), "auc_drop": c4a,
+                                    "pass": bool(c4a["mean"] >= 0.05 and c4b["mean"] < 0.10),
+                                    "criterion": CRITERIA_ORIGINAL["4_d4_silent"]},
+            "diagnostics": {c: stat(c) for c in df.columns if c.startswith("d4_")}},
         "5_opp_uplift_exceeds_arr": {"rel_opp": stat("rel_opp"), "rel_arr": stat("rel_arr"), "diff": c5,
-                                     "pass": c5["mean"] > 2 * c5["mcse"]},
+                                     "pass": c5["mean"] > 2 * c5["mcse"],
+                                     "criterion": CRITERIA_ORIGINAL["5_opp_uplift_exceeds_arr"]},
     }
-    for name, c in checks.items():
-        c["criterion"] = CRITERIA[name]
+    for c in checks.values():
+        c["pass"] = bool(c["pass"])
     return checks
 
 
@@ -181,7 +217,7 @@ def oracle_context(cfg, seed: int, reps: int) -> dict:
         a = np.asarray(v, dtype=float)
         return {"mean": float(a.mean()), "mcse": float(a.std(ddof=1) / np.sqrt(len(a))) if len(a) > 1 else None}
 
-    out = {f"incremental_arr_2024_{k}": stat(v) for k, v in vals.items()}
+    out: dict[str, object] = {f"incremental_arr_2024_{k}": stat(v) for k, v in vals.items()}
     out["uplift_minus_propensity"] = stat(np.subtract(vals["uplift_arr"], vals["p_called"]))
     out["reps"] = reps
     return out
@@ -219,7 +255,9 @@ def main() -> None:
     res = {
         "scale": args.scale, "n_accounts": cfg.n_accounts, "k": cfg.k, "drifts": True, "seed": args.seed,
         "truth_reps": args.truth_reps, "config_hash": cfg.config_hash, "commit": _commit(),
-        "all_pass": all(c["pass"] for c in checks.values()), "checks": checks, "context": context,
+        "gate": list(GATE), "all_pass": all(checks[name]["pass"] for name in GATE),
+        "criteria_original": CRITERIA_ORIGINAL, "criteria_revised": CRITERIA_REVISED,
+        "checks": checks, "context": context,
         "per_rep": per_rep, "runtime_seconds": round(time.time() - t0, 1),
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

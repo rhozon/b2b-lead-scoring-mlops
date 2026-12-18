@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "world_id": "full-seed32",
+    "commit": "8dcb5a7",
+    "seconds": 7.8,
+    "peak_memory_mb": 967.6
+  },
+  "n": 63754,
+  "matched": 62241,
+  "precision": 1.0,
+  "recall": 0.9762681557235624,
+  "unmatched_share": 0.023731844276437555,
+  "by_method": {
+    "domain": {
+      "n": 58539,
+      "matched": 58539,
+      "precision": 1.0,
+      "recall": 1.0,
+      "unmatched_share": 0.0
+    },
+    "fuzzy_name": {
+      "n": 3702,
+      "matched": 3702,
+      "precision": 1.0,
+      "recall": 1.0,
+      "unmatched_share": 0.0
+    },
+    "none": {
+      "n": 1513,
+      "matched": 0,
+      "precision": NaN,
+      "recall": 0.0,
+      "unmatched_share": 1.0
+    }
+  }
+}

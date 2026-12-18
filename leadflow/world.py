@@ -149,8 +149,9 @@ class World:
         regions = cfg.market["regions"]
         a["region"] = rng.choice(list(regions), size=cfg.n_accounts, p=list(regions.values()))
         a.insert(0, "account_id", np.arange(cfg.n_accounts))
-        a["name"] = [f"Company {i:05d}" for i in a.account_id]
-        a["domain"] = [f"company{i:05d}.com" for i in a.account_id]
+        from .crm import account_names
+
+        a["name"], a["domain"] = account_names(a.naics2.to_numpy(), stream(self.seed, "names"))
         sectors = sorted(firms.naics2.unique())
         sector_fit = dict(zip(sectors, rng.normal(0, cfg.market["sector_fit_sd"], len(sectors)), strict=True))
         w = cfg.market["fit_weights"]
@@ -252,6 +253,7 @@ class World:
         points = np.zeros((self.W, C), dtype=np.float32)
         active = np.zeros((self.W, C), dtype=bool)
         rows: list[np.ndarray] = []
+        anon_rows: list[np.ndarray] = []
         lp = cfg.legacy["points"]
         social_a, social_b = cfg.drifts["d2_paid_social"]["form_rate"]
         for t in range(self.W):
@@ -279,6 +281,10 @@ class World:
             any_ev = counts.sum(1) > 0
             obs = known & any_ev
             active[t] = obs
+            web = ~known & ((counts[:, 0] > 0) | (counts[:, 1] > 0))
+            if web.any():  # site visits of contacts not yet known: seen only by web analytics
+                idx = np.flatnonzero(web)
+                anon_rows.append(np.column_stack([idx, np.full(len(idx), t), counts[idx, :2]]))
             if obs.any():
                 idx = np.flatnonzero(obs)
                 np.add.at(acc_counts[t], acc[idx], counts[idx].astype(np.int16))
@@ -290,6 +296,7 @@ class World:
         self.acc_counts = acc_counts
         eng = np.concatenate(rows) if rows else np.zeros((0, 2 + len(EVENTS)), dtype=np.int64)
         self.engagement_rows = eng
+        self.anon_web_rows = np.concatenate(anon_rows) if anon_rows else np.zeros((0, 4), dtype=np.int64)
         # rolling features, decided on Monday t from weeks t-13 .. t-1
         z = np.zeros((1, *acc_counts.shape[1:]), dtype=np.int32)
         self.acc_cum = np.concatenate([z, np.cumsum(acc_counts, axis=0, dtype=np.int32)])
@@ -437,6 +444,20 @@ class World:
         })
         return out
 
+    @property
+    def world_id(self) -> str:
+        return f"{self.cfg.scale}-seed{self.seed}" + ("" if self.cfg.drifts_on else "-nodrift")
+
+    def people(self) -> pd.DataFrame:
+        """Lead records of every known contact (and duplicates), with hidden keys. Policy-free."""
+        cached = getattr(self, "_people", None)
+        if cached is None:
+            from .crm import people
+
+            cached = people(self)
+            self._people = cached
+        return cached
+
     # ------------------------------------------------------------------ simulation
     def week_index(self, d: date) -> int:
         return int(np.searchsorted(np.array(self.mondays, dtype="datetime64[D]"), np.datetime64(d)))
@@ -528,6 +549,7 @@ class World:
                 for k_, a in enumerate(nid):
                     opps.append((int(a), t, int(created[k_]), int(created[k_] + L[k_]), bool(won[k_]),
                                  float(amount[k_]), "sales" if call_opp[a] else "inbound"))
+        run.export_day = int(self.day_of[t_last])
         run._finish(opps, decisions, elig_weeks, annoy_log)
         return run
 
@@ -567,6 +589,8 @@ class Run:
     def __init__(self, world: World, policy: RoutingPolicy, start: date, end: date, t_end: int):
         self.world, self.policy, self.start, self.end, self.t_end = world, policy, start, end, t_end
         self.weeks = world.mondays[:t_end]
+        self.policy_tag = type(policy).__name__
+        self.export_day = int(world.day_of[-1])
         self._opps_rows: list[tuple] = []
         self._dec_rows: list[tuple] = []
         self._done = False
@@ -628,6 +652,34 @@ class Run:
     def observed(self) -> RawTables:
         return self._observed(self.t_end)
 
+    @property
+    def export_date(self) -> pd.Timestamp:
+        return pd.Timestamp(self.world.cfg.start) + pd.Timedelta(days=self.export_day)
+
+    def people(self) -> pd.DataFrame:
+        """Lead records created before the export date, with hidden keys (see crm.people)."""
+        p = self.world.people()
+        return p[p.CreatedDate < self.export_date].reset_index(drop=True)
+
+    def raw_full(self) -> RawTables:
+        """Observed tables plus the raw source-system exports: GA4 events, marketing automation and
+        CRM objects, as of the export date (the last simulated day)."""
+        from .crm import crm_tables
+        from .map import map_tables
+        from .web import ga4_events
+
+        base = self.observed()
+        p = self.people()
+        extra: dict[str, Any] = {"ga4_events": ga4_events(self.world, self.export_day, p)}
+        extra.update(map_tables(self.world, self.export_day, p))
+        extra.update(crm_tables(self))
+        dc = self.decisions_all
+        extra["exp_assignments"] = pd.DataFrame({
+            "week": dc.week, "AccountId": [_sf_account(a) for a in dc.account_id], "arm": dc.arm,
+        })
+        return RawTables(accounts=base.accounts, leads=base.leads, engagement=base.engagement,
+                         opportunities=base.opportunities, decisions=base.decisions, extra=extra)
+
     def state_at(self, week: date) -> ProductionState:
         t = self.world.week_index(week)
         return ProductionState(week=week, observed=self._observed_until(t))
@@ -646,6 +698,27 @@ class Run:
         t = self.world.week_index(week)
         idx = self._elig[t] if idx is None else idx
         return self.world.potential_outcomes(t, idx, self.annoyed_until_at(t))
+
+
+def _sf_account(account_id: int) -> str:
+    from .schemas import SF_PREFIX, sf_id
+
+    return sf_id(SF_PREFIX["crm_account"], int(account_id))
+
+
+def write_raw(raw: RawTables, out_dir: Path) -> dict[str, dict[str, int]]:
+    """Write the source-system exports as parquet, one file per table. Returns rows and bytes."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stats: dict[str, dict[str, int]] = {}
+    for name, tbl in raw.extra.items():
+        t = tbl if isinstance(tbl, pa.Table) else pa.Table.from_pandas(tbl, preserve_index=False)
+        f = out_dir / f"{name}.parquet"
+        pq.write_table(t, f, compression="zstd")
+        stats[name] = {"rows": t.num_rows, "bytes": f.stat().st_size}
+    return stats
 
 
 def eligible_accounts(state: ProductionState, week: date) -> pd.DataFrame:

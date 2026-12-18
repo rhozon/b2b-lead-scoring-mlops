@@ -19,7 +19,7 @@ class RawTables:
     engagement: pd.DataFrame
     opportunities: pd.DataFrame
     decisions: pd.DataFrame
-    extra: dict[str, pd.DataFrame] = field(default_factory=dict)
+    extra: dict[str, Any] = field(default_factory=dict)  # source-system exports: DataFrames, GA4 as Arrow
 
 
 @dataclass

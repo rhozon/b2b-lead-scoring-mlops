@@ -1,0 +1,68 @@
+{
+  "world_id": "pilot-seed32",
+  "scale": "pilot",
+  "seed": 32,
+  "n_accounts": 6000,
+  "config_hash": "d660f39b2255",
+  "policy": "legacy points rule, 2022-2025",
+  "export_date": "2026-07-06",
+  "tables": {
+    "ga4_events": {
+      "rows": 1140174,
+      "bytes": 19112126
+    },
+    "map_leads": {
+      "rows": 12376,
+      "bytes": 448252
+    },
+    "map_activities": {
+      "rows": 1230317,
+      "bytes": 10440618
+    },
+    "crm_account": {
+      "rows": 6000,
+      "bytes": 151617
+    },
+    "crm_lead": {
+      "rows": 12717,
+      "bytes": 508098
+    },
+    "crm_contact": {
+      "rows": 5126,
+      "bytes": 121585
+    },
+    "crm_opportunity": {
+      "rows": 4588,
+      "bytes": 134560
+    },
+    "crm_opportunity_history": {
+      "rows": 22760,
+      "bytes": 199357
+    },
+    "crm_campaign": {
+      "rows": 126,
+      "bytes": 5668
+    },
+    "crm_campaign_member": {
+      "rows": 18347,
+      "bytes": 206273
+    },
+    "crm_task": {
+      "rows": 10803,
+      "bytes": 219820
+    },
+    "exp_assignments": {
+      "rows": 10803,
+      "bytes": 31008
+    }
+  },
+  "total_rows": 2474137,
+  "total_mb": 31.6,
+  "seconds": {
+    "world": 1.2,
+    "run": 1.0,
+    "tables": 5.1,
+    "total": 9.5
+  },
+  "peak_memory_mb": 1094.0
+}

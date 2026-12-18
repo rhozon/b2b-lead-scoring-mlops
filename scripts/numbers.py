@@ -109,6 +109,23 @@ def collect() -> Numbers:
                 n.add(f"qini_{group}_{learner}", s["mean"], plain(3))
                 n.add(f"qini_{group}_{learner}_mcse", s["mcse"], plain(3))
         n.add("uplift_reps", u["meta"]["reps"], plain(0))
+    if p:
+        c4 = p["checks"]["4_d4_segment_calibration"]
+        n.add("check4r_did", c4["did_log_oe"]["mean"], plain(3))
+        n.add("check4r_did_mcse", c4["did_log_oe"]["mcse"], plain(3))
+        n.add("check4r_psi", c4["psi_max"]["mean"], plain(3))
+        c5 = p["checks"]["5_opp_uplift_exceeds_arr"]
+        n.add("check5_rel_opp", c5["rel_opp"]["mean"], plain(2))
+        n.add("check5_rel_arr", c5["rel_arr"]["mean"], plain(2))
+        n.add("gate_seed", p["seed"], plain(0))
+    first = _read("pilot_seed32_first_run.json")
+    if first:
+        c4o = first["checks"]["4_d4_silent"]
+        n.add("check4_auc_pre", c4o["auc_pre"]["mean"], plain(3))
+        n.add("check4_auc_post", c4o["auc_post"]["mean"], plain(3))
+        n.add("check4_auc_rise", -c4o["auc_drop"]["mean"], plain(3))
+        n.add("check4_auc_rise_mcse", c4o["auc_drop"]["mcse"], plain(3))
+        n.add("check4_psi", c4o["psi_max"]["mean"], plain(3))
     lp = _read("loop.json")
     if lp:
         r = lp["check_3_revised"]

@@ -1,0 +1,562 @@
+{
+  "truth_random_arr": {
+    "value": 3523530.0,
+    "en": "$3.52M",
+    "pt": "US$ 3,52 mi"
+  },
+  "truth_random_arr_mcse": {
+    "value": 268020.1165957511,
+    "en": "$268K",
+    "pt": "US$ 268 mil"
+  },
+  "truth_legacy_arr": {
+    "value": 10306595.0,
+    "en": "$10.31M",
+    "pt": "US$ 10,31 mi"
+  },
+  "truth_legacy_arr_mcse": {
+    "value": 385659.1394152013,
+    "en": "$386K",
+    "pt": "US$ 386 mil"
+  },
+  "truth_oracle_propensity_arr": {
+    "value": 32290430.0,
+    "en": "$32.29M",
+    "pt": "US$ 32,29 mi"
+  },
+  "truth_oracle_propensity_arr_mcse": {
+    "value": 679705.5217673699,
+    "en": "$680K",
+    "pt": "US$ 680 mil"
+  },
+  "truth_oracle_uplift_arr": {
+    "value": 33405235.0,
+    "en": "$33.41M",
+    "pt": "US$ 33,41 mi"
+  },
+  "truth_oracle_uplift_arr_mcse": {
+    "value": 638719.7718988147,
+    "en": "$639K",
+    "pt": "US$ 639 mil"
+  },
+  "truth_uplift_minus_propensity": {
+    "value": 1114805.0,
+    "en": "$1.11M",
+    "pt": "US$ 1,11 mi"
+  },
+  "truth_uplift_minus_propensity_mcse": {
+    "value": 535384.294810992,
+    "en": "$535K",
+    "pt": "US$ 535 mil"
+  },
+  "truth_legacy_loss": {
+    "value": 23098640.0,
+    "en": "$23.10M",
+    "pt": "US$ 23,10 mi"
+  },
+  "truth_reps": {
+    "value": 20.0,
+    "en": "20",
+    "pt": "20"
+  },
+  "match_precision": {
+    "value": 1.0,
+    "en": "100.0%",
+    "pt": "100,0%"
+  },
+  "match_recall": {
+    "value": 0.9762681557235624,
+    "en": "97.6%",
+    "pt": "97,6%"
+  },
+  "match_unmatched_share": {
+    "value": 0.023731844276437555,
+    "en": "2.4%",
+    "pt": "2,4%"
+  },
+  "check1_diff": {
+    "value": 0.18717128233735297,
+    "en": "0.187",
+    "pt": "0,187"
+  },
+  "check1_diff_mcse": {
+    "value": 0.012805718619529305,
+    "en": "0.013",
+    "pt": "0,013"
+  },
+  "check2_overlap": {
+    "value": 0.23943396226415095,
+    "en": "23.9%",
+    "pt": "23,9%"
+  },
+  "check3_q4_minus_q1": {
+    "value": 0.02990146214022078,
+    "en": "0.030",
+    "pt": "0,030"
+  },
+  "check3_q4_minus_q1_mcse": {
+    "value": 0.023249718421588267,
+    "en": "0.023",
+    "pt": "0,023"
+  },
+  "check3_qini_q1": {
+    "value": -0.05980991011345932,
+    "en": "-0.060",
+    "pt": "-0,060"
+  },
+  "rule_points_truth": {
+    "value": 1920039.4123270542,
+    "en": "$1.92M",
+    "pt": "US$ 1,92 mi"
+  },
+  "rule_points_truth_mcse": {
+    "value": 45826.567824921025,
+    "en": "$46K",
+    "pt": "US$ 46 mil"
+  },
+  "rule_points_holdout": {
+    "value": 1920857.5,
+    "en": "$1.92M",
+    "pt": "US$ 1,92 mi"
+  },
+  "rule_points_holdout_mcse": {
+    "value": 254000.7042125287,
+    "en": "$254K",
+    "pt": "US$ 254 mil"
+  },
+  "rule_propensity_truth": {
+    "value": 1856106.2463678357,
+    "en": "$1.86M",
+    "pt": "US$ 1,86 mi"
+  },
+  "rule_propensity_truth_mcse": {
+    "value": 46532.18557128704,
+    "en": "$47K",
+    "pt": "US$ 47 mil"
+  },
+  "rule_propensity_holdout": {
+    "value": 1867892.5,
+    "en": "$1.87M",
+    "pt": "US$ 1,87 mi"
+  },
+  "rule_propensity_holdout_mcse": {
+    "value": 214836.8643105189,
+    "en": "$215K",
+    "pt": "US$ 215 mil"
+  },
+  "rule_random_truth": {
+    "value": 822384.5274024587,
+    "en": "$822K",
+    "pt": "US$ 822 mil"
+  },
+  "rule_random_truth_mcse": {
+    "value": 22055.44112059472,
+    "en": "$22K",
+    "pt": "US$ 22 mil"
+  },
+  "rule_random_holdout": {
+    "value": 560652.5,
+    "en": "$561K",
+    "pt": "US$ 561 mil"
+  },
+  "rule_random_holdout_mcse": {
+    "value": 173648.3526402455,
+    "en": "$174K",
+    "pt": "US$ 174 mil"
+  },
+  "rule_uplift_truth": {
+    "value": 1830867.4646517183,
+    "en": "$1.83M",
+    "pt": "US$ 1,83 mi"
+  },
+  "rule_uplift_truth_mcse": {
+    "value": 48086.350550447445,
+    "en": "$48K",
+    "pt": "US$ 48 mil"
+  },
+  "rule_uplift_holdout": {
+    "value": 1910400.0,
+    "en": "$1.91M",
+    "pt": "US$ 1,91 mi"
+  },
+  "rule_uplift_holdout_mcse": {
+    "value": 195557.3895103564,
+    "en": "$196K",
+    "pt": "US$ 196 mil"
+  },
+  "rule_value_uplift_truth": {
+    "value": 1938178.6366473727,
+    "en": "$1.94M",
+    "pt": "US$ 1,94 mi"
+  },
+  "rule_value_uplift_truth_mcse": {
+    "value": 45391.159880519466,
+    "en": "$45K",
+    "pt": "US$ 45 mil"
+  },
+  "rule_value_uplift_holdout": {
+    "value": 2048612.5,
+    "en": "$2.05M",
+    "pt": "US$ 2,05 mi"
+  },
+  "rule_value_uplift_holdout_mcse": {
+    "value": 171961.96503706244,
+    "en": "$172K",
+    "pt": "US$ 172 mil"
+  },
+  "overlap_learned": {
+    "value": 0.08621794871794872,
+    "en": "8.6%",
+    "pt": "8,6%"
+  },
+  "overlap_true": {
+    "value": 0.10282051282051283,
+    "en": "10.3%",
+    "pt": "10,3%"
+  },
+  "inflation_opp": {
+    "value": 3.899498858057578,
+    "en": "3.90",
+    "pt": "3,90"
+  },
+  "inflation_arr": {
+    "value": 0.8362605975498842,
+    "en": "0.84",
+    "pt": "0,84"
+  },
+  "spill_outside_called": {
+    "value": 0.33676238541852904,
+    "en": "33.7%",
+    "pt": "33,7%"
+  },
+  "qini_randomized_T": {
+    "value": 0.1365050349806452,
+    "en": "0.137",
+    "pt": "0,137"
+  },
+  "qini_randomized_T_mcse": {
+    "value": 0.027487473037913355,
+    "en": "0.027",
+    "pt": "0,027"
+  },
+  "qini_randomized_X": {
+    "value": 0.20364525815080622,
+    "en": "0.204",
+    "pt": "0,204"
+  },
+  "qini_randomized_X_mcse": {
+    "value": 0.031546696946172334,
+    "en": "0.032",
+    "pt": "0,032"
+  },
+  "qini_randomized_DR": {
+    "value": 0.1496744287644904,
+    "en": "0.150",
+    "pt": "0,150"
+  },
+  "qini_randomized_DR_mcse": {
+    "value": 0.02951993223352738,
+    "en": "0.030",
+    "pt": "0,030"
+  },
+  "qini_randomized_causal_forest": {
+    "value": 0.265430987486297,
+    "en": "0.265",
+    "pt": "0,265"
+  },
+  "qini_randomized_causal_forest_mcse": {
+    "value": 0.017665467550757718,
+    "en": "0.018",
+    "pt": "0,018"
+  },
+  "qini_observational_T": {
+    "value": 0.0793560715090745,
+    "en": "0.079",
+    "pt": "0,079"
+  },
+  "qini_observational_T_mcse": {
+    "value": 0.02493325176835102,
+    "en": "0.025",
+    "pt": "0,025"
+  },
+  "qini_observational_X": {
+    "value": 0.04178327792664262,
+    "en": "0.042",
+    "pt": "0,042"
+  },
+  "qini_observational_X_mcse": {
+    "value": 0.03455630330992354,
+    "en": "0.035",
+    "pt": "0,035"
+  },
+  "qini_observational_DR": {
+    "value": 0.1465221378148481,
+    "en": "0.147",
+    "pt": "0,147"
+  },
+  "qini_observational_DR_mcse": {
+    "value": 0.02637613291303848,
+    "en": "0.026",
+    "pt": "0,026"
+  },
+  "qini_observational_causal_forest": {
+    "value": 0.2558836897929952,
+    "en": "0.256",
+    "pt": "0,256"
+  },
+  "qini_observational_causal_forest_mcse": {
+    "value": 0.04062051911389662,
+    "en": "0.041",
+    "pt": "0,041"
+  },
+  "uplift_reps": {
+    "value": 20.0,
+    "en": "20",
+    "pt": "20"
+  },
+  "check4r_did": {
+    "value": -0.42531733704315283,
+    "en": "-0.425",
+    "pt": "-0,425"
+  },
+  "check4r_did_mcse": {
+    "value": 0.06594098164402107,
+    "en": "0.066",
+    "pt": "0,066"
+  },
+  "check4r_psi": {
+    "value": 0.012346937845440893,
+    "en": "0.012",
+    "pt": "0,012"
+  },
+  "check5_rel_opp": {
+    "value": 4.005925369295788,
+    "en": "4.01",
+    "pt": "4,01"
+  },
+  "check5_rel_arr": {
+    "value": 0.7603633753789669,
+    "en": "0.76",
+    "pt": "0,76"
+  },
+  "gate_seed": {
+    "value": 33.0,
+    "en": "33",
+    "pt": "33"
+  },
+  "check4_auc_pre": {
+    "value": 0.6318489822621701,
+    "en": "0.632",
+    "pt": "0,632"
+  },
+  "check4_auc_post": {
+    "value": 0.6430260143708711,
+    "en": "0.643",
+    "pt": "0,643"
+  },
+  "check4_auc_rise": {
+    "value": 0.011177032108701024,
+    "en": "0.011",
+    "pt": "0,011"
+  },
+  "check4_auc_rise_mcse": {
+    "value": 0.0049551273104732506,
+    "en": "0.005",
+    "pt": "0,005"
+  },
+  "check4_psi": {
+    "value": 0.016781375280106776,
+    "en": "0.017",
+    "pt": "0,017"
+  },
+  "check3r_qini_010": {
+    "value": -0.1019249837411943,
+    "en": "-0.102",
+    "pt": "-0,102"
+  },
+  "check3r_qini_010_mcse": {
+    "value": 0.008293583539407031,
+    "en": "0.008",
+    "pt": "0,008"
+  },
+  "check3r_qini_0": {
+    "value": -0.09091800691620715,
+    "en": "-0.091",
+    "pt": "-0,091"
+  },
+  "check3r_qini_0_mcse": {
+    "value": 0.010317784741856361,
+    "en": "0.010",
+    "pt": "0,010"
+  },
+  "check3r_diff": {
+    "value": -0.011006976824987136,
+    "en": "-0.011",
+    "pt": "-0,011"
+  },
+  "check3r_diff_mcse": {
+    "value": 0.010982025125926827,
+    "en": "0.011",
+    "pt": "0,011"
+  },
+  "loop_inc_arr_0": {
+    "value": 1863927.338508502,
+    "en": "$1.86M",
+    "pt": "US$ 1,86 mi"
+  },
+  "loop_explore_cost_0": {
+    "value": 0.0,
+    "en": "$0",
+    "pt": "US$ 0"
+  },
+  "loop_qini_last_0": {
+    "value": -0.09091800691620716,
+    "en": "-0.091",
+    "pt": "-0,091"
+  },
+  "loop_qini_last_0_mcse": {
+    "value": 0.010317784741856361,
+    "en": "0.010",
+    "pt": "0,010"
+  },
+  "loop_inc_arr_5": {
+    "value": 1837695.0363578028,
+    "en": "$1.84M",
+    "pt": "US$ 1,84 mi"
+  },
+  "loop_explore_cost_5": {
+    "value": 19851.432413471874,
+    "en": "$20K",
+    "pt": "US$ 20 mil"
+  },
+  "loop_qini_last_5": {
+    "value": -0.08314230083616932,
+    "en": "-0.083",
+    "pt": "-0,083"
+  },
+  "loop_qini_last_5_mcse": {
+    "value": 0.011590263333778215,
+    "en": "0.012",
+    "pt": "0,012"
+  },
+  "loop_inc_arr_10": {
+    "value": 1834607.510157497,
+    "en": "$1.83M",
+    "pt": "US$ 1,83 mi"
+  },
+  "loop_explore_cost_10": {
+    "value": 45449.15132916765,
+    "en": "$45K",
+    "pt": "US$ 45 mil"
+  },
+  "loop_qini_last_10": {
+    "value": -0.10192498374119427,
+    "en": "-0.102",
+    "pt": "-0,102"
+  },
+  "loop_qini_last_10_mcse": {
+    "value": 0.008293583539407031,
+    "en": "0.008",
+    "pt": "0,008"
+  },
+  "loop_inc_arr_20": {
+    "value": 1820873.932015856,
+    "en": "$1.82M",
+    "pt": "US$ 1,82 mi"
+  },
+  "loop_explore_cost_20": {
+    "value": 102265.45079933715,
+    "en": "$102K",
+    "pt": "US$ 102 mil"
+  },
+  "loop_qini_last_20": {
+    "value": -0.09259665786501002,
+    "en": "-0.093",
+    "pt": "-0,093"
+  },
+  "loop_qini_last_20_mcse": {
+    "value": 0.009976940969151622,
+    "en": "0.010",
+    "pt": "0,010"
+  },
+  "diag_qini_5": {
+    "value": -0.01053496260850163,
+    "en": "-0.011",
+    "pt": "-0,011"
+  },
+  "diag_minus_all_5": {
+    "value": 0.0726073382276677,
+    "en": "0.073",
+    "pt": "0,073"
+  },
+  "diag_minus_all_5_mcse": {
+    "value": 0.019267130573690516,
+    "en": "0.019",
+    "pt": "0,019"
+  },
+  "diag_qini_10": {
+    "value": -0.03164268607779251,
+    "en": "-0.032",
+    "pt": "-0,032"
+  },
+  "diag_minus_all_10": {
+    "value": 0.07028229766340174,
+    "en": "0.070",
+    "pt": "0,070"
+  },
+  "diag_minus_all_10_mcse": {
+    "value": 0.022303543248210135,
+    "en": "0.022",
+    "pt": "0,022"
+  },
+  "diag_qini_20": {
+    "value": -0.04296593688391506,
+    "en": "-0.043",
+    "pt": "-0,043"
+  },
+  "diag_minus_all_20": {
+    "value": 0.04963072098109497,
+    "en": "0.050",
+    "pt": "0,050"
+  },
+  "diag_minus_all_20_mcse": {
+    "value": 0.02372351561387064,
+    "en": "0.024",
+    "pt": "0,024"
+  },
+  "diag_reading": {
+    "value": null,
+    "en": "supports the hypothesis",
+    "pt": "apoia a hipótese"
+  },
+  "minutes_world": {
+    "value": 1.0,
+    "en": "1",
+    "pt": "1"
+  },
+  "minutes_truth": {
+    "value": 51.0,
+    "en": "51",
+    "pt": "51"
+  },
+  "minutes_scoring": {
+    "value": 5.0,
+    "en": "5",
+    "pt": "5"
+  },
+  "minutes_uplift": {
+    "value": 26.0,
+    "en": "26",
+    "pt": "26"
+  },
+  "minutes_loop": {
+    "value": 13.0,
+    "en": "13",
+    "pt": "13"
+  },
+  "minutes_diagnostic": {
+    "value": 7.0,
+    "en": "7",
+    "pt": "7"
+  }
+}

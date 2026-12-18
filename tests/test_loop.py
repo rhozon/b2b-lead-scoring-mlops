@@ -100,3 +100,34 @@ def test_rule_factories_build_score_policies(random_log):
                  static_rule(lambda X: X.points, lambda st, el: el, explore=0.05, name="points")):
         pol = make(random_log, st)
         assert isinstance(pol, ScorePolicy)
+
+
+@pytest.fixture(scope="module")
+def exploring_log():
+    """Production calls from a random top list with a 30% holdout (K = 6 at tiny scale, so 10% would
+    round to none) and 20% exploration."""
+    w = World(load_world_config(scale="tiny", drifts=True), 9)
+    g = np.random.default_rng(2)
+    rule = static_rule(lambda el: pd.Series(g.random(len(el)), index=el.index), lambda st, el: el, explore=0.2,
+                       holdout=0.3, name="random", top_is_random=True)
+    return run_production(w, rule, retrain_every="never", end=date(2025, 6, 30))
+
+
+def test_uplift_rule_controls_choose_rows(exploring_log):
+    from leadflow.loop import _cate_rows, choose_controls, uplift_rule
+
+    rows = log_rows(exploring_log, date(2025, 7, 1), exploring_log.weeks("production"))
+    assert rows.explored.sum() > 0 and rows.holdout.sum() > 0
+    assert ((rows.explored == 1) <= (rows.t == 1)).all() and not ((rows.explored == 1) & (rows.holdout == 1)).any()
+    every = choose_controls(rows, "all")
+    assert ((every.t == 0) & (every.holdout == 0)).any()
+    hold = choose_controls(rows, "holdout")
+    assert (hold.t == 1).sum() == (rows.t == 1).sum() and (hold[hold.t == 0].holdout == 1).all()
+    evh = choose_controls(rows, "explored_vs_holdout")
+    assert (evh.t == evh.explored).all() and (evh[evh.t == 0].holdout == 1).all()
+    assert len(evh) == int(rows.explored.sum() + rows.holdout.sum())
+    picked, note = _cate_rows(exploring_log, date(2025, 7, 1), "matured180", 5, {}, "holdout")
+    assert picked is not None and "controls: holdout" in note and (picked[picked.t == 0].holdout == 1).all()
+    st = type("S", (), {"week": date(2025, 7, 1), "observed": exploring_log.observed})()
+    pol = uplift_rule(account_features, explore=0.1, n_jobs=1, min_arm=5, controls="explored_vs_holdout")(exploring_log, st)
+    assert isinstance(pol, ScorePolicy) and "controls: explored_vs_holdout" in exploring_log.models[date(2025, 7, 1)]

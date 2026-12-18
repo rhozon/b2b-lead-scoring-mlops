@@ -17,6 +17,7 @@ from .uplift import CATE_PARAMS, qini, t_learner
 from .world import HORIZON, World
 
 MakePolicy = Callable[[ProductionLog, ProductionState], RoutingPolicy]
+Controls = Literal["all", "holdout", "explored_vs_holdout"]
 
 
 def retrain_schedule(start: date, end: date, every: str) -> list[date]:
@@ -105,7 +106,8 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
     """Account-weeks the rule saw, with the arm, as of `as_of`.
 
     `t` is 1 for accounts called or explored that week and 0 for every other eligible account
-    (holdout or not picked); `holdout` flags the randomized controls; `e` is the account's known
+    (holdout or not picked); `explored` flags the accounts drawn at random from outside the top
+    list; `holdout` flags the randomized controls drawn from the top list; `e` is the account's known
     chance of being called that week (missing for weeks of a rule that randomizes nothing);
     `in_top` flags the top list (called from it or held out of it) and `pi` is the account's chance of
     being put on it.
@@ -119,6 +121,7 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
         f = el.copy()
         f.insert(0, "week", pd.Timestamp(w))
         f["t"] = np.isin(ids, list(sel.called) + list(sel.explore)).astype(int)
+        f["explored"] = np.isin(ids, list(sel.explore)).astype(int)
         f["holdout"] = np.isin(ids, list(sel.holdout)).astype(int)
         f["e"] = log.propensity[w].reindex(ids).to_numpy(dtype=float) if w in log.propensity else np.nan
         f["in_top"] = np.isin(ids, list(sel.called) + list(sel.holdout)).astype(int)
@@ -133,15 +136,32 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
     return decision_outcomes(raw, rows, as_of)
 
 
+def choose_controls(rows: pd.DataFrame, controls: Controls) -> pd.DataFrame:
+    """Production rows an uplift model learns from:
+    - `all`: called or explored accounts against every other eligible account (some of which the
+      rule calls in later weeks, inside their outcome window);
+    - `holdout`: the same treated accounts against the holdout only (drawn at random from the top
+      list and locked out of calls for 26 weeks);
+    - `explored_vs_holdout`: explored accounts (drawn at random from outside the top list) against
+      the holdout; the two arms come from disjoint groups of accounts."""
+    if controls == "all" or not len(rows):
+        return rows
+    if controls == "holdout":
+        return rows[(rows.t == 1) | (rows.holdout == 1)]
+    out = rows[(rows.explored == 1) | (rows.holdout == 1)].copy()
+    out["t"] = out.explored
+    return out
+
+
 def _cate_rows(log: ProductionLog, as_of: date, mature: str, min_arm: int,
-               current: dict[str, RoutingPolicy]) -> tuple[pd.DataFrame | None, str]:
-    """Rows to fit an uplift model on at `as_of`: matured production rows when both arms have at
-    least `min_arm`; otherwise, for the first fit only, the matured legacy rows; otherwise None
-    (keep the current rule)."""
+               current: dict[str, RoutingPolicy], controls: Controls = "all") -> tuple[pd.DataFrame | None, str]:
+    """Rows to fit an uplift model on at `as_of`: matured production rows (see `choose_controls`)
+    when both arms have at least `min_arm`; otherwise, for the first fit only, the matured legacy
+    rows; otherwise None (keep the current rule)."""
     rows = log_rows(log, as_of, log.weeks("production"))
-    rows = rows[rows[mature]] if len(rows) else rows
+    rows = choose_controls(rows[rows[mature]], controls) if len(rows) else rows
     if len(rows) and rows.t.sum() >= min_arm and (1 - rows.t).sum() >= min_arm:
-        return rows, f"fit on {len(rows)} production rows ({int(rows.t.sum())} treated)"
+        return rows, f"fit on {len(rows)} production rows ({int(rows.t.sum())} treated, controls: {controls})"
     if "rule" not in current:
         rows = log_rows(log, as_of, log.weeks("legacy"))
         rows = rows[rows[mature]]
@@ -150,15 +170,17 @@ def _cate_rows(log: ProductionLog, as_of: date, mature: str, min_arm: int,
 
 
 def uplift_rule(featurize: Callable[[pd.DataFrame], pd.DataFrame], explore: float, holdout: float = 0.10,
-                seed: int = 0, outcome: str = "arr180", min_arm: int = 200, n_jobs: int = 4) -> MakePolicy:
+                seed: int = 0, outcome: str = "arr180", min_arm: int = 200, n_jobs: int = 4,
+                controls: Controls = "all") -> MakePolicy:
     """Route by a T-learner CATE on `outcome`, refitted only on matured data the production rule
-    generated. The first fit, before any production label matures, uses the legacy period. A refit
-    with fewer than `min_arm` matured rows in either arm keeps the current rule."""
+    generated (`controls` picks which accounts it learns from, see `choose_controls`). The first fit,
+    before any production label matures, uses the legacy period. A refit with fewer than `min_arm`
+    matured rows in either arm keeps the current rule."""
     current: dict[str, RoutingPolicy] = {}
     mature = "matured180" if outcome in ("arr180", "won180") else "matured90"
 
     def make_policy(log: ProductionLog, state: ProductionState) -> RoutingPolicy:
-        rows, note = _cate_rows(log, state.week, mature, min_arm, current)
+        rows, note = _cate_rows(log, state.week, mature, min_arm, current, controls)
         log.models[state.week] = note
         if rows is None:
             return current["rule"]
@@ -338,7 +360,7 @@ class LoopResult:
 
 def run_loop(world: World, scorer_kind: Literal["uplift", "value_uplift", "propensity"], explore: float,
              quarters: int = 8, holdout: float = 0.10, seed: int = 0, n_jobs: int = 4,
-             start: date = date(2024, 1, 1)) -> LoopResult:
+             start: date = date(2024, 1, 1), controls: Controls = "all") -> LoopResult:
     """Run `quarters` production quarters from `start` under a rule refitted each quarter only on the
     data it generated, and record by week, against the world's truth:
 
@@ -347,12 +369,14 @@ def run_loop(world: World, scorer_kind: Literal["uplift", "value_uplift", "prope
     - `explore_cost`: true ARR uplift of the best-ranked accounts the exploration displaced, minus
       that of the explored accounts (pipeline given up to learn);
     - `holdout_cost`: true ARR uplift of the accounts held out.
+
+    `controls` applies to the uplift rule only (see `choose_controls`).
     """
     from .scoring import account_features
     from .truth import true_uplift
 
     end = (pd.Period(start, "Q") + quarters - 1).end_time.date()
-    make = {"uplift": lambda: uplift_rule(account_features, explore, holdout, seed, n_jobs=n_jobs),
+    make = {"uplift": lambda: uplift_rule(account_features, explore, holdout, seed, n_jobs=n_jobs, controls=controls),
             "value_uplift": lambda: value_uplift_rule(account_features, explore, holdout, seed, n_jobs=n_jobs),
             "propensity": lambda: propensity_rule(account_features, explore, holdout, seed, n_jobs=n_jobs)}[scorer_kind]()
     log = run_production(world, make, "Q", start, end)

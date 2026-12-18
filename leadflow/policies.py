@@ -26,11 +26,16 @@ class NoCall:
 
 @dataclass
 class RandomPolicy:
+    """k accounts drawn at random from the eligible ones; every eligible account has chance k / n."""
+
     name: str = "random"
+    last_propensity: pd.Series | None = field(default=None, init=False, repr=False)
 
     def select(self, state, eligible, k, rng) -> Selection:
         n = min(k, len(eligible))
         ids = rng.choice(eligible.account_id.to_numpy(), size=n, replace=False) if n else []
+        if len(eligible):
+            self.last_propensity = pd.Series(n / len(eligible), index=eligible.account_id.to_numpy())
         return Selection([int(i) for i in ids], [], [])
 
 
@@ -84,7 +89,8 @@ class ScorePolicy:
 
     `explore` is a share of the week's capacity given to accounts drawn at random from all eligible
     accounts outside the top list. `holdout` is the share of the top list drawn not to be called.
-    Both are computed on the week's actual queue size.
+    Both are computed on the week's actual queue size. `top_is_random` says the scorer is a random
+    draw, so every eligible account had the same chance of making the top list.
     """
 
     scorer: Callable[[pd.DataFrame], pd.Series]
@@ -92,7 +98,10 @@ class ScorePolicy:
     holdout: float = 0.10
     explore: float = 0.05
     name: str = "score"
+    top_is_random: bool = False
     last_scores: pd.Series | None = field(default=None, init=False, repr=False)
+    last_propensity: pd.Series | None = field(default=None, init=False, repr=False)
+    last_top_chance: pd.Series | None = field(default=None, init=False, repr=False)
 
     def select(self, state, eligible, k, rng) -> Selection:
         n = len(eligible)
@@ -114,6 +123,12 @@ class ScorePolicy:
         rest_ids = eligible.loc[rest_idx, "account_id"].to_numpy()
         n_explore = min(n_explore, len(rest_ids))
         expl = rng.choice(rest_ids, size=n_explore, replace=False) if n_explore else np.array([], dtype=int)
+        e = np.full(n, n_explore / len(rest_ids) if len(rest_ids) else 0.0)
+        e[: len(top_ids)] = (len(top_ids) - n_hold) / len(top_ids) if len(top_ids) else 0.0
+        ids = np.concatenate([top_ids, rest_ids])
+        self.last_propensity = pd.Series(e, index=ids)
+        pi = np.full(n, len(top_ids) / n) if self.top_is_random else (np.arange(n) < len(top_ids)).astype(float)
+        self.last_top_chance = pd.Series(pi, index=ids)
         return Selection(called, [int(i) for i in hold], [int(i) for i in expl])
 
 

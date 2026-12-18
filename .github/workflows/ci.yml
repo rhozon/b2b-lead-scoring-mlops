@@ -24,3 +24,5 @@ jobs:
         run: uv run pytest -m "not slow" -q
       - name: Warehouse (dbt build and source freshness on the pilot world, staging parity)
         run: uv run pytest -q -m slow tests/test_features.py
+      - name: Uplift (legacy calls against randomized calls, four pilot worlds)
+        run: uv run pytest -q -m slow tests/test_uplift.py

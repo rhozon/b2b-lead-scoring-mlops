@@ -124,20 +124,33 @@ def true_performance(run: Run, scorer: Callable[[pd.DataFrame], Any], day: date,
 
 
 # ---------------------------------------------------------------------------- E2: policy values
+def realized_by_quarter(run: Run, start: date, end: date) -> pd.Series:
+    """Won ARR of opportunities created in each quarter from `start` to `end`; the last quarter also
+    takes those created in the 26-week tail after `end`."""
+    quarters = pd.period_range(start, end, freq="Q")
+    last = quarters[-1]
+    o = run.opps_all
+    o = o[o.is_won & (o.created_date >= pd.Timestamp(start))
+          & (o.created_date <= pd.Timestamp(end + timedelta(weeks=HORIZON)))]
+    q = o.created_date.dt.to_period("Q")
+    q = q.where(q <= last, last)
+    return o.amount.groupby(q).sum().reindex(quarters, fill_value=0.0)
+
+
+def expected_by_quarter(run: Run, picks: list[tuple[date, list[int]]], start: date, end: date) -> pd.Series:
+    """Sum of the true one-shot ARR uplift of the accounts called each week, by quarter."""
+    exp = pd.Series(0.0, index=pd.period_range(start, end, freq="Q"))
+    for week, ids in picks:
+        if ids:
+            po = run.potential_outcomes(week, np.asarray(ids, dtype=int))
+            exp[pd.Period(week, "Q")] += float((po.arr180_1 - po.arr180_0).sum())
+    return exp
+
+
 def _rep_values(cfg: WorldConfig, seed: int, policies: dict[str, RoutingPolicy], start: date, end: date) -> list[dict]:
     w = World(cfg, seed)
     quarters = pd.period_range(start, end, freq="Q")
-    last = quarters[-1]
-
-    def realized(run: Run) -> pd.Series:
-        o = run.opps_all
-        o = o[o.is_won & (o.created_date >= pd.Timestamp(start))
-              & (o.created_date <= pd.Timestamp(end + timedelta(weeks=HORIZON)))]
-        q = o.created_date.dt.to_period("Q")
-        q = q.where(q <= last, last)
-        return o.amount.groupby(q).sum().reindex(quarters, fill_value=0.0)
-
-    base = realized(w.run(NoCall(), start, end))
+    base = realized_by_quarter(w.run(NoCall(), start, end), start, end)
     rows = []
     for name, pol in policies.items():
         picks: list[tuple[date, list[int]]] = []
@@ -147,12 +160,8 @@ def _rep_values(cfg: WorldConfig, seed: int, policies: dict[str, RoutingPolicy],
                 picks.append((week, list(sel.called) + list(sel.explore)))
 
         run = w.run(pol, start, end, recorder=rec)
-        real = realized(run) - base
-        exp = pd.Series(0.0, index=quarters)
-        for week, ids in picks:
-            if ids:
-                po = run.potential_outcomes(week, np.asarray(ids, dtype=int))
-                exp[pd.Period(week, "Q")] += float((po.arr180_1 - po.arr180_0).sum())
+        real = realized_by_quarter(run, start, end) - base
+        exp = expected_by_quarter(run, picks, start, end)
         for q in quarters:
             rows.append({"seed": seed, "policy": name, "quarter": str(q), "realized": float(real[q]),
                          "expected": float(exp[q])})

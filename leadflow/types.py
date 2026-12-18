@@ -76,6 +76,8 @@ class DriftEvent:
 
 @dataclass
 class Est:
+    """An estimate with its standard error and 95% interval."""
+
     value: float
     se: float
     ci: tuple[float, float]
@@ -89,6 +91,11 @@ class ProductionLog:
     - `features[week]`: the eligible frame the rule saw (observable columns only);
     - `selections[week]`: what it chose;
     - `scores[week]`: the scores it ranked by, indexed by account (production weeks of score rules);
+    - `propensity[week]`: each eligible account's known chance of being called that week, for rules
+      that randomize (holdout, exploration or a random draw);
+    - `top_chance[week]`: each eligible account's chance of being put on the top list, whose held-out
+      accounts are locked out of calls for 26 weeks (1 or 0 for a score rule, the list share for a
+      random score);
     - `phase[week]`: "legacy" or "production";
     - `retrain_dates` and `models[date]`: when a model was fitted or kept, and a short note on it.
 
@@ -103,6 +110,8 @@ class ProductionLog:
     features: dict[date, pd.DataFrame] = field(default_factory=dict)
     selections: dict[date, Selection] = field(default_factory=dict)
     scores: dict[date, pd.Series] = field(default_factory=dict)
+    propensity: dict[date, pd.Series] = field(default_factory=dict)
+    top_chance: dict[date, pd.Series] = field(default_factory=dict)
     phase: dict[date, str] = field(default_factory=dict)
     models: dict[date, str] = field(default_factory=dict)
     observed: Callable[[], RawTables | None] = field(default=lambda: None)

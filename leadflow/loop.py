@@ -3,14 +3,17 @@ rule can see at each refit."""
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Literal
 
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
 from .policies import ScorePolicy
-from .types import ProductionLog, ProductionState, RawTables, RoutingPolicy, Selection
-from .uplift import t_learner
+from .types import Est, ProductionLog, ProductionState, RawTables, RoutingPolicy, Selection
+from .uplift import CATE_PARAMS, qini, t_learner
 from .world import HORIZON, World
 
 MakePolicy = Callable[[ProductionLog, ProductionState], RoutingPolicy]
@@ -47,6 +50,12 @@ class _Retraining:
         scores = getattr(self.inner, "last_scores", None)
         if scores is not None:
             self.log.scores[state.week] = scores
+        prop = getattr(self.inner, "last_propensity", None)
+        if prop is not None:
+            self.log.propensity[state.week] = prop
+        top = getattr(self.inner, "last_top_chance", None)
+        if top is not None:
+            self.log.top_chance[state.week] = top
         return sel
 
 
@@ -96,7 +105,10 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
     """Account-weeks the rule saw, with the arm, as of `as_of`.
 
     `t` is 1 for accounts called or explored that week and 0 for every other eligible account
-    (holdout or not picked); `holdout` flags the randomized controls.
+    (holdout or not picked); `holdout` flags the randomized controls; `e` is the account's known
+    chance of being called that week (missing for weeks of a rule that randomizes nothing);
+    `in_top` flags the top list (called from it or held out of it) and `pi` is the account's chance of
+    being put on it.
     """
     frames = []
     for w in (log.weeks() if weeks is None else weeks):
@@ -108,6 +120,9 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
         f.insert(0, "week", pd.Timestamp(w))
         f["t"] = np.isin(ids, list(sel.called) + list(sel.explore)).astype(int)
         f["holdout"] = np.isin(ids, list(sel.holdout)).astype(int)
+        f["e"] = log.propensity[w].reindex(ids).to_numpy(dtype=float) if w in log.propensity else np.nan
+        f["in_top"] = np.isin(ids, list(sel.called) + list(sel.holdout)).astype(int)
+        f["pi"] = log.top_chance[w].reindex(ids).to_numpy(dtype=float) if w in log.top_chance else np.nan
         frames.append(f)
     if not frames:
         return pd.DataFrame()
@@ -116,6 +131,22 @@ def log_rows(log: ProductionLog, as_of: date, weeks: list[date] | None = None) -
     if raw is None:
         raise RuntimeError("the log has no observed tables yet")
     return decision_outcomes(raw, rows, as_of)
+
+
+def _cate_rows(log: ProductionLog, as_of: date, mature: str, min_arm: int,
+               current: dict[str, RoutingPolicy]) -> tuple[pd.DataFrame | None, str]:
+    """Rows to fit an uplift model on at `as_of`: matured production rows when both arms have at
+    least `min_arm`; otherwise, for the first fit only, the matured legacy rows; otherwise None
+    (keep the current rule)."""
+    rows = log_rows(log, as_of, log.weeks("production"))
+    rows = rows[rows[mature]] if len(rows) else rows
+    if len(rows) and rows.t.sum() >= min_arm and (1 - rows.t).sum() >= min_arm:
+        return rows, f"fit on {len(rows)} production rows ({int(rows.t.sum())} treated)"
+    if "rule" not in current:
+        rows = log_rows(log, as_of, log.weeks("legacy"))
+        rows = rows[rows[mature]]
+        return rows, f"fit on {len(rows)} legacy rows ({int(rows.t.sum())} treated)"
+    return None, "kept"
 
 
 def uplift_rule(featurize: Callable[[pd.DataFrame], pd.DataFrame], explore: float, holdout: float = 0.10,
@@ -127,24 +158,214 @@ def uplift_rule(featurize: Callable[[pd.DataFrame], pd.DataFrame], explore: floa
     mature = "matured180" if outcome in ("arr180", "won180") else "matured90"
 
     def make_policy(log: ProductionLog, state: ProductionState) -> RoutingPolicy:
-        as_of = state.week
-        rows = log_rows(log, as_of, log.weeks("production"))
-        rows = rows[rows[mature]] if len(rows) else rows
-        enough = len(rows) and rows.t.sum() >= min_arm and (1 - rows.t).sum() >= min_arm
-        if enough:
-            note = f"fit on {len(rows)} production rows ({int(rows.t.sum())} treated)"
-        elif "rule" not in current:
-            rows = log_rows(log, as_of, log.weeks("legacy"))
-            rows = rows[rows[mature]]
-            note = f"fit on {len(rows)} legacy rows ({int(rows.t.sum())} treated)"
-        else:
-            log.models[as_of] = "kept"
+        rows, note = _cate_rows(log, state.week, mature, min_arm, current)
+        log.models[state.week] = note
+        if rows is None:
             return current["rule"]
         fit = t_learner(featurize(rows), rows[outcome], rows.t, seed=seed + 7 * len(log.retrain_dates), n_jobs=n_jobs)
         rule = ScorePolicy(scorer=fit.cate, featurize=lambda st, el: featurize(el), holdout=holdout,
                            explore=explore, name="uplift_t")
         current["rule"] = rule
-        log.models[as_of] = note
         return rule
 
     return make_policy
+
+
+def value_uplift_rule(featurize: Callable[[pd.DataFrame], pd.DataFrame], explore: float, holdout: float = 0.10,
+                      seed: int = 0, min_arm: int = 200, n_jobs: int = 4) -> MakePolicy:
+    """Route by the uplift in the chance of a win within 180 days (T-learner) times the expected ARR
+    of a win (lognormal value model on company size and sector), refitted like `uplift_rule`."""
+    from .accounts import value_model
+
+    current: dict[str, RoutingPolicy] = {}
+
+    def make_policy(log: ProductionLog, state: ProductionState) -> RoutingPolicy:
+        rows, note = _cate_rows(log, state.week, "matured180", min_arm, current)
+        log.models[state.week] = note
+        if rows is None:
+            return current["rule"]
+        X = featurize(rows)
+        fit = t_learner(X, rows.won180, rows.t, seed=seed + 7 * len(log.retrain_dates), n_jobs=n_jobs)
+        vm = value_model(X, rows.won180, rows.arr180.where(rows.won180 > 0))
+
+        def score(Z: pd.DataFrame) -> pd.Series:
+            return fit.cate(Z) * vm.arr_if_won(Z)
+
+        rule = ScorePolicy(scorer=score, featurize=lambda st, el: featurize(el), holdout=holdout, explore=explore,
+                           name="value_uplift")
+        current["rule"] = rule
+        return rule
+
+    return make_policy
+
+
+def propensity_rule(featurize: Callable[[pd.DataFrame], pd.DataFrame], explore: float, holdout: float = 0.10,
+                    seed: int = 0, n_jobs: int = 4, window_weeks: int = 104) -> MakePolicy:
+    """Route by the chance of an opportunity within 90 days (LightGBM on the account's engagement,
+    size and sector, S2), refitted on the matured rows of the last `window_weeks` weeks."""
+    from .scoring import fit_lgbm
+
+    def make_policy(log: ProductionLog, state: ProductionState) -> RoutingPolicy:
+        as_of = state.week
+        rows = log_rows(log, as_of, [w for w in log.weeks() if w >= as_of - timedelta(weeks=window_weeks)])
+        rows = rows[rows.matured90]
+        fit = fit_lgbm(featurize(rows), rows.opp90, seed=seed + 7 * len(log.retrain_dates), n_jobs=n_jobs)
+        log.models[as_of] = f"fit on {len(rows)} rows"
+        return ScorePolicy(scorer=fit.predict, featurize=lambda st, el: featurize(el), holdout=holdout,
+                           explore=explore, name="propensity")
+
+    return make_policy
+
+
+def static_rule(scorer: Callable[[pd.DataFrame], pd.Series],
+                featurize: Callable[[ProductionState, pd.DataFrame], pd.DataFrame], explore: float,
+                holdout: float = 0.10, name: str = "score", top_is_random: bool = False) -> MakePolicy:
+    """A score rule that is never refitted (points, or a random score)."""
+    rule = ScorePolicy(scorer=scorer, featurize=featurize, holdout=holdout, explore=explore, name=name,
+                       top_is_random=top_is_random)
+
+    def make_policy(log: ProductionLog, state: ProductionState) -> RoutingPolicy:
+        log.models[state.week] = "static"
+        return rule
+
+    return make_policy
+
+
+def _top_rows(log: ProductionLog, as_of: date, weeks: list[date] | None, outcome: str) -> pd.DataFrame:
+    rows = log_rows(log, as_of, weeks)
+    rows = rows[rows["matured90" if outcome == "opp90" else "matured180"]].reset_index(drop=True)
+    if rows.pi.isna().any():
+        raise ValueError("some weeks have no top list (a rule without a locked holdout)")
+    return rows
+
+
+def _est(value: float, var: float, note: str) -> Est:
+    se = float(np.sqrt(var))
+    return Est(float(value), se, (value - 1.96 * se, value + 1.96 * se), note)
+
+
+def holdout_value(log: ProductionLog, as_of: date, weeks: list[date] | None = None, outcome: str = "arr180") -> Est:
+    """Incremental `outcome` of the accounts the rule called from its top list in `weeks`, against
+    the accounts held out of that list (locked out of calls for 26 weeks, so they stay clean
+    controls): the sum of y over called accounts minus the sum of y e / (1 - e) over held-out ones,
+    with e the week's share of the list that was called. Explored accounts are not included: their
+    controls are accounts the rule may still call later. Weeks whose list had no held-out account
+    are left out (named in the note)."""
+    rows = _top_rows(log, as_of, weeks, outcome)
+    top = rows[rows.in_top == 1]
+    e_all = top.groupby("week").t.transform("mean")
+    n_out = int(top.week[e_all >= 1].nunique())
+    top, e = top[e_all < 1], e_all[e_all < 1].to_numpy()
+    t, y = top.t.to_numpy(), top[outcome].to_numpy(dtype=float)
+    d = np.where(t == 1, y, -y * e / (1 - e))
+    var = float(((d - d.mean()) ** 2).sum()) if len(d) else float("nan")
+    note = f"called against held out on {len(top)} top-list account-weeks ({int(t.sum())} called)"
+    if n_out:
+        note += f"; {n_out} weeks with no held-out account left out"
+    return _est(d.sum(), var, note)
+
+
+def policy_value_estimate(log: ProductionLog, scorer: Callable[[pd.DataFrame], pd.Series], k: int, as_of: date,
+                          weeks: list[date] | None = None, outcome: str = "arr180",
+                          featurize: Callable[[pd.DataFrame], pd.DataFrame] | None = None,
+                          seed: int = 0, n_jobs: int = 4) -> Est:
+    """Doubly robust off-policy value: the incremental `outcome` a rule calling the top `k` eligible
+    accounts by `scorer(eligible frame)` each week would have produced, from the logged rule's top
+    list (called against held out, the clean randomized contrast).
+
+    Outcome models per arm, fitted on the top-list rows (cross-fitted there), give m = mu1 - mu0 for
+    every pick. Picks that were on the logged top list add the doubly robust correction
+    t (y - mu1) / e - (1 - t) (y - mu0) / (1 - e) divided by their chance pi of being on that list;
+    with a random logged list (pi the list share) the estimate is unbiased, with a score list
+    (pi = 0 off the list) those picks rest on the outcome models alone (share given in the note).
+    The variance counts the correction only, not the outcome models' error. The candidate is
+    evaluated on the accounts the logged rule left eligible, so the effect of its own past calls on
+    later weeks is not included."""
+    from sklearn.model_selection import GroupKFold
+
+    from .scoring import account_features
+
+    fz = featurize or account_features
+    rows = _top_rows(log, as_of, weeks, outcome)
+    X, y, t = fz(rows), rows[outcome].to_numpy(dtype=float), rows.t.to_numpy()
+    top = rows.in_top.to_numpy() == 1
+    e = np.where(top, rows.groupby(["week", "in_top"]).t.transform("mean").to_numpy(), np.nan)
+
+    def fit(idx: np.ndarray) -> tuple[lgb.LGBMRegressor, lgb.LGBMRegressor]:
+        ti = t[idx] == 1
+        m0 = lgb.LGBMRegressor(**CATE_PARAMS, random_state=seed, n_jobs=n_jobs).fit(X.iloc[idx[~ti]], y[idx[~ti]])
+        m1 = lgb.LGBMRegressor(**CATE_PARAMS, random_state=seed + 1, n_jobs=n_jobs).fit(X.iloc[idx[ti]], y[idx[ti]])
+        return m0, m1
+
+    mu0, mu1 = np.zeros(len(rows)), np.zeros(len(rows))
+    top_idx = np.flatnonzero(top)
+    for a, b in GroupKFold(2).split(top_idx, groups=rows.account_id.to_numpy()[top_idx]):
+        m0, m1 = fit(top_idx[a])
+        mu0[top_idx[b]], mu1[top_idx[b]] = m0.predict(X.iloc[top_idx[b]]), m1.predict(X.iloc[top_idx[b]])
+    off = np.flatnonzero(~top)
+    if len(off):
+        m0, m1 = fit(top_idx)
+        mu0[off], mu1[off] = m0.predict(X.iloc[off]), m1.predict(X.iloc[off])
+    m = mu1 - mu0
+    corr = np.zeros(len(rows))
+    ee = np.where(top, e, 0.5)
+    corr[top] = (t * (y - mu1) / ee - (1 - t) * (y - mu0) / (1 - ee))[top]
+    picks = []
+    for w in sorted(rows.week.unique()):
+        el = log.features[pd.Timestamp(w).date()]
+        s = pd.Series(np.asarray(scorer(el), dtype=float), index=el.account_id.to_numpy())
+        picks.append(pd.DataFrame({"week": pd.Timestamp(w), "account_id": s.sort_values(
+            ascending=False, kind="mergesort").index[:k]}))
+    sel = rows[["week", "account_id"]].reset_index().merge(pd.concat(picks), on=["week", "account_id"])["index"]
+    i = sel.to_numpy()
+    pi = rows.pi.to_numpy()[i]
+    on = top[i] & (pi > 0)
+    h = np.where(on, (corr[i] - 0.0) / np.where(on, pi, 1.0), 0.0)
+    value = float(m[i].sum() + h.sum())
+    var = float((h[on] ** 2 * (1 - pi[on])).sum())
+    unsupported = float((pi == 0).mean()) if len(i) else float("nan")
+    return _est(value, var, f"doubly robust over {len(i)} picks, {int(on.sum())} on the logged top list; "
+                            f"{unsupported:.0%} of picks could not have been on it (outcome models only)")
+
+
+@dataclass
+class LoopResult:
+    kind: str
+    explore: float
+    weekly: pd.DataFrame
+    log: ProductionLog
+
+
+def run_loop(world: World, scorer_kind: Literal["uplift", "value_uplift", "propensity"], explore: float,
+             quarters: int = 8, holdout: float = 0.10, seed: int = 0, n_jobs: int = 4,
+             start: date = date(2024, 1, 1)) -> LoopResult:
+    """Run `quarters` production quarters from `start` under a rule refitted each quarter only on the
+    data it generated, and record by week, against the world's truth:
+
+    - `qini`: the rule's ranking against the true ARR uplift of the eligible accounts;
+    - `inc_arr`: the true ARR uplift of the accounts called and explored;
+    - `explore_cost`: true ARR uplift of the best-ranked accounts the exploration displaced, minus
+      that of the explored accounts (pipeline given up to learn);
+    - `holdout_cost`: true ARR uplift of the accounts held out.
+    """
+    from .scoring import account_features
+    from .truth import true_uplift
+
+    end = (pd.Period(start, "Q") + quarters - 1).end_time.date()
+    make = {"uplift": lambda: uplift_rule(account_features, explore, holdout, seed, n_jobs=n_jobs),
+            "value_uplift": lambda: value_uplift_rule(account_features, explore, holdout, seed, n_jobs=n_jobs),
+            "propensity": lambda: propensity_rule(account_features, explore, holdout, seed, n_jobs=n_jobs)}[scorer_kind]()
+    log = run_production(world, make, "Q", start, end)
+    recs = []
+    for wk in log.weeks("production"):
+        sel, s = log.selections[wk], log.scores[wk]
+        tu = true_uplift(log.run, wk)
+        top = set(sel.called) | set(sel.holdout)
+        rest = s.drop(index=[i for i in top if i in s.index]).sort_values(ascending=False, kind="mergesort")
+        displaced = rest.index[: len(sel.explore)]
+        recs.append({"week": pd.Timestamp(wk), "quarter": str(pd.Period(wk, "Q")), "qini": qini(s, tu),
+                     "inc_arr": float(tu.reindex(list(sel.called) + list(sel.explore)).sum()),
+                     "explore_cost": float(tu.reindex(displaced).sum() - tu.reindex(sel.explore).sum()),
+                     "holdout_cost": float(tu.reindex(sel.holdout).sum()),
+                     "n_called": len(sel.called), "n_explore": len(sel.explore), "n_holdout": len(sel.holdout)})
+    return LoopResult(scorer_kind, explore, pd.DataFrame(recs), log)

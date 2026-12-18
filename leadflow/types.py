@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 import numpy as np
 import pandas as pd
@@ -59,6 +59,19 @@ class RoutingPolicy(Protocol):
 class Truth:
     value: float
     mcse: float
+
+
+@dataclass
+class DriftEvent:
+    """A planted drift and the harm it does to the 2023 champion, measured against a twin world where
+    only that drift is neutralized (same seed, same draws)."""
+
+    name: str
+    start: date
+    kind: Literal["benign", "harmful"]
+    harm_auc: float
+    harm_oe: float
+    note: str = ""
 
 
 @dataclass

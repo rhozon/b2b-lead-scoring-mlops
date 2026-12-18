@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+mlruns/
+mlartifacts/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+.venv/

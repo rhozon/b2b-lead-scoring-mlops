@@ -1,0 +1,4793 @@
+{
+  "unit": "US$ of incremental won ARR over no calls, 2024-01-01 to 2025-12-31 (last quarter takes the 26-week tail)",
+  "k": 300,
+  "reps": 20,
+  "realized_total": [
+    {
+      "policy": "random",
+      "mean": 3523530.0,
+      "mcse": 268020.1165957511
+    },
+    {
+      "policy": "legacy_points",
+      "mean": 10306595.0,
+      "mcse": 385659.1394152013
+    },
+    {
+      "policy": "oracle_p_called",
+      "mean": 32290430.0,
+      "mcse": 679705.5217673699
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "mean": 33405235.0,
+      "mcse": 638719.7718988147
+    }
+  ],
+  "expected_total": [
+    {
+      "policy": "random",
+      "mean": 5138380.755334737,
+      "mcse": 97469.7997361574
+    },
+    {
+      "policy": "legacy_points",
+      "mean": 13334319.622415688,
+      "mcse": 224730.9466553229
+    },
+    {
+      "policy": "oracle_p_called",
+      "mean": 39703722.01777999,
+      "mcse": 642122.6386988364
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "mean": 41419418.69756977,
+      "mcse": 661718.3266158743
+    }
+  ],
+  "by_quarter": [
+    {
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 678225.0,
+      "expected": 542915.931567712,
+      "realized_mcse": 64522.3555199444,
+      "expected_mcse": 16614.5254387933
+    },
+    {
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 692485.0,
+      "expected": 630227.1173670837,
+      "realized_mcse": 67490.6244073555,
+      "expected_mcse": 19666.3269162726
+    },
+    {
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 488145.0,
+      "expected": 524593.2412059314,
+      "realized_mcse": 83364.1521704939,
+      "expected_mcse": 17846.7394103415
+    },
+    {
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 242555.0,
+      "expected": 983829.2010895297,
+      "realized_mcse": 74755.4185591076,
+      "expected_mcse": 31638.0226431543
+    },
+    {
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 421255.0,
+      "expected": 494931.1976153312,
+      "realized_mcse": 77715.9580154756,
+      "expected_mcse": 17638.4372164747
+    },
+    {
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 374035.0,
+      "expected": 501997.1805555706,
+      "realized_mcse": 44572.7969169537,
+      "expected_mcse": 14216.4195636522
+    },
+    {
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 354020.0,
+      "expected": 486652.5349845805,
+      "realized_mcse": 66959.1786876625,
+      "expected_mcse": 13673.7731013659
+    },
+    {
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 272810.0,
+      "expected": 973234.3509489974,
+      "realized_mcse": 106065.2390847504,
+      "expected_mcse": 25044.1234173883
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1427830.0,
+      "expected": 1188339.3944461334,
+      "realized_mcse": 87890.0276062738,
+      "expected_mcse": 33907.2211208377
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1038990.0,
+      "expected": 1285157.2277798285,
+      "realized_mcse": 64453.0297764847,
+      "expected_mcse": 32352.5080997347
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1353295.0,
+      "expected": 1464440.5543096687,
+      "realized_mcse": 80225.2383424647,
+      "expected_mcse": 35248.216955241
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1736900.0,
+      "expected": 2702029.91002022,
+      "realized_mcse": 159719.4192787365,
+      "expected_mcse": 67227.8040543547
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1168770.0,
+      "expected": 1214558.6629795341,
+      "realized_mcse": 122165.4460794437,
+      "expected_mcse": 17262.1868238315
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1191090.0,
+      "expected": 1379772.17487332,
+      "realized_mcse": 170586.386496387,
+      "expected_mcse": 30540.3648567197
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1294645.0,
+      "expected": 1382884.0928624056,
+      "realized_mcse": 164972.2238941421,
+      "expected_mcse": 38495.5848459706
+    },
+    {
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1095075.0,
+      "expected": 2717137.6051445776,
+      "realized_mcse": 165967.529461417,
+      "expected_mcse": 57572.3379229907
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5361260.0,
+      "expected": 5028350.5637779515,
+      "realized_mcse": 218605.5315908206,
+      "expected_mcse": 113902.5045225194
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4015245.0,
+      "expected": 4261859.154962796,
+      "realized_mcse": 149802.7034881828,
+      "expected_mcse": 83256.4434680636
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4268595.0,
+      "expected": 4566924.622689434,
+      "realized_mcse": 188398.5137212298,
+      "expected_mcse": 98171.6877482437
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 5038390.0,
+      "expected": 7071693.45021153,
+      "realized_mcse": 263738.656019453,
+      "expected_mcse": 93166.9263571382
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3404090.0,
+      "expected": 3557520.130587979,
+      "realized_mcse": 131894.5427824422,
+      "expected_mcse": 71620.8082221738
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3176720.0,
+      "expected": 3842568.9143611104,
+      "realized_mcse": 179222.6985154444,
+      "expected_mcse": 75210.1870379667
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3360245.0,
+      "expected": 4140192.9238980287,
+      "realized_mcse": 208839.4543883184,
+      "expected_mcse": 83604.2851610056
+    },
+    {
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 3665885.0,
+      "expected": 7234612.257291166,
+      "realized_mcse": 258092.1581910943,
+      "expected_mcse": 110177.2806185817
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5196470.0,
+      "expected": 5097470.412449747,
+      "realized_mcse": 165535.3953404719,
+      "expected_mcse": 99714.9959061418
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3941950.0,
+      "expected": 4381485.402721792,
+      "realized_mcse": 133170.8480229735,
+      "expected_mcse": 77855.5877520763
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3477805.0,
+      "expected": 4681504.081137722,
+      "realized_mcse": 136206.4092461762,
+      "expected_mcse": 72195.4633069434
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6215275.0,
+      "expected": 7869424.556055549,
+      "realized_mcse": 250477.6608250094,
+      "expected_mcse": 130980.7700275653
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3307640.0,
+      "expected": 3393747.1910154345,
+      "realized_mcse": 109356.7013324551,
+      "expected_mcse": 51066.7259225653
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3088525.0,
+      "expected": 3916155.7733179787,
+      "realized_mcse": 158536.8738238587,
+      "expected_mcse": 66124.5638787543
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3509880.0,
+      "expected": 4366719.804193262,
+      "realized_mcse": 188318.622999482,
+      "expected_mcse": 73740.8006604571
+    },
+    {
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4667690.0,
+      "expected": 7712911.47667828,
+      "realized_mcse": 204111.2071628446,
+      "expected_mcse": 133119.974186919
+    }
+  ],
+  "oracle_uplift_minus_oracle_propensity": {
+    "mean": 1114805.0,
+    "mcse": 535384.294810992
+  },
+  "per_rep": [
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 753900.0,
+      "expected": 487563.6738366578
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 965500.0,
+      "expected": 675837.5021562619
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 611500.0,
+      "expected": 621245.353759825
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 289300.0,
+      "expected": 903572.3004763148
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 233400.0,
+      "expected": 608363.3586558129
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 654100.0,
+      "expected": 479413.4302343648
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 339600.0,
+      "expected": 352387.3638768718
+    },
+    {
+      "seed": 1154615899,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 761200.0,
+      "expected": 909632.1419426448
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1171800.0,
+      "expected": 1070072.9139435075
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1330700.0,
+      "expected": 1364760.6019806927
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 956900.0,
+      "expected": 1314460.1952029997
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1618700.0,
+      "expected": 2568119.5758405696
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 772200.0,
+      "expected": 1173627.9920392237
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1112500.0,
+      "expected": 1354277.8585412004
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1474400.0,
+      "expected": 1228511.112157806
+    },
+    {
+      "seed": 1154615899,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1009200.0,
+      "expected": 2619514.331589009
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5728800.0,
+      "expected": 4451966.213558899
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4962800.0,
+      "expected": 3892521.6068677623
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4105400.0,
+      "expected": 4369945.975553259
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4813000.0,
+      "expected": 6673796.573775362
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3318100.0,
+      "expected": 3772414.321318754
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2170100.0,
+      "expected": 3663814.1643058164
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 1723500.0,
+      "expected": 3894533.721287021
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 5277000.0,
+      "expected": 6935614.375625154
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5366400.0,
+      "expected": 4594162.703449108
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3824300.0,
+      "expected": 4324655.364548705
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 2632000.0,
+      "expected": 4456750.752905123
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6277000.0,
+      "expected": 7777937.558249902
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 4295300.0,
+      "expected": 3363046.0265266965
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2739700.0,
+      "expected": 3759106.475319337
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3050400.0,
+      "expected": 4125526.971495902
+    },
+    {
+      "seed": 1154615899,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4880200.0,
+      "expected": 7544224.627149309
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 928400.0,
+      "expected": 657129.0121063647
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 420900.0,
+      "expected": 619218.5647224705
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 393300.0,
+      "expected": 563487.6469449736
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 43300.0,
+      "expected": 1108962.7751330545
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 917700.0,
+      "expected": 599159.9241554093
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 367100.0,
+      "expected": 524343.9315574307
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 886900.0,
+      "expected": 612750.7480199207
+    },
+    {
+      "seed": 701524008,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 460500.0,
+      "expected": 1045290.4449770376
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1819500.0,
+      "expected": 1217491.16748854
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1265100.0,
+      "expected": 1391187.4163306039
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1653300.0,
+      "expected": 1651377.0199255606
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2682200.0,
+      "expected": 3117294.2593547106
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1066400.0,
+      "expected": 1251069.2721163053
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 968700.0,
+      "expected": 1410045.045287441
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 852200.0,
+      "expected": 1577477.610395266
+    },
+    {
+      "seed": 701524008,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1318100.0,
+      "expected": 2634266.0368040837
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5616100.0,
+      "expected": 5947278.991634254
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4759200.0,
+      "expected": 4774687.394729081
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4746700.0,
+      "expected": 5153232.8429042185
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4141300.0,
+      "expected": 7451490.470884311
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3755800.0,
+      "expected": 3877490.399588298
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3823000.0,
+      "expected": 4199464.552849827
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 2788000.0,
+      "expected": 4859683.821628043
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4078100.0,
+      "expected": 7629789.026217762
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5956400.0,
+      "expected": 5663380.978257001
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3793500.0,
+      "expected": 4857759.356574008
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3318900.0,
+      "expected": 4978402.92371175
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6626300.0,
+      "expected": 8488496.52201805
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 4020400.0,
+      "expected": 3671411.0896912194
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3848200.0,
+      "expected": 4291679.596716699
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3632700.0,
+      "expected": 4880527.96325348
+    },
+    {
+      "seed": 701524008,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 6090800.0,
+      "expected": 8536671.900496155
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 1134900.0,
+      "expected": 529894.1665764091
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 628500.0,
+      "expected": 604646.0692875951
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 278600.0,
+      "expected": 492040.0252459728
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 511800.0,
+      "expected": 1048352.927963792
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 255400.0,
+      "expected": 489582.7696648426
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 392300.0,
+      "expected": 493973.157718086
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 342000.0,
+      "expected": 463373.4639274766
+    },
+    {
+      "seed": 647572104,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 614800.0,
+      "expected": 1106848.7678406092
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1174000.0,
+      "expected": 1035086.4956373723
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1145200.0,
+      "expected": 1674699.7082488518
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1394100.0,
+      "expected": 1451727.5738955417
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1780100.0,
+      "expected": 2666197.386130374
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1221200.0,
+      "expected": 1299752.0963452172
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 872900.0,
+      "expected": 1342436.917812978
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1142500.0,
+      "expected": 1736262.8604891945
+    },
+    {
+      "seed": 647572104,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 650900.0,
+      "expected": 3002912.5592423608
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5536100.0,
+      "expected": 5320353.101413465
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3845000.0,
+      "expected": 4790155.616272556
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 6446700.0,
+      "expected": 4854346.258505554
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 3798400.0,
+      "expected": 7070894.617633082
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3092200.0,
+      "expected": 3617401.003985878
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3563300.0,
+      "expected": 4407318.712457586
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3180400.0,
+      "expected": 4281427.5550343925
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 3129000.0,
+      "expected": 7520955.28640217
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5500900.0,
+      "expected": 5319349.612924818
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4656500.0,
+      "expected": 4895567.566163253
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3821600.0,
+      "expected": 4988658.051537851
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 4914400.0,
+      "expected": 7813905.460695648
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 2901400.0,
+      "expected": 3309222.363144926
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3380900.0,
+      "expected": 4093578.6852881736
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4000800.0,
+      "expected": 4349313.324372994
+    },
+    {
+      "seed": 647572104,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4206000.0,
+      "expected": 8046099.796507812
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 428100.0,
+      "expected": 418713.5837302578
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 416400.0,
+      "expected": 475333.7043177657
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 182600.0,
+      "expected": 464703.8515152738
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 562800.0,
+      "expected": 970843.294924706
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 392300.0,
+      "expected": 386979.0070772822
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": -126300.0,
+      "expected": 454476.6594596247
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 111300.0,
+      "expected": 389487.2195747491
+    },
+    {
+      "seed": 1676719032,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 621400.0,
+      "expected": 853460.3666928555
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1593000.0,
+      "expected": 1113838.6105838881
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 902600.0,
+      "expected": 1419645.6648968882
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1349400.0,
+      "expected": 1645283.214340673
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2284100.0,
+      "expected": 2443789.1588489395
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 939700.0,
+      "expected": 1145424.2533123728
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 2521900.0,
+      "expected": 1416865.2045660315
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 893900.0,
+      "expected": 1324221.0330354823
+    },
+    {
+      "seed": 1676719032,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1520500.0,
+      "expected": 2474746.2052894584
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4687300.0,
+      "expected": 4728321.383905453
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4280700.0,
+      "expected": 4079918.415637108
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4349600.0,
+      "expected": 4540990.097689755
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 5560700.0,
+      "expected": 6878938.727807775
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 4305600.0,
+      "expected": 3142277.830835366
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2899900.0,
+      "expected": 3469478.414032914
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3939800.0,
+      "expected": 3726953.1997687956
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4195600.0,
+      "expected": 6796572.683030884
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4450000.0,
+      "expected": 4702453.43535852
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3311700.0,
+      "expected": 4158754.6698860233
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3555600.0,
+      "expected": 4748133.111172992
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6891500.0,
+      "expected": 7806958.6116976775
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3127300.0,
+      "expected": 3098167.9981003604
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2243900.0,
+      "expected": 3660433.5725647723
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 2638700.0,
+      "expected": 4191047.451753348
+    },
+    {
+      "seed": 1676719032,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5623800.0,
+      "expected": 7390272.538773762
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 1078900.0,
+      "expected": 479978.7386681139
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 583200.0,
+      "expected": 726457.4200272989
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 571600.0,
+      "expected": 420032.3280684478
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 10100.0,
+      "expected": 698813.6333063871
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 600900.0,
+      "expected": 495542.2406064015
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 145100.0,
+      "expected": 566074.0325473578
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 354500.0,
+      "expected": 500636.8636422803
+    },
+    {
+      "seed": 145275906,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 147900.0,
+      "expected": 927002.1639184376
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1212400.0,
+      "expected": 1182105.163256449
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 346000.0,
+      "expected": 1084403.226703335
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1414200.0,
+      "expected": 1339097.5523480275
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1320700.0,
+      "expected": 2378919.219813272
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1364400.0,
+      "expected": 1247069.0375414058
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1016800.0,
+      "expected": 1194550.8240378904
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 696100.0,
+      "expected": 1293972.659073508
+    },
+    {
+      "seed": 145275906,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 670900.0,
+      "expected": 2488211.1368256644
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4572400.0,
+      "expected": 4751963.507904864
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 5380200.0,
+      "expected": 4248036.601385107
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4653200.0,
+      "expected": 3797846.0596390087
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4908400.0,
+      "expected": 6502298.925066589
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3645700.0,
+      "expected": 3267362.986410739
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3218800.0,
+      "expected": 3373017.6620646133
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 2994300.0,
+      "expected": 3698894.90064789
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 2369300.0,
+      "expected": 6607975.133162738
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5203600.0,
+      "expected": 4649498.372889084
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4151100.0,
+      "expected": 4148127.752628599
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3067400.0,
+      "expected": 4433298.948329725
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6023100.0,
+      "expected": 6919483.737169594
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3434400.0,
+      "expected": 3295395.171330186
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2566800.0,
+      "expected": 3766119.3125754353
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 2811600.0,
+      "expected": 4078292.4441681663
+    },
+    {
+      "seed": 145275906,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 3162300.0,
+      "expected": 6903151.671107112
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 769500.0,
+      "expected": 668868.6002135344
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 697900.0,
+      "expected": 622946.8601509222
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 389900.0,
+      "expected": 598947.5679203176
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 49900.0,
+      "expected": 1000957.9724823154
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 261200.0,
+      "expected": 531530.1213144463
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 266200.0,
+      "expected": 564380.9252476923
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": -24000.0,
+      "expected": 569575.8260706255
+    },
+    {
+      "seed": 61883721,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 328500.0,
+      "expected": 1193978.9024945076
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1733400.0,
+      "expected": 1467137.4222450764
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 856800.0,
+      "expected": 1423093.826839295
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1183700.0,
+      "expected": 1439219.4437153956
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2310900.0,
+      "expected": 2960321.782251092
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 994300.0,
+      "expected": 1209216.5519025149
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 520600.0,
+      "expected": 1432882.9348799374
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 2528100.0,
+      "expected": 1677006.0553551787
+    },
+    {
+      "seed": 61883721,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1084100.0,
+      "expected": 3017529.277982661
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 6498500.0,
+      "expected": 6154026.589528672
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4106600.0,
+      "expected": 4491620.947337698
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4796500.0,
+      "expected": 5010028.2766237985
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 6345500.0,
+      "expected": 7610535.801235955
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3297000.0,
+      "expected": 4170516.664236944
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3939000.0,
+      "expected": 4090966.22950095
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3867700.0,
+      "expected": 4394315.338743192
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 2114300.0,
+      "expected": 7779712.359435653
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5993500.0,
+      "expected": 5976073.354797182
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4505500.0,
+      "expected": 4749511.180889967
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3423100.0,
+      "expected": 4880800.775159695
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 7430500.0,
+      "expected": 8802233.126379726
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 2832100.0,
+      "expected": 3768601.1544139655
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2957900.0,
+      "expected": 4110552.48957246
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3053400.0,
+      "expected": 4838504.998498621
+    },
+    {
+      "seed": 61883721,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4672200.0,
+      "expected": 8581352.234161764
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 356300.0,
+      "expected": 595748.841325776
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 542200.0,
+      "expected": 784490.8109472152
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 1091900.0,
+      "expected": 497819.4246231035
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": -464000.0,
+      "expected": 1128324.035956793
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": -130800.0,
+      "expected": 440339.8364046405
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 245500.0,
+      "expected": 521276.4964055002
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 604600.0,
+      "expected": 529452.4752890335
+    },
+    {
+      "seed": 1920654175,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": -513800.0,
+      "expected": 945697.0859930046
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 887000.0,
+      "expected": 1082942.563293309
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 827000.0,
+      "expected": 1288632.5512703576
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1837700.0,
+      "expected": 1654517.8491079553
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1676500.0,
+      "expected": 2855896.6676690965
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1177900.0,
+      "expected": 1289643.2757027037
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1398400.0,
+      "expected": 1312540.2246258613
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 2730700.0,
+      "expected": 1341052.0308184258
+    },
+    {
+      "seed": 1920654175,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 190200.0,
+      "expected": 2825475.6230596495
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5622400.0,
+      "expected": 4872668.883125566
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4419400.0,
+      "expected": 4276248.344292835
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4270800.0,
+      "expected": 4960329.959948116
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 3808000.0,
+      "expected": 7371313.258891125
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3408800.0,
+      "expected": 3795845.507358576
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2704800.0,
+      "expected": 3923378.2438020655
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 4272000.0,
+      "expected": 4316279.655734721
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 2776900.0,
+      "expected": 7880371.13013112
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5180900.0,
+      "expected": 5185261.288187159
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4355600.0,
+      "expected": 4715188.218695455
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3600600.0,
+      "expected": 5125587.687807012
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 4811700.0,
+      "expected": 8343595.567088917
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3378700.0,
+      "expected": 3687610.5371822235
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2621900.0,
+      "expected": 4314005.570026595
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4865400.0,
+      "expected": 4736764.616495993
+    },
+    {
+      "seed": 1920654175,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 3849500.0,
+      "expected": 8107682.828506723
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 704700.0,
+      "expected": 499576.7478651344
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 880600.0,
+      "expected": 784353.2149765037
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": -109100.0,
+      "expected": 481513.3927541607
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 185100.0,
+      "expected": 953850.7085242606
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 506400.0,
+      "expected": 521047.3734368007
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 451200.0,
+      "expected": 475173.4477674403
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 562600.0,
+      "expected": 424877.4137171445
+    },
+    {
+      "seed": 1921762223,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": -318200.0,
+      "expected": 891081.8868754818
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1431000.0,
+      "expected": 1202573.9833799712
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1183400.0,
+      "expected": 1291147.429215843
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 861800.0,
+      "expected": 1533635.6196603233
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 547900.0,
+      "expected": 2860141.401472316
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1936000.0,
+      "expected": 1299754.6787793906
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1342700.0,
+      "expected": 1513699.6337628188
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1371600.0,
+      "expected": 1268802.1519542777
+    },
+    {
+      "seed": 1921762223,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 632100.0,
+      "expected": 2616715.052870059
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4986900.0,
+      "expected": 4903572.146085847
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3606800.0,
+      "expected": 4134733.5823696344
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 3557700.0,
+      "expected": 4573078.959766338
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4323000.0,
+      "expected": 6831214.9388839295
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 4860600.0,
+      "expected": 3348504.64091104
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 4367700.0,
+      "expected": 3842298.337594149
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 4535900.0,
+      "expected": 4080849.211180587
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 1419600.0,
+      "expected": 7127295.877226363
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4839300.0,
+      "expected": 4810092.220334197
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3909900.0,
+      "expected": 4235631.484250643
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3471700.0,
+      "expected": 4506942.411669049
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 5950500.0,
+      "expected": 7749979.242357663
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3449000.0,
+      "expected": 3351909.5972164916
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 4235200.0,
+      "expected": 3979073.7932750373
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4649300.0,
+      "expected": 4219265.270614762
+    },
+    {
+      "seed": 1921762223,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 2555000.0,
+      "expected": 7502652.553502309
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 464400.0,
+      "expected": 626727.3930861562
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 1442000.0,
+      "expected": 686331.0097974507
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 571000.0,
+      "expected": 574379.273072259
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 214100.0,
+      "expected": 822119.390435481
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 1409900.0,
+      "expected": 558174.3629880504
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 443700.0,
+      "expected": 539592.6679753922
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 318400.0,
+      "expected": 462616.731263085
+    },
+    {
+      "seed": 974728724,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": -363800.0,
+      "expected": 1014224.5495649859
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1174300.0,
+      "expected": 1036893.5607394343
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1089900.0,
+      "expected": 1315099.3480436802
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1174100.0,
+      "expected": 1479896.2589447726
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2696000.0,
+      "expected": 2928202.1053005946
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 888300.0,
+      "expected": 1290308.6333196638
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 2503300.0,
+      "expected": 1568766.0296184653
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 887100.0,
+      "expected": 1493939.3191367725
+    },
+    {
+      "seed": 974728724,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 629800.0,
+      "expected": 2773620.920089994
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4855200.0,
+      "expected": 5141240.421029985
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4420300.0,
+      "expected": 4280116.8906764295
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 3596100.0,
+      "expected": 4394165.658736449
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 6667800.0,
+      "expected": 7459187.144477513
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3158100.0,
+      "expected": 3490253.156347888
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3264500.0,
+      "expected": 3942211.5646785675
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 2340200.0,
+      "expected": 4229724.589883216
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 2245900.0,
+      "expected": 7283724.174300741
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4645400.0,
+      "expected": 5275788.78043631
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4117500.0,
+      "expected": 4269124.204931434
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3589800.0,
+      "expected": 4538629.896454567
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 9019800.0,
+      "expected": 8135932.866325153
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3724500.0,
+      "expected": 3440492.832523645
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3377100.0,
+      "expected": 3833401.5359517345
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4122200.0,
+      "expected": 4301058.272637278
+    },
+    {
+      "seed": 974728724,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5751700.0,
+      "expected": 7742046.581346341
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 859900.0,
+      "expected": 650135.8155361586
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 471500.0,
+      "expected": 657230.9876531934
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 566300.0,
+      "expected": 556650.4774577088
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 832600.0,
+      "expected": 1192910.6813670895
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 466800.0,
+      "expected": 479458.4317822971
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 704000.0,
+      "expected": 565102.8989772815
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 60300.0,
+      "expected": 453947.7371808623
+    },
+    {
+      "seed": 1317352053,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": -230000.0,
+      "expected": 880409.9618758265
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1690000.0,
+      "expected": 1359535.6731290296
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1369300.0,
+      "expected": 1259266.4933192
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1433400.0,
+      "expected": 1394759.9506478384
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2372400.0,
+      "expected": 2702445.0766487294
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1993200.0,
+      "expected": 1205191.174755503
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": -22400.0,
+      "expected": 1448815.251443315
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1919800.0,
+      "expected": 1288511.2039435497
+    },
+    {
+      "seed": 1317352053,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 385300.0,
+      "expected": 2486124.052121391
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4746300.0,
+      "expected": 5027118.321804615
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3888900.0,
+      "expected": 4702300.796841528
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4024400.0,
+      "expected": 4715441.785997248
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4394700.0,
+      "expected": 6956576.115242031
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3796600.0,
+      "expected": 3250717.2285288787
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 1168000.0,
+      "expected": 4053709.8390425746
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3789400.0,
+      "expected": 4421858.97919459
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 2701600.0,
+      "expected": 6926668.714472875
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4564600.0,
+      "expected": 5199958.273459846
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 5074300.0,
+      "expected": 4449611.142103984
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3352800.0,
+      "expected": 4497803.19965344
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 5359200.0,
+      "expected": 7897635.470374176
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 2182000.0,
+      "expected": 3297008.9081037072
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 1133300.0,
+      "expected": 4009927.2370299795
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3205600.0,
+      "expected": 4346993.127179233
+    },
+    {
+      "seed": 1317352053,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5112600.0,
+      "expected": 7381856.6173492605
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 301600.0,
+      "expected": 558074.4933597692
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 303300.0,
+      "expected": 492477.349500991
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 155200.0,
+      "expected": 530059.9933080875
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 54800.0,
+      "expected": 927096.727641937
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 40100.0,
+      "expected": 457219.5213183835
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 372900.0,
+      "expected": 408573.5922946895
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 510900.0,
+      "expected": 476972.7727574015
+    },
+    {
+      "seed": 1575886914,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": -35200.0,
+      "expected": 780211.7149165957
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1018900.0,
+      "expected": 1027940.993141819
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1149800.0,
+      "expected": 1225723.591098459
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1315800.0,
+      "expected": 1113295.1489454166
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 676700.0,
+      "expected": 2264741.317860959
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 2833100.0,
+      "expected": 1149282.929912662
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 3075300.0,
+      "expected": 1387180.4973540492
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 2165600.0,
+      "expected": 1235705.8013424096
+    },
+    {
+      "seed": 1575886914,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1554000.0,
+      "expected": 2426210.7775521497
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 3716800.0,
+      "expected": 4382696.713269841
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3439000.0,
+      "expected": 3769325.3318147594
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 3618100.0,
+      "expected": 3838756.4233696535
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 7506300.0,
+      "expected": 6753928.53257115
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 1933100.0,
+      "expected": 2935536.787202044
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3223000.0,
+      "expected": 3324141.0543705076
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3021300.0,
+      "expected": 3531598.0815558834
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4215200.0,
+      "expected": 6313957.535955685
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 3974000.0,
+      "expected": 4362889.742932827
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3427700.0,
+      "expected": 3674445.905682827
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3448300.0,
+      "expected": 3998687.6605146015
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 5851100.0,
+      "expected": 6774130.032861145
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 2954600.0,
+      "expected": 3058094.5794273973
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3120400.0,
+      "expected": 3306344.203798152
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3854900.0,
+      "expected": 3783143.9745163224
+    },
+    {
+      "seed": 1575886914,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4188500.0,
+      "expected": 6507546.784178228
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 699200.0,
+      "expected": 539888.7809255044
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 833200.0,
+      "expected": 565755.6032295346
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 539100.0,
+      "expected": 480174.38554504
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 167600.0,
+      "expected": 1010069.1549623889
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 101600.0,
+      "expected": 425458.7868626598
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 480700.0,
+      "expected": 465847.6002267739
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": -423700.0,
+      "expected": 451301.8864827284
+    },
+    {
+      "seed": 721872248,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 274800.0,
+      "expected": 946541.1027127878
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 960900.0,
+      "expected": 1391422.6701720487
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 807700.0,
+      "expected": 1104790.9693863757
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1695100.0,
+      "expected": 1512693.0047375003
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 906400.0,
+      "expected": 2833406.078433904
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 929200.0,
+      "expected": 1270926.910674099
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 768200.0,
+      "expected": 1272564.8371353417
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 358800.0,
+      "expected": 1360366.5092436948
+    },
+    {
+      "seed": 721872248,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 2546600.0,
+      "expected": 2957445.2361449515
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 6170700.0,
+      "expected": 4871662.653446336
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3653100.0,
+      "expected": 4214939.872439222
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 5120200.0,
+      "expected": 4824820.813748926
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 5327800.0,
+      "expected": 7256222.717518107
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3420000.0,
+      "expected": 3633020.801285981
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3763700.0,
+      "expected": 3865213.5979137537
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 2931200.0,
+      "expected": 4367653.69946486
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4396500.0,
+      "expected": 7477273.353703586
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5162900.0,
+      "expected": 5279713.465148156
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3956600.0,
+      "expected": 4332557.776584167
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 4128300.0,
+      "expected": 5027563.901746105
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6348700.0,
+      "expected": 8218107.655646608
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3272000.0,
+      "expected": 3407254.121728014
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3007900.0,
+      "expected": 3793901.5132679706
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3134000.0,
+      "expected": 4494973.630638794
+    },
+    {
+      "seed": 721872248,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4691700.0,
+      "expected": 7852498.137866793
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 509600.0,
+      "expected": 496613.5908578665
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 539900.0,
+      "expected": 654637.5906210984
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 317700.0,
+      "expected": 644931.028144364
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 527500.0,
+      "expected": 968402.4734236966
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 440600.0,
+      "expected": 524503.3445665484
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 237800.0,
+      "expected": 408332.7075487192
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 259800.0,
+      "expected": 564285.0260267413
+    },
+    {
+      "seed": 2023378307,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 42500.0,
+      "expected": 1037094.8050077844
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 2273200.0,
+      "expected": 1275440.5621959057
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 789500.0,
+      "expected": 1238207.6583421815
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 2110200.0,
+      "expected": 1400817.954461993
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1938900.0,
+      "expected": 2517933.1508850926
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1388500.0,
+      "expected": 1338813.710535503
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1136100.0,
+      "expected": 1278496.1850414095
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1382600.0,
+      "expected": 1195151.7908647412
+    },
+    {
+      "seed": 2023378307,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1228800.0,
+      "expected": 2725578.6482690964
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 7133300.0,
+      "expected": 5012745.144485303
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3290200.0,
+      "expected": 4248210.04723162
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 2979400.0,
+      "expected": 4286997.460155691
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 3461500.0,
+      "expected": 6804896.954907401
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3291100.0,
+      "expected": 4049289.1146047777
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 4198100.0,
+      "expected": 3780113.4801074755
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3073600.0,
+      "expected": 3987496.539300785
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 3286900.0,
+      "expected": 7062015.4784629205
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 6405400.0,
+      "expected": 5097331.306917045
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3394200.0,
+      "expected": 4410419.6394801475
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 4370500.0,
+      "expected": 4705540.135529216
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6443000.0,
+      "expected": 7677757.609534666
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3107100.0,
+      "expected": 3223953.529467782
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3535200.0,
+      "expected": 3907164.9429138857
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 2671900.0,
+      "expected": 4177675.0872179056
+    },
+    {
+      "seed": 2023378307,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 3979800.0,
+      "expected": 7446326.556991875
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 684100.0,
+      "expected": 552726.4076155818
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 378500.0,
+      "expected": 668049.9607061369
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 441700.0,
+      "expected": 505810.8197567628
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 480300.0,
+      "expected": 1159599.8319418374
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 667700.0,
+      "expected": 509705.2373084289
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 234500.0,
+      "expected": 572215.0030262585
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 809500.0,
+      "expected": 477105.2573243371
+    },
+    {
+      "seed": 942756968,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 710700.0,
+      "expected": 1055061.747200394
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1214000.0,
+      "expected": 1354527.1171928304
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1216800.0,
+      "expected": 1205389.480907816
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1093900.0,
+      "expected": 1634533.3000070131
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2580100.0,
+      "expected": 2777404.060542706
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 956000.0,
+      "expected": 1214626.137106685
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 77100.0,
+      "expected": 1610351.20641428
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1279000.0,
+      "expected": 1586381.6529850662
+    },
+    {
+      "seed": 942756968,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1041000.0,
+      "expected": 2804422.2107878625
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 6077900.0,
+      "expected": 5560570.616818841
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4483000.0,
+      "expected": 4645588.047786484
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4514700.0,
+      "expected": 4910217.524520062
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 6483200.0,
+      "expected": 7788129.124553442
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3312900.0,
+      "expected": 3687979.5465636426
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2503900.0,
+      "expected": 3923034.221296821
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 4372100.0,
+      "expected": 4483479.152748132
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4869700.0,
+      "expected": 7768311.112913984
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5819200.0,
+      "expected": 5471332.580276402
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 5155000.0,
+      "expected": 4877092.297158377
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3950200.0,
+      "expected": 4955326.502563711
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 7335900.0,
+      "expected": 8482597.745389188
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3548000.0,
+      "expected": 3554008.1977760307
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3515200.0,
+      "expected": 4168731.237073633
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3851400.0,
+      "expected": 4767414.7743873
+    },
+    {
+      "seed": 942756968,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5407900.0,
+      "expected": 8183907.751017522
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 591500.0,
+      "expected": 538984.3177143001
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 1114000.0,
+      "expected": 716641.2772097304
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 1478500.0,
+      "expected": 576544.8409257821
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": -124100.0,
+      "expected": 952087.8024222599
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 224100.0,
+      "expected": 454942.4095700825
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 418800.0,
+      "expected": 538136.9469879323
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 723100.0,
+      "expected": 537572.3699929519
+    },
+    {
+      "seed": 1749633441,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 1445900.0,
+      "expected": 1226219.8250182653
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1915500.0,
+      "expected": 1177772.078968732
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1066400.0,
+      "expected": 1222612.064474364
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1672300.0,
+      "expected": 1489229.818445321
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 799000.0,
+      "expected": 3066213.027106759
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 391900.0,
+      "expected": 1238601.7208080504
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1107100.0,
+      "expected": 1557344.9819130271
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1357400.0,
+      "expected": 1420629.6727070946
+    },
+    {
+      "seed": 1749633441,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 2392200.0,
+      "expected": 2928901.9687382192
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5734200.0,
+      "expected": 5140120.888921427
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 4826000.0,
+      "expected": 4196686.197598136
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4942700.0,
+      "expected": 4966179.910069887
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4827500.0,
+      "expected": 7169519.845995913
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3717200.0,
+      "expected": 3773840.7935693334
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3759000.0,
+      "expected": 3857961.711602859
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 4403400.0,
+      "expected": 4086331.3621810554
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 5395500.0,
+      "expected": 7538283.221426404
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5229500.0,
+      "expected": 5202095.533466137
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 4246300.0,
+      "expected": 4392661.328209382
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 2907000.0,
+      "expected": 4926093.05577837
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 5759300.0,
+      "expected": 8029483.114330706
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3412900.0,
+      "expected": 3724201.0349417683
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3477500.0,
+      "expected": 3976308.5108786165
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4218700.0,
+      "expected": 4316947.532477389
+    },
+    {
+      "seed": 1749633441,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5013800.0,
+      "expected": 8060176.884712352
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 431100.0,
+      "expected": 457245.2749886622
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 627300.0,
+      "expected": 608283.106386375
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 954600.0,
+      "expected": 636897.3724850954
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 185900.0,
+      "expected": 1044181.5426153718
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 484800.0,
+      "expected": 412953.7167531376
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 256800.0,
+      "expected": 565172.386410571
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 256500.0,
+      "expected": 492370.3344957902
+    },
+    {
+      "seed": 1985748431,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 296500.0,
+      "expected": 954376.9524115967
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1748600.0,
+      "expected": 1378540.9985520896
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1232000.0,
+      "expected": 1220762.7895145186
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1345000.0,
+      "expected": 1547814.228496898
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 2736300.0,
+      "expected": 2738627.5977277374
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 922200.0,
+      "expected": 1103653.0363723221
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1220400.0,
+      "expected": 1117211.8575539466
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1121100.0,
+      "expected": 1247861.5593336774
+    },
+    {
+      "seed": 1985748431,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 2024100.0,
+      "expected": 2853439.5962640196
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 5279900.0,
+      "expected": 4986406.481045033
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3833000.0,
+      "expected": 4607131.400883188
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4232600.0,
+      "expected": 4422407.380844202
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 6122500.0,
+      "expected": 7258715.743313571
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3596500.0,
+      "expected": 3241370.9365101573
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3610700.0,
+      "expected": 3763361.639440707
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3576100.0,
+      "expected": 4431527.189699345
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 3308400.0,
+      "expected": 7438961.178951009
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 5244400.0,
+      "expected": 5062029.053803654
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3598100.0,
+      "expected": 4414170.184623905
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 3918600.0,
+      "expected": 4597065.1969630765
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6143300.0,
+      "expected": 7762887.392119421
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3066400.0,
+      "expected": 3213355.1996005448
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3640500.0,
+      "expected": 3760626.097541658
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 2890900.0,
+      "expected": 4507279.055219308
+    },
+    {
+      "seed": 1985748431,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5388100.0,
+      "expected": 7845566.634689302
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 1369900.0,
+      "expected": 644618.4787026737
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 838300.0,
+      "expected": 638244.1907024523
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 333700.0,
+      "expected": 601677.6094164778
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 946700.0,
+      "expected": 1224232.1308389704
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 442800.0,
+      "expected": 505043.5367399761
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 685700.0,
+      "expected": 562302.3428608952
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 468800.0,
+      "expected": 536676.9634323462
+    },
+    {
+      "seed": 985528812,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 836400.0,
+      "expected": 985925.4163022527
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1674000.0,
+      "expected": 1198133.0797806608
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1018000.0,
+      "expected": 1399597.0408703373
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 550000.0,
+      "expected": 1716891.7860032495
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1968700.0,
+      "expected": 3328687.9764611437
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 913300.0,
+      "expected": 1250593.8303488158
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 899900.0,
+      "expected": 1571578.7333450245
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 2117900.0,
+      "expected": 1577780.0304090101
+    },
+    {
+      "seed": 985528812,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1648500.0,
+      "expected": 3378918.081537506
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 7386600.0,
+      "expected": 5798838.331640767
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3124000.0,
+      "expected": 4646081.888363077
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4314700.0,
+      "expected": 5327960.222668494
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 5631500.0,
+      "expected": 7627943.211151273
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 2737200.0,
+      "expected": 3840595.246943331
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3034500.0,
+      "expected": 4575102.393131673
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 4630400.0,
+      "expected": 4751005.7545737345
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 5371900.0,
+      "expected": 8163166.303290599
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 6872300.0,
+      "expected": 5922111.118885649
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3114500.0,
+      "expected": 4769856.9983499935
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 2520200.0,
+      "expected": 5151313.430541685
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 7717600.0,
+      "expected": 8894910.336296292
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 2751200.0,
+      "expected": 3767457.300628144
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3708500.0,
+      "expected": 4607275.668322733
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4811000.0,
+      "expected": 4986884.247978977
+    },
+    {
+      "seed": 985528812,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5206200.0,
+      "expected": 8921830.854544457
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 711700.0,
+      "expected": 486791.2308740821
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 1156700.0,
+      "expected": 518115.2011532983
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": -14700.0,
+      "expected": 341714.6573895508
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 29200.0,
+      "expected": 952794.9786999492
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 762800.0,
+      "expected": 502786.3137738645
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 612600.0,
+      "expected": 480279.4577332033
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 230000.0,
+      "expected": 476412.9366375447
+    },
+    {
+      "seed": 521372648,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 211200.0,
+      "expected": 885124.8315071845
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1162400.0,
+      "expected": 1125802.9282779943
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1491100.0,
+      "expected": 1076645.8668627513
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1078600.0,
+      "expected": 1224698.6231860502
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1527200.0,
+      "expected": 2418831.302945926
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 607500.0,
+      "expected": 1080377.2088574087
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 833500.0,
+      "expected": 1261247.3265733565
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 955700.0,
+      "expected": 1102124.7544577075
+    },
+    {
+      "seed": 521372648,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 1452300.0,
+      "expected": 2447583.1010178956
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4188800.0,
+      "expected": 4626656.943022006
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3072500.0,
+      "expected": 3436770.2944080625
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 2452300.0,
+      "expected": 4105497.7669084463
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 2945700.0,
+      "expected": 6393753.487269746
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3504500.0,
+      "expected": 3557279.5472189933
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2155400.0,
+      "expected": 3395192.9897326753
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3634400.0,
+      "expected": 3621153.8316924414
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 3749400.0,
+      "expected": 6562303.027716985
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4740000.0,
+      "expected": 4945386.457761635
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3293600.0,
+      "expected": 3920188.4762090715
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 2626700.0,
+      "expected": 4279787.874620867
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 4166600.0,
+      "expected": 7507279.01910822
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3080800.0,
+      "expected": 3325233.5238435217
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2394600.0,
+      "expected": 3675353.817408527
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 3133000.0,
+      "expected": 4009417.016164572
+    },
+    {
+      "seed": 521372648,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 5364300.0,
+      "expected": 7340100.001221701
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 462300.0,
+      "expected": 488326.0276306442
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 364300.0,
+      "expected": 581323.7356024962
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 737400.0,
+      "expected": 431551.3430978218
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": 394400.0,
+      "expected": 899962.6540947112
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 24600.0,
+      "expected": 667809.3430590135
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 331200.0,
+      "expected": 513607.4340168011
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 302700.0,
+      "expected": 482121.8502952363
+    },
+    {
+      "seed": 79114529,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 144100.0,
+      "expected": 915722.6644661059
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 887500.0,
+      "expected": 858626.8909673761
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 1196100.0,
+      "expected": 1385617.3254102566
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1614500.0,
+      "expected": 1459456.238217611
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1038500.0,
+      "expected": 2205045.3611546597
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 910000.0,
+      "expected": 1162104.8163835923
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 924400.0,
+      "expected": 1290212.8665570111
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": 1068200.0,
+      "expected": 1299164.7191747576
+    },
+    {
+      "seed": 79114529,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": 285700.0,
+      "expected": 2488553.505732084
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4411900.0,
+      "expected": 4390355.059294144
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3015100.0,
+      "expected": 4065832.66528533
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 4774400.0,
+      "expected": 4339852.639006925
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 5147000.0,
+      "expected": 7198523.3966627475
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 3008200.0,
+      "expected": 3366587.2311084797
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 3728300.0,
+      "expected": 3951496.8116003433
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 3011300.0,
+      "expected": 3878528.3403194696
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4045400.0,
+      "expected": 7071020.424391172
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4503800.0,
+      "expected": 4640547.808228037
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3190500.0,
+      "expected": 4159694.2491508625
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 4916900.0,
+      "expected": 4650653.634176274
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 6131700.0,
+      "expected": 7319628.3035213
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3835400.0,
+      "expected": 3210041.3028112995
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 2580500.0,
+      "expected": 3725518.4527237453
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 4055000.0,
+      "expected": 4225587.645380275
+    },
+    {
+      "seed": 79114529,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 4634900.0,
+      "expected": 7291663.650881989
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2024Q1",
+      "realized": 324500.0,
+      "expected": 480713.4557405928
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2024Q2",
+      "realized": 645500.0,
+      "expected": 524168.1881928823
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2024Q3",
+      "realized": 272100.0,
+      "expected": 471683.4326876032
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2024Q4",
+      "realized": -46200.0,
+      "expected": 709449.0045792786
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2025Q1",
+      "realized": 322800.0,
+      "expected": 328024.3162685459
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2025Q2",
+      "realized": 306800.0,
+      "expected": 341668.4921153966
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2025Q3",
+      "realized": 386600.0,
+      "expected": 479125.4596844828
+    },
+    {
+      "seed": 895600728,
+      "policy": "random",
+      "quarter": "2025Q4",
+      "realized": 20800.0,
+      "expected": 910781.6872615891
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2024Q1",
+      "realized": 1815200.0,
+      "expected": 1210903.0159766343
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2024Q2",
+      "realized": 496400.0,
+      "expected": 1111861.5018807584
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2024Q3",
+      "realized": 1331900.0,
+      "expected": 1285406.305903235
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2024Q4",
+      "realized": 1276700.0,
+      "expected": 2408381.693955823
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2025Q1",
+      "realized": 1170100.0,
+      "expected": 1071135.9927772414
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2025Q2",
+      "realized": 1544400.0,
+      "expected": 1254375.0810030112
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2025Q3",
+      "realized": -409800.0,
+      "expected": 1402759.3303704914
+    },
+    {
+      "seed": 895600728,
+      "policy": "legacy_points",
+      "quarter": "2025Q4",
+      "realized": -362800.0,
+      "expected": 2392583.7809734335
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q1",
+      "realized": 4275100.0,
+      "expected": 4498448.883623725
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q2",
+      "realized": 3899100.0,
+      "expected": 3736277.1570363035
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q3",
+      "realized": 3875700.0,
+      "expected": 3946396.437132645
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2024Q4",
+      "realized": 4554000.0,
+      "expected": 6375989.416389549
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q1",
+      "realized": 2922600.0,
+      "expected": 3332118.867230484
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q2",
+      "realized": 2438700.0,
+      "expected": 3450102.6676963284
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q3",
+      "realized": 1119900.0,
+      "expected": 3760563.5533224153
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_p_called",
+      "quarter": "2025Q4",
+      "realized": 4371500.0,
+      "expected": 6808274.749005515
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q1",
+      "realized": 4276900.0,
+      "expected": 4589952.161482184
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q2",
+      "realized": 3762600.0,
+      "expected": 3874690.2583150514
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q3",
+      "realized": 2935900.0,
+      "expected": 4183042.4719193364
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2024Q4",
+      "realized": 5104300.0,
+      "expected": 6985551.749946937
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q1",
+      "realized": 3779300.0,
+      "expected": 3108479.351850762
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q2",
+      "realized": 3685300.0,
+      "expected": 3584012.7541104294
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q3",
+      "realized": 1546700.0,
+      "expected": 3997778.6794146206
+    },
+    {
+      "seed": 895600728,
+      "policy": "oracle_uplift_arr",
+      "quarter": "2025Q4",
+      "realized": 3574500.0,
+      "expected": 7072600.928560829
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "scale": "full",
+  "n_accounts": 30000,
+  "k": 300,
+  "seed": 32,
+  "reps": 20,
+  "config_hash": "d660f39b2255",
+  "commit": "c1a8dbc",
+  "seconds": {
+    "policy_values": 637.8,
+    "total": 3081.9
+  }
+}

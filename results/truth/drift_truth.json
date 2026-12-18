@@ -1,0 +1,957 @@
+{
+  "definition": "harm to the 2023 champion over the 8 weeks after each start, against a twin world where only that drift is neutralized: harm_auc = true AUC twin - factual; harm_oe = log(O/E factual / twin) in the hit segment minus the same in the other accounts (pooled when the drift has no segment)",
+  "events": [
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "harm_auc": 0.0,
+      "harm_auc_mcse": 0.0,
+      "harm_oe": 0.0,
+      "harm_oe_mcse": 0.0
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "harm_auc": 0.007520890571985223,
+      "harm_auc_mcse": 0.0003049830690890046,
+      "harm_oe": -0.27357968238635944,
+      "harm_oe_mcse": 0.01618576197329047
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "harm_auc": 0.0,
+      "harm_auc_mcse": 0.0,
+      "harm_oe": 0.0,
+      "harm_oe_mcse": 0.0
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "harm_auc": -0.004430438151808313,
+      "harm_auc_mcse": 0.0005527503671760385,
+      "harm_oe": -0.7439663881062255,
+      "harm_oe_mcse": 0.008163261607832036
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "harm_auc": 0.0,
+      "harm_auc_mcse": 0.0,
+      "harm_oe": 0.0,
+      "harm_oe_mcse": 0.0
+    }
+  ],
+  "per_rep": [
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1154615899
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.009252638,
+      "harm_oe": -0.2697884434,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1154615899
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1154615899
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0047988702,
+      "harm_oe": -0.7995245853,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1154615899
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1154615899
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 701524008
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0070036999,
+      "harm_oe": -0.387739292,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 701524008
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 701524008
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.003884422,
+      "harm_oe": -0.6925195168,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 701524008
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 701524008
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 647572104
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0087915341,
+      "harm_oe": -0.2081855531,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 647572104
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 647572104
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0038669472,
+      "harm_oe": -0.7147189942,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 647572104
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 647572104
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1676719032
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.004102752,
+      "harm_oe": -0.3172320664,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1676719032
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1676719032
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0052253107,
+      "harm_oe": -0.7865460508,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1676719032
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1676719032
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 145275906
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0075004862,
+      "harm_oe": -0.2544344641,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 145275906
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 145275906
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0068110153,
+      "harm_oe": -0.7512997771,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 145275906
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 145275906
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 61883721
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.00638812,
+      "harm_oe": -0.2311309956,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 61883721
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 61883721
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0061653129,
+      "harm_oe": -0.7821797196,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 61883721
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 61883721
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1920654175
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0054481051,
+      "harm_oe": -0.2297923359,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1920654175
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1920654175
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0106665289,
+      "harm_oe": -0.7499975102,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1920654175
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1920654175
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1921762223
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0090287564,
+      "harm_oe": -0.4059906147,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1921762223
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1921762223
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0051454769,
+      "harm_oe": -0.7262482432,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1921762223
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1921762223
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 974728724
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0072125037,
+      "harm_oe": -0.1865751379,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 974728724
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 974728724
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0012396247,
+      "harm_oe": -0.7400956984,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 974728724
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 974728724
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1317352053
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0081650317,
+      "harm_oe": -0.2710807671,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1317352053
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1317352053
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0016897334,
+      "harm_oe": -0.7711220774,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1317352053
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1317352053
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1575886914
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0079619144,
+      "harm_oe": -0.2887662708,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1575886914
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1575886914
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0025064964,
+      "harm_oe": -0.7434532977,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1575886914
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1575886914
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 721872248
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0079257611,
+      "harm_oe": -0.2639851423,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 721872248
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 721872248
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": 0.0002848251,
+      "harm_oe": -0.806745539,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 721872248
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 721872248
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 2023378307
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0084078277,
+      "harm_oe": -0.3319841941,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 2023378307
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 2023378307
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.003936862,
+      "harm_oe": -0.7296927491,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 2023378307
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 2023378307
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 942756968
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0074332352,
+      "harm_oe": -0.3917250082,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 942756968
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 942756968
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0064868779,
+      "harm_oe": -0.6814462601,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 942756968
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 942756968
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1749633441
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0053466026,
+      "harm_oe": -0.2283627665,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1749633441
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1749633441
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0019278912,
+      "harm_oe": -0.77224586,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1749633441
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1749633441
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 1985748431
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0088121643,
+      "harm_oe": -0.3290077866,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 1985748431
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 1985748431
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0022584493,
+      "harm_oe": -0.7455696756,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 1985748431
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 1985748431
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 985528812
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0076643075,
+      "harm_oe": -0.2212406736,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 985528812
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 985528812
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0056473134,
+      "harm_oe": -0.6899002005,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 985528812
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 985528812
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 521372648
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0080867905,
+      "harm_oe": -0.148736953,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 521372648
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 521372648
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0060171493,
+      "harm_oe": -0.7333554726,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 521372648
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 521372648
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 79114529
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0069004999,
+      "harm_oe": -0.1853122902,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 79114529
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 79114529
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.006313878,
+      "harm_oe": -0.7636817342,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 79114529
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 79114529
+    },
+    {
+      "name": "d1_consent",
+      "start": "2024-03-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "web analytics export only: no input of a model on marketing-automation and CRM data moves",
+      "seed": 895600728
+    },
+    {
+      "name": "d2_paid_social",
+      "start": "2024-07-01",
+      "kind": "harmful",
+      "harm_auc": 0.0089850811,
+      "harm_oe": -0.3205228922,
+      "note": "low-intent leads inflate form counts: calibration of the accounts they join breaks",
+      "seed": 895600728
+    },
+    {
+      "name": "d3_title_optional",
+      "start": "2024-10-01",
+      "kind": "benign",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "missing titles: harm depends on how a model treats a missing seniority signal",
+      "seed": 895600728
+    },
+    {
+      "name": "d4_budget_freeze",
+      "start": "2025-02-01",
+      "kind": "harmful",
+      "harm_auc": -0.0043054284,
+      "harm_oe": -0.6989848004,
+      "note": "conversion falls in NAICS 52 and 44-45 while the inputs stay as they were",
+      "seed": 895600728
+    },
+    {
+      "name": "d5_price",
+      "start": "2025-06-01",
+      "kind": "harmful",
+      "harm_auc": 0.0,
+      "harm_oe": 0.0,
+      "note": "deal value +15%: harms the value model and ARR forecasts, not the opportunity model",
+      "seed": 895600728
+    }
+  ]
+}

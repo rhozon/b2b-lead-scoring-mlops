@@ -1,7 +1,7 @@
 """Monitoring Monte Carlo: detection delay and false alarms of the six monitors, and the five
 retraining policies, on reduced worlds.
 
-    python -m scripts.run_monitoring_mc --reps 200 --jobs 4
+    python -m scripts.run_monitoring_mc --reps 100 --jobs 4
 
 Each replicate builds a null world, one world per drift (the other drifts switched off), and one
 world with every drift, all under the status quo and all read through the production feature path
@@ -65,6 +65,15 @@ def stat(v) -> dict:
             "mcse": float(a.std(ddof=1) / np.sqrt(len(a))) if len(a) > 1 else None, "median": float(np.median(a))}
 
 
+def share(v) -> dict:
+    """Share of True with its binomial Monte Carlo standard error."""
+    a = np.asarray(list(v), dtype=bool)
+    if len(a) == 0:
+        return {"n": 0, "share": None, "mcse": None}
+    p = float(a.mean())
+    return {"n": int(len(a)), "share": p, "mcse": float(np.sqrt(p * (1 - p) / len(a)))}
+
+
 def summarize(df: pd.DataFrame) -> dict:
     det = df[df.kind == "detection"]
     null = det[det.scenario == "null"]
@@ -76,8 +85,8 @@ def summarize(df: pd.DataFrame) -> dict:
         for m in MONITORS:
             h = g[g.monitor == m]
             d = h.delay_days.astype(float)
-            detection[name][m] = {"detected_share": float(h.detected.mean()),
-                                  "within_28d": float((d <= 28).mean()), "within_91d": float((d <= 91).mean()),
+            detection[name][m] = {"detected_share": share(h.detected),
+                                  "within_28d": share(d <= 28), "within_91d": share(d <= 91),
                                   "delay_days_if_detected": stat(d[h.detected]),
                                   "insufficient_weeks": stat(h.insufficient_weeks)}
     pol = df[df.kind == "policy"]
@@ -95,10 +104,10 @@ def summarize(df: pd.DataFrame) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scale", default="mc")
-    ap.add_argument("--reps", type=int, default=200)
+    ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--seed", type=int, default=34)
     ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--project", type=int, default=200, help="reps to project the run time for")
+    ap.add_argument("--project", type=int, default=100, help="reps to project the run time for")
     ap.add_argument("--out", default=str(ROOT / "results" / "monitoring.json"))
     args = ap.parse_args()
     t0 = time.time()

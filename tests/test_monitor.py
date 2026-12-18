@@ -126,3 +126,12 @@ def test_detection_delay_counts_only_alarms_the_null_twin_lacks():
     drift = ["2025-05-26", "2025-06-02", "2025-06-09", "2025-07-14"]
     assert excess_delay(drift, null, start) == 43                    # 2025-07-14, not 2025-06-02
     assert excess_delay(null, null, start) is None                   # the same alarms: nothing detected
+
+
+def test_summary_shares_carry_their_monte_carlo_error():
+    from scripts.run_monitoring_mc import share
+
+    s = share([True, False, True, True])
+    assert s["n"] == 4 and s["share"] == 0.75
+    assert abs(s["mcse"] - np.sqrt(0.75 * 0.25 / 4)) < 1e-12
+    assert share([])["share"] is None

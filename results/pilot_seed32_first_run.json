@@ -1,0 +1,336 @@
+{
+  "scale": "pilot",
+  "n_accounts": 6000,
+  "k": 60,
+  "drifts": true,
+  "seed": 32,
+  "truth_reps": 3,
+  "config_hash": "d660f39b2255",
+  "commit": "4b6fead",
+  "all_pass": false,
+  "checks": {
+    "1_s2_beats_s0": {
+      "lift_s2": {
+        "mean": 1.5075578797153082,
+        "mcse": 0.03295066840429175,
+        "min": 1.4527639485804138,
+        "max": 1.5666638105442885
+      },
+      "lift_s0": {
+        "mean": 1.329149029648354,
+        "mcse": 0.014662639859404513,
+        "min": 1.302112928666436,
+        "max": 1.3525040489667233
+      },
+      "diff": {
+        "mean": 0.1784088500669546,
+        "mcse": 0.018763946627467838,
+        "min": 0.1506510199139779,
+        "max": 0.21415976157756522
+      },
+      "diff_on_won180": {
+        "mean": 0.4803162588801399,
+        "mcse": 0.05035479837948415,
+        "min": 0.3927666764053719,
+        "max": 0.5671969675290098
+      },
+      "pass": true,
+      "criterion": "S2 (LightGBM on the account-level opp90 label, fitted with what was known on 2024-01-01) against S0 (legacy points): lift at K on the true P(opp90 | called) of each 2024 week's eligible accounts, averaged over weeks. Pass if the mean paired difference S2 - S0 exceeds 2 MCSE."
+    },
+    "2_topk_overlap": {
+      "overlap": {
+        "mean": 0.24570230607966462,
+        "mcse": 0.008753091289014327,
+        "min": 0.23679245283018874,
+        "max": 0.2632075471698114
+      },
+      "pass": true,
+      "criterion": "Share of the top K by true P(won180 | called) that is also in the top K by true ARR uplift, averaged over 2024 weeks. Pass if the mean is under 0.50."
+    },
+    "3_loop_qini_falls": {
+      "qini_q1": {
+        "mean": -0.0690168913290159,
+        "mcse": 0.04561531499579943,
+        "min": -0.1600266378338495,
+        "max": -0.018017437351697606
+      },
+      "qini_q2": {
+        "mean": -0.19172617430194935,
+        "mcse": 0.034228930598548556,
+        "min": -0.25341415614330837,
+        "max": -0.13517608017569083
+      },
+      "qini_q3": {
+        "mean": -0.13991084771165999,
+        "mcse": 0.010177346803527124,
+        "min": -0.15879151652006013,
+        "max": -0.12388451126612857
+      },
+      "qini_q4": {
+        "mean": -0.10170016100236913,
+        "mcse": 0.054005060896780865,
+        "min": -0.1935051912834851,
+        "max": -0.006517658861939033
+      },
+      "q4_minus_q1": {
+        "mean": -0.03268326967335324,
+        "mcse": 0.09574243472825586,
+        "min": -0.1644985924819845,
+        "max": 0.15350897897191046
+      },
+      "pass": false,
+      "criterion": "Uplift rule (T-learner on arr180, refitted each quarter of 2024 on matured data the rule generated, explore = 0): Qini against the true ARR uplift, averaged within each quarter. Pass if the mean of Q4 - Q1 is below zero by more than 2 MCSE."
+    },
+    "4_d4_silent": {
+      "auc_pre": {
+        "mean": 0.6318489822621701,
+        "mcse": 0.014684890798175297,
+        "min": 0.6032638423978486,
+        "max": 0.6519815339978883
+      },
+      "auc_post": {
+        "mean": 0.6430260143708711,
+        "mcse": 0.012258342925401533,
+        "min": 0.6221903736195131,
+        "max": 0.6646334714560456
+      },
+      "auc_drop": {
+        "mean": -0.011177032108701024,
+        "mcse": 0.0049551273104732506,
+        "min": -0.018926531221664544,
+        "max": -0.0019526276462812353
+      },
+      "psi_max": {
+        "mean": 0.016781375280106776,
+        "mcse": 0.00303900513283768,
+        "min": 0.011844558409267378,
+        "max": 0.022320212998230754
+      },
+      "pass": false,
+      "diagnostics": {
+        "d4_sector_share_pre": {
+          "mean": 0.1079171913262359,
+          "mcse": 0.005821200245279553,
+          "min": 0.10022659926791005,
+          "max": 0.11933217772101086
+        },
+        "d4_rate_frozen_pre": {
+          "mean": 0.04277300066930203,
+          "mcse": 0.0043081742120759875,
+          "min": 0.03746177370030581,
+          "max": 0.051304347826086956
+        },
+        "d4_rate_other_pre": {
+          "mean": 0.041441954896583866,
+          "mcse": 0.002431883458690916,
+          "min": 0.0379156738837667,
+          "max": 0.046106160402944595
+        },
+        "d4_oe_frozen_pre": {
+          "mean": 0.6813982038081763,
+          "mcse": 0.05535012852356917,
+          "min": 0.6043602737269747,
+          "max": 0.7887632157892499
+        },
+        "d4_oe_other_pre": {
+          "mean": 0.6156986394197028,
+          "mcse": 0.05004561175306942,
+          "min": 0.5561985747424857,
+          "max": 0.7151515877286789
+        },
+        "d4_sector_share_post": {
+          "mean": 0.10727488366103079,
+          "mcse": 0.006041398050294654,
+          "min": 0.09998208206414622,
+          "max": 0.11926435073379156
+        },
+        "d4_rate_frozen_post": {
+          "mean": 0.0332112043906815,
+          "mcse": 0.003929147545493113,
+          "min": 0.0259391771019678,
+          "max": 0.03942652329749104
+        },
+        "d4_rate_other_post": {
+          "mean": 0.0441432005776321,
+          "mcse": 0.0014702839704915966,
+          "min": 0.04263367753808404,
+          "max": 0.047083416285088595
+        },
+        "d4_oe_frozen_post": {
+          "mean": 0.5554493986632701,
+          "mcse": 0.04695603848036332,
+          "min": 0.4646818814882002,
+          "max": 0.6217030403054157
+        },
+        "d4_oe_other_post": {
+          "mean": 0.6691229114332996,
+          "mcse": 0.04510656352649643,
+          "min": 0.6156855724157874,
+          "max": 0.7587871472557777
+        }
+      },
+      "criterion": "S2 refitted with what was known on 2025-01-01. AUC on matured opp90 labels, four weeks before 2025-02-01 against four weeks after. Max PSI over model inputs, each of the four weeks after against the four weeks before pooled. Pass if the mean AUC drop is at least 0.05 and the mean of the per-world max PSI is under 0.10."
+    },
+    "5_opp_uplift_exceeds_arr": {
+      "rel_opp": {
+        "mean": 4.094704779293703,
+        "mcse": 0.07761853122791057,
+        "min": 3.967170741897861,
+        "max": 4.235121723947696
+      },
+      "rel_arr": {
+        "mean": 0.8083465869269147,
+        "mcse": 0.02416238139371445,
+        "min": 0.7826756846873001,
+        "max": 0.8566392743673811
+      },
+      "diff": {
+        "mean": 3.2863581923667877,
+        "mcse": 0.08236117524180374,
+        "min": 3.184495057210561,
+        "max": 3.449396922221633
+      },
+      "pass": true,
+      "criterion": "Relative effect of calling every eligible 2024 account: (sum P(opp90|call) - sum P(opp90|no call)) / sum P(opp90|no call) against the same ratio for expected ARR180. Pass if the mean difference exceeds 2 MCSE."
+    }
+  },
+  "context": {
+    "incremental_arr_2024_p_called": {
+      "mean": 3156060.0,
+      "mcse": 241849.97953276738
+    },
+    "incremental_arr_2024_uplift_arr": {
+      "mean": 3531800.0,
+      "mcse": 158816.10434713477
+    },
+    "incremental_arr_2024_random": {
+      "mean": 307960.0,
+      "mcse": 76014.3381211729
+    },
+    "uplift_minus_propensity": {
+      "mean": 375740.0,
+      "mcse": 309518.7338433653
+    },
+    "reps": 5
+  },
+  "per_rep": [
+    {
+      "seed": 1154615899,
+      "s2_opp": 1.5666638105442885,
+      "s0_opp": 1.3525040489667233,
+      "s2_won": 2.5909857249866226,
+      "s0_won": 2.0237887574576128,
+      "lift_diff_opp": 0.21415976157756522,
+      "lift_diff_won": 0.5671969675290098,
+      "overlap": 0.23679245283018874,
+      "rel_opp": 3.967170741897861,
+      "rel_arr": 0.7826756846873001,
+      "rel_diff": 3.184495057210561,
+      "auc_pre": 0.6519815339978883,
+      "d4_sector_share_pre": 0.10419279698978677,
+      "d4_rate_frozen_pre": 0.03955288048151333,
+      "d4_rate_other_pre": 0.04030403040304031,
+      "d4_oe_frozen_pre": 0.6510711219083041,
+      "d4_oe_other_pre": 0.575745755787944,
+      "auc_post": 0.6646334714560456,
+      "d4_sector_share_post": 0.1025782181851546,
+      "d4_rate_frozen_post": 0.0259391771019678,
+      "d4_rate_other_post": 0.04263367753808404,
+      "d4_oe_frozen_post": 0.4646818814882002,
+      "d4_oe_other_post": 0.6156855724157874,
+      "auc_drop": -0.012651937458157292,
+      "psi_max": 0.016179354432822195,
+      "qini_q1": -0.029006598801500583,
+      "qini_q2": -0.18658828658684884,
+      "qini_q3": -0.13705651534879126,
+      "qini_q4": -0.1935051912834851,
+      "qini_q4_minus_q1": -0.1644985924819845,
+      "loop_models": {
+        "2024-01-01": "fit on 104486 legacy rows (3441 treated)",
+        "2024-04-01": "kept",
+        "2024-07-01": "kept",
+        "2024-10-07": "fit on 32939 production rows (810 treated)"
+      },
+      "seconds": 27.1
+    },
+    {
+      "seed": 701524008,
+      "s2_opp": 1.4527639485804138,
+      "s0_opp": 1.302112928666436,
+      "s2_won": 2.332257963654188,
+      "s0_won": 1.8512728309481499,
+      "lift_diff_opp": 0.1506510199139779,
+      "lift_diff_won": 0.48098513270603793,
+      "overlap": 0.2632075471698114,
+      "rel_opp": 4.235121723947696,
+      "rel_arr": 0.7857248017260628,
+      "rel_diff": 3.449396922221633,
+      "auc_pre": 0.6032638423978486,
+      "d4_sector_share_pre": 0.11933217772101086,
+      "d4_rate_frozen_pre": 0.03746177370030581,
+      "d4_rate_other_pre": 0.0379156738837667,
+      "d4_oe_frozen_pre": 0.6043602737269747,
+      "d4_oe_other_pre": 0.5561985747424857,
+      "auc_post": 0.6221903736195131,
+      "d4_sector_share_post": 0.11926435073379156,
+      "d4_rate_frozen_post": 0.03426791277258567,
+      "d4_rate_other_post": 0.04271250790972369,
+      "d4_oe_frozen_post": 0.5799632741961945,
+      "d4_oe_other_post": 0.6328960146283337,
+      "auc_drop": -0.018926531221664544,
+      "psi_max": 0.011844558409267378,
+      "qini_q1": -0.1600266378338495,
+      "qini_q2": -0.25341415614330837,
+      "qini_q3": -0.15879151652006013,
+      "qini_q4": -0.006517658861939033,
+      "qini_q4_minus_q1": 0.15350897897191046,
+      "loop_models": {
+        "2024-01-01": "fit on 103840 legacy rows (3501 treated)",
+        "2024-04-01": "kept",
+        "2024-07-01": "kept",
+        "2024-10-07": "fit on 33612 production rows (810 treated)"
+      },
+      "seconds": 30.3
+    },
+    {
+      "seed": 647572104,
+      "s2_opp": 1.5032458800212232,
+      "s0_opp": 1.3328301113119025,
+      "s2_won": 2.3329565419272793,
+      "s0_won": 1.9401898655219074,
+      "lift_diff_opp": 0.17041576870932063,
+      "lift_diff_won": 0.3927666764053719,
+      "overlap": 0.23710691823899374,
+      "rel_opp": 4.08182187203555,
+      "rel_arr": 0.8566392743673811,
+      "rel_diff": 3.225182597668169,
+      "auc_pre": 0.6403015703907736,
+      "d4_sector_share_pre": 0.10022659926791005,
+      "d4_rate_frozen_pre": 0.051304347826086956,
+      "d4_rate_other_pre": 0.046106160402944595,
+      "d4_oe_frozen_pre": 0.7887632157892499,
+      "d4_oe_other_pre": 0.7151515877286789,
+      "auc_post": 0.6422541980370549,
+      "d4_sector_share_post": 0.09998208206414622,
+      "d4_rate_frozen_post": 0.03942652329749104,
+      "d4_rate_other_post": 0.047083416285088595,
+      "d4_oe_frozen_post": 0.6217030403054157,
+      "d4_oe_other_post": 0.7587871472557777,
+      "auc_drop": -0.0019526276462812353,
+      "psi_max": 0.022320212998230754,
+      "qini_q1": -0.018017437351697606,
+      "qini_q2": -0.13517608017569083,
+      "qini_q3": -0.12388451126612857,
+      "qini_q4": -0.10507763286168327,
+      "qini_q4_minus_q1": -0.08706019550998567,
+      "loop_models": {
+        "2024-01-01": "fit on 106431 legacy rows (3491 treated)",
+        "2024-04-01": "kept",
+        "2024-07-01": "kept",
+        "2024-10-07": "fit on 34969 production rows (810 treated)"
+      },
+      "seconds": 38.3
+    }
+  ],
+  "runtime_seconds": 148.5
+}

@@ -21,3 +21,6 @@ models:
       +schema: marts
       +contract:
         enforced: true
+
+flags:
+  send_anonymous_usage_stats: false

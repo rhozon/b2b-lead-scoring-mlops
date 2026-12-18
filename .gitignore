@@ -14,3 +14,4 @@ warehouse/target/
 warehouse/logs/
 warehouse/dbt_packages/
 .venv/
+warehouse/.user.yml

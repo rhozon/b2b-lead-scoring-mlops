@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from .monitor import MonitorState
+from .tasks import ALPHA_LOOK, M1_FEATURES, QUALITY_DAYS, REF_WEEKS, TOP_SHARE, quality_window
 
 Decision = Literal["keep", "retrain", "promote_challenger"]
 
@@ -66,15 +67,9 @@ POLICIES: dict[str, Callable[[], RetrainPolicy]] = {
 
 SCENARIOS = ["null", "d1_consent", "d2_paid_social", "d3_title_optional", "d4_budget_freeze", "d5_price"]
 MONITORS = ["m1", "m2", "m3", "m4", "m5", "m6"]
-TOP_SHARE = 0.10
-M1_FEATURES = ["lead_source", "role_family", "legacy_points", "sessions_4w", "sessions_13w", "pricing_4w",
-               "pricing_13w", "docs_13w", "demo_trial_13w", "map_visits_13w", "email_clicks_13w", "email_opens_13w",
-               "forms_13w", "webinars_13w", "downloads_13w", "active_13w", "days_since_touch", "log_employees"]
 PROD = (date(2024, 1, 1), date(2025, 12, 29))
 FIRST_WEEK = date(2023, 1, 2)
-REF_WEEKS = 52
-QUALITY_DAYS = 56
-ALPHA_LOOK = 0.0027   # each weekly test at 3-sigma limits (Shewhart): a monitor looks 52 times a year
+__all__ = ["ALPHA_LOOK", "M1_FEATURES", "QUALITY_DAYS", "REF_WEEKS", "TOP_SHARE"]
 
 
 def scenario_config(scale: str, name: str):
@@ -158,17 +153,7 @@ class WorldData:
         """Leads created in the `QUALITY_DAYS` before `day` (title, source), GA4 sessions in those
         days and the newest GA4 event before `day`."""
         if day not in self._quality:
-            lo = pd.Timestamp(day) - pd.Timedelta(days=QUALITY_DAYS)
-            leads = self.con.execute(
-                "select nullif(title, '') as title, lead_source from stg_crm_lead "
-                "where created_at >= $lo and created_at < $hi",
-                {"lo": lo.to_pydatetime(), "hi": pd.Timestamp(day).to_pydatetime()}).df()
-            row = self.con.execute(
-                "select count(distinct user_pseudo_id || '-' || cast(ga_session_id as varchar)), max(event_date) "
-                "from stg_ga4_events where event_date >= $lo and event_date < $hi",
-                {"lo": lo.date(), "hi": day}).fetchone()
-            vol, last = (float(row[0]), row[1]) if row else (0.0, None)
-            self._quality[day] = (leads, vol, last)
+            self._quality[day] = quality_window(self.con, day, QUALITY_DAYS)
         return self._quality[day]
 
 

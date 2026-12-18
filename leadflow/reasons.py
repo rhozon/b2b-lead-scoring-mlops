@@ -51,10 +51,15 @@ TEMPLATES: dict[str, Callable[[Any], str]] = {
 }
 
 
+def _sayable(X: pd.DataFrame, f: str, i: int) -> bool:
+    return f in TEMPLATES and (f == "days_since_touch" or not pd.isna(X[f].iloc[i]))
+
+
 def reasons(model, X: pd.DataFrame, top: int = 3) -> list[list[str]]:
     """For each row, up to `top` sentences for the features that raise its score most. The model must
-    expose `contributions(X)` (per-feature log-odds contributions); features without a template are
-    skipped rather than shown by their column name."""
+    expose `contributions(X)` (per-feature log-odds contributions); features without a template, and
+    features whose value is missing (scored on the booster's missing branch), are skipped rather than
+    shown by their column name or as a number they do not have."""
     contrib = model.contributions(X)
     out = []
     for i in range(len(X)):
@@ -65,11 +70,11 @@ def reasons(model, X: pd.DataFrame, top: int = 3) -> list[list[str]]:
             if len(said) == top or row.iloc[j] <= 0:
                 break
             f = contrib.columns[j]
-            if f in TEMPLATES:
+            if _sayable(X, f, i):
                 said.append(TEMPLATES[f](X[f].iloc[i]))
         if not said:
             j = int(np.argmax(row.to_numpy()))
             f = contrib.columns[j]
-            said.append(TEMPLATES[f](X[f].iloc[i]) if f in TEMPLATES else "No single signal stands out.")
+            said.append(TEMPLATES[f](X[f].iloc[i]) if _sayable(X, f, i) else "No single signal stands out.")
         out.append(said)
     return out

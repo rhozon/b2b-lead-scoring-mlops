@@ -1,0 +1,6 @@
+# Promotion gate for a challenger lead model, read on matured labels (every 90-day window over).
+# The challenger replaces the champion only if all three rules hold.
+lift_at_k_margin: 0.0          # lift at K may not fall below the champion's minus this margin
+calibration_slope: [0.8, 1.2]  # logistic calibration slope of account scores against the 90-day outcome
+min_segment_share: 0.05        # each size band and census region keeps this share of the weekly queues,
+                               # or the champion's share of it when the champion gave it less

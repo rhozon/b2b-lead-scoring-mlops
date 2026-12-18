@@ -383,10 +383,10 @@ def _challenger_wins(wd: WorldData, champ: Deployed, chal: Deployed, day: date) 
     return se > 0 and diff > 2 * se, diff
 
 
-def policy_run(wd: WorldData, policy: RetrainPolicy, seed: int) -> dict:
+def policy_run(wd: WorldData, policy: RetrainPolicy, seed: int, trace: list[dict] | None = None) -> dict:
     """One retraining policy in the all-drift world: weekly monitors on the model in force, the
     policy's decisions, the true ARR uplift of the weekly queue that model would build, and the
-    minutes spent fitting."""
+    minutes spent fitting. With `trace`, each week that retrains or promotes is appended to it."""
     dep = deploy(wd, PROD[0], seed)
     minutes, n_retrain, n_fit, inc = dep.fit_seconds / 60, 0, 1, 0.0
     chal: Deployed | None = None
@@ -409,8 +409,53 @@ def policy_run(wd: WorldData, policy: RetrainPolicy, seed: int) -> dict:
         elif decision == "promote_challenger" and chal is not None:
             dep, chal = chal, None
             n_retrain += 1
+        if trace is not None and decision != "keep":
+            trace.append({"week": str(d), "decision": decision,
+                          "alarms": [st.name for st in states if st.alarm]})
         inc += _queue_value(wd, dep, d)
     return {"policy": policy.name, "inc_arr": inc, "compute_minutes": minutes, "n_retrain": n_retrain}
+
+
+def timeline(scale: str, seed: int, rep: int = 0) -> dict[str, Any]:
+    """The app's monitoring timeline, from one world with every drift: the model deployed on the
+    first production Monday and never retrained, its six monitors each Monday (status, alarm,
+    value), its true performance that Monday on the eligible accounts (expected AUC against the
+    no-call chance of an opportunity, and the true chance among its top share) next to M4's
+    label-free estimate of that chance, and the weeks each retraining policy retrains or promotes."""
+    from .rng import rep_seed
+    from .truth import expected_auc
+
+    s = rep_seed(seed, rep)
+    cfg = scenario_config(scale, "all")
+    wd = WorldData(cfg, s)
+    dep = deploy(wd, PROD[0], s)
+    weeks = []
+    for d in wd.prod:
+        states = weekly_states(wd, dep, d)
+        a = dep.accounts(wd, d)
+        elig = set(wd.run.eligible_at(d).tolist())
+        ids = [(sf, wd.sf_to_int[sf]) for sf in a.index if sf in wd.sf_to_int and wd.sf_to_int[sf] in elig]
+        row: dict[str, Any] = {"week": str(d)}
+        row.update({st.name: {"status": st.status, "alarm": st.alarm, "value": st.value} for st in states})
+        row["est_precision_top"] = next(st.value for st in states if st.name == "m4")
+        if ids:
+            score = a.score.reindex([x for x, _ in ids]).to_numpy()
+            p = wd.run.potential_outcomes(d, np.array([i for _, i in ids])).p_opp90_0.to_numpy()
+            n_top = max(1, int(round(TOP_SHARE * len(ids))))
+            row["truth_auc"] = expected_auc(score, p)
+            row["truth_precision_top"] = float(p[:n_top].mean())
+        weeks.append(row)
+    policies = {}
+    for name, make in POLICIES.items():
+        trace: list[dict] = []
+        res = policy_run(wd, make(), s, trace=trace)
+        policies[name] = {"events": trace, "truth_inc_arr": res["inc_arr"], "n_retrain": res["n_retrain"]}
+    drifts = [{"name": n, "start": str(v["start"]), "kind": DRIFT_KIND.get(n, "")} for n, v in cfg.drifts.items()]
+    return {"scale": scale, "seed": s, "k": cfg.k, "drifts": drifts, "weeks": weeks, "policies": policies}
+
+
+DRIFT_KIND = {"d1_consent": "benign", "d2_paid_social": "harmful", "d3_title_optional": "benign",
+              "d4_budget_freeze": "harmful", "d5_price": "harmful"}
 
 
 def excess_delay(drift_alarms: list[str], null_alarms: list[str], start: date) -> int | None:

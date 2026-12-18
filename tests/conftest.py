@@ -7,13 +7,20 @@ DAY = date(2024, 3, 4)
 
 
 @pytest.fixture(scope="session")
-def tiny_export():
-    """A tiny world's raw export (in memory) and its staging connection."""
-    from leadflow.features import attach_raw
+def tiny_run():
+    """A tiny world (seed 8) run with the legacy points rule through 2025."""
     from leadflow.world import World, load_world_config
 
     w = World(load_world_config(scale="tiny", drifts=True), 8)
-    raw = w.run(w.legacy_policy(), w.cfg.production_start, w.cfg.end).raw_full()
+    return w.run(w.legacy_policy(), w.cfg.production_start, w.cfg.end)
+
+
+@pytest.fixture(scope="session")
+def tiny_export(tiny_run):
+    """A tiny world's raw export (in memory) and its staging connection."""
+    from leadflow.features import attach_raw
+
+    raw = tiny_run.raw_full()
     return raw, attach_raw(raw, materialize=True)
 
 

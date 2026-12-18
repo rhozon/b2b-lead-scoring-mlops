@@ -1,0 +1,67 @@
+#lsm-app { max-width: 100%; overflow-x: hidden; margin: 1rem 0 2rem; }
+#lsm-app .lsm-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1rem; }
+#lsm-app .lsm-tabs button { font: 500 .85rem 'Source Sans 3', sans-serif; padding: .45rem .8rem; border: 1px solid #1d5fb0;
+  background: transparent; color: #1d5fb0; border-radius: 999px; cursor: pointer; }
+#lsm-app .lsm-tabs button.on { background: #1d5fb0; color: #fff; }
+#lsm-app .lsm-ctls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem 1rem; margin-bottom: .8rem; }
+#lsm-app .lsm-ctl { display: flex; flex-direction: column; font-size: .82rem; gap: .2rem; min-width: 0; }
+#lsm-app .lsm-ctl span { font-weight: 600; }
+#lsm-app .lsm-ctl select, #lsm-app .lsm-ctl input { width: 100%; }
+#lsm-app .lsm-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem; align-items: center; }
+#lsm-app .lsm-btns button { font: 500 .85rem 'Source Sans 3', sans-serif; padding: .4rem .8rem; border: 1px solid #475569;
+  background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
+#lsm-app .lsm-btns button.main { background: #1d5fb0; border-color: #1d5fb0; color: #fff; }
+#lsm-app .lsm-btns input[type=range] { flex: 1 1 160px; min-width: 0; }
+#lsm-app .lsm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
+#lsm-app .lsm-card { border: 1px solid rgba(127,127,127,.3); border-radius: 8px; padding: .55rem .7rem; min-width: 0; }
+#lsm-app .lsm-card-l { font-size: .75rem; opacity: .8; }
+#lsm-app .lsm-card-v { font: 600 1.05rem 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+#lsm-app .lsm-card-s { font-size: .75rem; opacity: .8; }
+#lsm-app .lsm-chart { position: relative; height: 320px; margin: .5rem 0 1rem; }
+#lsm-app .lsm-note { font-size: .82rem; opacity: .85; }
+#lsm-app .lsm-say { font-size: .9rem; border-left: 3px solid #1d5fb0; padding: .3rem .7rem; margin: .4rem 0 .9rem; }
+#lsm-app h4 { font-size: .9rem; margin: .9rem 0 .3rem; }
+#lsm-app .lsm-table { width: 100%; border-collapse: collapse; font-size: .8rem; display: block; overflow-x: auto; margin-bottom: .6rem; }
+#lsm-app .lsm-table th, #lsm-app .lsm-table td { padding: .3rem .45rem; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; white-space: nowrap; }
+#lsm-app .lsm-table th { font-weight: 600; white-space: normal; vertical-align: bottom; }
+#lsm-app .lsm-table th:first-child, #lsm-app .lsm-table td:first-child { text-align: left; }
+#lsm-app .lsm-table tr.sel td { background: rgba(29,78,216,.08); }
+@media (max-width: 760px) { #lsm-app .lsm-chart { height: 280px; } }
+#lsm-app .lsm-note { font-size: .82rem; opacity: .85; margin: .3rem 0 .6rem; }
+#lsm-app .lsm-ctl input[type=checkbox] { width: auto; align-self: flex-start; }
+#lsm-app .lsm-check { display: flex; align-items: center; gap: .35rem; font-size: .82rem; }
+#lsm-app .lsm-toggles { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: 0 0 .6rem; font-size: .82rem; }
+#lsm-app .lsm-toggles i, #lsm-app .lsm-table td i { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; }
+#lsm-app .lsm-table td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+#lsm-app .lsm-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 760px) { #lsm-app .lsm-split { grid-template-columns: minmax(0, 1fr); } }
+#lsm-app .lsm-heat { overflow-x: auto; max-width: 100%; }
+#lsm-app .lsm-heat-t { font-size: .72rem; border-collapse: collapse; }
+#lsm-app .lsm-heat-t td { text-align: center; min-width: 2.6rem; padding: .25rem .2rem; border: 1px solid rgba(127,127,127,.15); font-family: 'IBM Plex Mono', monospace; }
+#lsm-app .lsm-heat-t th { font-weight: 600; padding: .2rem .3rem; text-align: right; white-space: nowrap; }
+#lsm-app .lsm-heat-t th.lsm-rot { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; vertical-align: bottom; height: 9.5rem; }
+#lsm-app .lsm-say { font-size: .9rem; line-height: 1.5; margin: .6rem 0 1rem; }
+#lsm-app .lsm-val { font-style: normal; font-weight: 400; opacity: .8; }
+#lsm-app .lsm-dl { display: inline-block; margin: .6rem 0; font-weight: 600; }
+#lsm-app .lsm-rule { font: .8rem 'IBM Plex Mono', monospace; overflow-wrap: anywhere; opacity: .85; }
+#lsm-app .lsm-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#lsm-app .lsm-truth { color: #6d28d9; }
+#lsm-app .lsm-tl { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 2px 6px; font-size: .72rem; align-items: center; }
+#lsm-app .lsm-tl-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; height: .9rem; }
+#lsm-app .lsm-tl-row i { display: block; height: 100%; border-radius: 1px; }
+#lsm-app .lsm-tl-row i.ok { background: rgba(0,120,90,.35); }
+#lsm-app .lsm-tl-row i.alarm { background: #c2410c; }
+#lsm-app .lsm-tl-row i.insufficient_data { background: rgba(127,127,127,.25); }
+#lsm-app .lsm-tl-row i.drift { background: #1d5fb0; }
+#lsm-app .lsm-tl-row i.ev { background: #111827; }
+#lsm-app .lsm-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .78rem; margin: .4rem 0 .8rem; }
+#lsm-app .lsm-legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .3rem; vertical-align: -2px; }
+#lsm-app .lsm-arch { width: 100%; height: auto; max-width: 100%; }
+#lsm-app .lsm-arch text { font: 12px 'Source Sans 3', system-ui, sans-serif; fill: currentColor; }
+#lsm-app .lsm-arch .box { fill: rgba(29,95,176,.08); stroke: #1d5fb0; }
+#lsm-app .lsm-arch .ci { fill: rgba(0,120,90,.08); stroke: #00785a; }
+#lsm-app .lsm-arch .compiled { fill: rgba(127,127,127,.08); stroke: #6b7280; stroke-dasharray: 4 3; }
+#lsm-app .lsm-arch .line { stroke: #475569; fill: none; marker-end: url(#lsm-arrow); }
+#lsm-app .lsm-pill { display: inline-block; font-size: .72rem; padding: .05rem .45rem; border-radius: 999px; border: 1px solid currentColor; }
+#lsm-app .lsm-yes { color: #00785a; }
+#lsm-app .lsm-no { color: #6b7280; }

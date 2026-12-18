@@ -125,3 +125,26 @@ def test_reasons_are_sentences(pilot):
             assert s[0].isupper() and s.endswith(".") and "_" not in s
             assert not any(c in s for c in cols if "_" in c)
     assert S3_CUTS == (0, 30, 60, 90)
+
+
+def test_unmatched_leads_keep_a_label_and_a_missing_firm_size(pilot):
+    """A lead with no matched account is labeled whether or not it converts later (selecting it on a
+    later conversion would leak the outcome), and its firm size is missing, as it is at serving."""
+    from leadflow.features import ensure_matches, features_asof
+
+    con = pilot[0]
+    ensure_matches(con)
+    day, cut = date(2023, 6, 5), date(2024, 1, 1)
+    unmatched = con.execute(
+        "select l.lead_id, l.converted_at from stg_crm_lead l join lead_account_match m using (lead_id) "
+        "where m.account_id is null and l.created_at < $d", {"d": pd.Timestamp(day).to_pydatetime()}).df()
+    assert len(unmatched), "the pilot world has unmatched leads"
+    never = set(unmatched[unmatched.converted_at.isna() | (unmatched.converted_at >= pd.Timestamp(cut))].lead_id)
+    lab = labels(con, cut, "naive", [day])
+    have = set(lab.lead_id) & set(unmatched.lead_id)
+    assert never & have, "unmatched leads that do not convert before the cut must stay in the labels"
+    assert lab[lab.lead_id.isin(never)].y.max() == 0.0
+    f = features_asof(con, day, "lead")
+    um = f[f.lead_id.isin(set(unmatched.lead_id)) & f.account_id.isna()]
+    assert len(um) and um.log_employees.isna().all()
+    assert f[f.account_id.notna()].log_employees.notna().all()

@@ -109,7 +109,7 @@ leads as (
 pairs as (
     select d.as_of, l.lead_id, l.account_id
     from dates d join leads l on l.created_at < d.as_of
-    where l.account_id is not null and d.as_of < $cut
+    where d.as_of < $cut
 ),
 opps as (select account_id, created_at from stg_crm_opportunity where created_at < $cut),
 first_opp as (
@@ -130,7 +130,9 @@ order by as_of, lead_id
 def labels(con: duckdb.DuckDBPyConnection, as_of: date, kind: Literal["naive", "censored"],
            score_dates: Sequence[date], horizon_days: int = HORIZON_DAYS) -> pd.DataFrame:
     """L1 labels for lead snapshots, as known on `as_of`: an opportunity on the lead's account within
-    `horizon_days` of the snapshot date. A snapshot whose window is not over by `as_of` and has no
+    `horizon_days` of the snapshot date. A lead with no matched account keeps its snapshots: it is
+    labeled through the account it converts into, and 0 if it does not convert (keeping only the
+    unmatched leads that convert later would select them on the outcome). A snapshot whose window is not over by `as_of` and has no
     opportunity yet is open: `naive` counts it as 0, `censored` leaves y missing and keeps the days
     observed (`exposure_days`) so a survival model can use it as at risk."""
     from .features import ensure_matches

@@ -203,7 +203,7 @@ order by f.account_id
 
 LEAD_LEVEL_SQL = LEAD_SQL + f"""
 select f.lead_id, f.account_id, f.lead_source, f.role_family, a.naics2,
-    ln(greatest(a.employees, 1))::double as log_employees,
+    case when a.employees is not null then ln(greatest(a.employees, 1)) end::double as log_employees,
     f.lead_age_days::double as lead_age_days, f.legacy_points::double as legacy_points,
     {_LEAD_COLS},
     case when f.active_13w then 1 else 0 end::double as active_13w,

@@ -1,0 +1,17 @@
+# The image's libraries (scoring service and batch tasks), pinned to uv.lock; tests check the pins.
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+duckdb==2.0.1
+pyarrow==26.0.1
+pydantic==2.14.4
+pyyaml==6.0.5
+fastapi==0.168.3
+starlette==1.10.0
+uvicorn==0.58.0
+httpx==0.29.0
+rapidfuzz==3.14.7
+lifelines==0.30.3

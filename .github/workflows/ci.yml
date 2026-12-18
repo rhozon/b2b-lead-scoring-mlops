@@ -26,3 +26,64 @@ jobs:
         run: uv run pytest -q -m slow tests/test_features.py
       - name: Uplift (legacy calls against randomized calls, four pilot worlds)
         run: uv run pytest -q -m slow tests/test_uplift.py
+
+  orchestration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      LEADS_DATA: ${{ github.workspace }}/../leads-data
+      LEADS_SCALE: tiny
+      LEADS_SEED: "8"
+      LEADS_JOBS: "2"
+      AIRFLOW_HOME: ${{ github.workspace }}/../airflow-home
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/orchestration/airflow/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked --python 3.12
+      - name: Tiny world and a first model
+        run: |
+          uv run python -m scripts.world --scale tiny --seed 8 --out "$LEADS_DATA/raw/tiny-seed8"
+          uv run python -m leadflow.cli retrain --date 2024-01-01 --scale tiny --seed 8 --jobs 2 --register --alias champion
+          uv run python -m leadflow.cli export-model --version 1 --out "$LEADS_DATA/dist"
+      - name: Airflow 2.10 with its constraints file
+        run: |
+          curl -fsSL -o constraints.txt https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt
+          uv venv --python 3.12 ../airflow-venv
+          uv pip install --python ../airflow-venv/bin/python "apache-airflow==2.10.5" --constraint constraints.txt
+          ../airflow-venv/bin/airflow db migrate
+      - name: airflow dags test (each DAG, tasks run in the project environment)
+        env:
+          LEADS_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          LEADS_MODEL_DIR: ${{ github.workspace }}/../leads-data/dist/lead_scorer-v1.zip
+        run: |
+          AF=../airflow-venv/bin/airflow
+          $AF dags reserialize
+          $AF dags list
+          $AF dags list-import-errors
+          $AF dags test daily_scoring 2024-03-04
+          $AF dags test weekly_monitoring 2024-03-04
+          $AF dags test retrain 2024-07-01
+          ls -l "$LEADS_DATA/runs"
+          test -f "$LEADS_DATA/runs/queue_2024-03-04.csv"
+          test -f "$LEADS_DATA/runs/monitor_2024-03-04.json"
+          test -f "$LEADS_DATA/runs/promotion_2024-07-01.json"
+          cp -r "$LEADS_DATA/runs" airflow_runs
+      - name: Kubeflow pipeline compile
+        run: |
+          uv venv --python 3.12 ../kfp-venv
+          uv pip install --python ../kfp-venv/bin/python "kfp>=2.7,<3"
+          ../kfp-venv/bin/python orchestration/kfp/pipeline.py --compile kfp_pipeline.yaml
+          grep -c "from leadflow.cli import" kfp_pipeline.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orchestration
+          path: |
+            kfp_pipeline.yaml
+            airflow_runs/

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lead-scorer
+  labels: {app: lead-scorer}
+spec:
+  type: ClusterIP
+  selector: {app: lead-scorer}
+  ports:
+    - {name: http, port: 80, targetPort: http}

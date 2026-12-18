@@ -1,0 +1,54 @@
+name: promote
+
+# A pull request that changes deploy/champion.yaml proposes a new champion. The gate scores the
+# current and the proposed model on a fresh pilot world and posts its report on the pull request;
+# the check fails when the gate does.
+on:
+  pull_request:
+    paths:
+      - deploy/champion.yaml
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked --python 3.12
+      - name: Promotion gate
+        id: gate
+        continue-on-error: true
+        run: |
+          if git show "origin/${{ github.base_ref }}:deploy/champion.yaml" > base_pin.yaml 2>/dev/null; then
+            uv run python -m scripts.ci_promotion --base base_pin.yaml --pin deploy/champion.yaml --out promotion
+          else
+            printf '### Promotion gate\n\nNo champion on the base branch: nothing to compare against.\n' > promotion.md
+          fi
+      - name: Comment on the pull request
+        if: always()
+        run: |
+          [ -f promotion.md ] || printf '### Promotion gate\n\nThe gate did not finish; see the workflow log.\n' > promotion.md
+          echo "" >> promotion.md
+          echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> promotion.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file promotion.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promotion
+          path: promotion.*
+      - name: Verdict
+        if: steps.gate.outcome == 'failure'
+        run: exit 1

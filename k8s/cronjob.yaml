@@ -1,0 +1,44 @@
+# Daily scoring as a Kubernetes CronJob, for clusters without Airflow. Suspended by default: it needs
+# the world export and a run folder on the volume claim leads-data (raw/<scale>-seed<seed>/, runs/).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: daily-scoring
+  labels: {app: lead-scorer}
+spec:
+  schedule: "0 6 * * *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: daily
+              image: lead-scorer:ci
+              imagePullPolicy: IfNotPresent
+              envFrom:
+                - configMapRef: {name: lead-scorer-config}
+              env:
+                - {name: LEADS_RAW, value: /data/raw/full-seed32}
+                - {name: LEADS_OUT, value: /data/runs}
+              command: ["sh", "-c", "python -m leadflow.cli daily --date \"$(date +%F)\" --scale \"$LEADS_SCALE\" --seed \"$LEADS_SEED\""]
+              resources:
+                requests: {cpu: 500m, memory: 2Gi}
+                limits: {cpu: "2", memory: 6Gi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities: {drop: [ALL]}
+              volumeMounts:
+                - {name: data, mountPath: /data}
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: leads-data}

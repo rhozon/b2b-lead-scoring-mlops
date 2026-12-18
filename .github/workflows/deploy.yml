@@ -1,0 +1,101 @@
+name: deploy
+
+# Rebuild a throwaway MLflow registry from the champion pin, bake the champion into the image,
+# deploy it on a kind cluster, smoke test it and load test it for 30 s.
+on:
+  push:
+    branches: [main]
+    paths:
+      - deploy/**
+      - Dockerfile
+      - .dockerignore
+      - k8s/**
+      - leadflow/serve/**
+      - leadflow/scorer.py
+      - scripts/smoke.sh
+      - scripts/ci_registry_from_pin.py
+      - scripts/ci_deploy_report.py
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      LEADS_DATA: ${{ github.workspace }}/../leads-data
+      GH_TOKEN: ${{ github.token }}
+      IMAGE: lead-scorer:ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked --python 3.12
+      - name: Registry from the pin, champion alias, model for the image
+        run: |
+          if [ -f deploy/champion.yaml ]; then
+            uv run python -m scripts.ci_registry_from_pin --pin deploy/champion.yaml --out model --summary model_source.json
+          else
+            echo "::warning::no deploy/champion.yaml yet: a tiny-world model stands in"
+            uv run python -m scripts.ci_registry_from_pin --tiny --out model --summary model_source.json
+          fi
+      - name: Build the image
+        run: docker build -t "$IMAGE" .
+      - name: kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: leads
+      - name: Metrics server (for the autoscaler)
+        continue-on-error: true
+        run: |
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type=json \
+            -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+      - name: Load the image and apply the manifests
+        run: |
+          kind load docker-image "$IMAGE" --name leads
+          kubectl apply -f k8s/
+          kubectl rollout status deployment/lead-scorer --timeout=300s
+          kubectl get pods -o wide
+      - name: Smoke test
+        run: |
+          kubectl port-forward svc/lead-scorer 8080:80 > port-forward.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS localhost:8080/health && break; sleep 2; done
+          bash scripts/smoke.sh http://localhost:8080 | tee smoke.json
+      - name: Load test (30 s)
+        run: |
+          go install github.com/rakyll/hey@v0.1.4
+          python3 - > lead.json <<'PY'
+          import json
+          lead = {"lead_id": "load-1", "account_id": "001LOAD0001", "lead_source": "Webinar", "role_family": "manager",
+                  "naics2": "54", "log_employees": 5.2, "lead_age_days": 40, "legacy_points": 15, "sessions_4w": 3,
+                  "sessions_13w": 9, "pricing_4w": 1, "pricing_13w": 2, "docs_13w": 1, "demo_trial_13w": 0,
+                  "map_visits_13w": 4, "email_clicks_13w": 2, "email_opens_13w": 6, "forms_13w": 1, "webinars_13w": 1,
+                  "downloads_13w": 0, "active_13w": 1, "days_since_touch": 3, "account_calls_13w": 0,
+                  "customer": 0, "open_opp": 0}
+          print(json.dumps(lead))
+          PY
+          "$(go env GOPATH)/bin/hey" -z 30s -c 8 -m POST -T application/json -D lead.json http://localhost:8080/score | tee hey.txt
+      - name: Deploy report
+        if: always()
+        run: |
+          kubectl get hpa lead-scorer -o json > hpa.json 2>/dev/null || echo '{}' > hpa.json
+          READY=$(kubectl get deploy lead-scorer -o jsonpath='{.status.readyReplicas}' 2>/dev/null || true)
+          python3 -c "import json, sys; h = json.load(open('hpa.json')); print(json.dumps({'cluster': {'kind': True, 'replicas_ready': int(sys.argv[1] or 0), 'hpa_status': h.get('status', {})}}))" "${READY:-0}" > cluster.json
+          uv run python -m scripts.ci_deploy_report --model model_source.json --smoke smoke.json --hey hey.txt \
+            --image "$IMAGE" --extra cluster.json --out deploy_report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deploy_report
+          path: |
+            deploy_report.json
+            smoke.json
+            hey.txt
+            model_source.json

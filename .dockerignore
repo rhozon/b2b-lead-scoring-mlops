@@ -1,0 +1,7 @@
+*
+!configs/
+!public/susb_firms.csv
+!leadflow/
+!model/
+!deploy/requirements-image.txt
+**/__pycache__

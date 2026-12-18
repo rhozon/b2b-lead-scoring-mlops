@@ -15,3 +15,7 @@ warehouse/logs/
 warehouse/dbt_packages/
 .venv/
 warehouse/.user.yml
+
+# model folder for the image and release zips (written by CI and export-model)
+model/
+dist/

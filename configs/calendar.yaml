@@ -1,0 +1,61 @@
+# U.S. federal holidays as observed (OPM federal holiday schedule), 2022-2025.
+# A holiday on Saturday is observed on Friday, on Sunday on Monday. New Year's Day 2022
+# was observed on Friday 2021-12-31, outside the simulated period.
+holidays:
+  2022:
+    mlk: 2022-01-17
+    presidents: 2022-02-21
+    memorial: 2022-05-30
+    juneteenth: 2022-06-20
+    independence: 2022-07-04
+    labor: 2022-09-05
+    columbus: 2022-10-10
+    veterans: 2022-11-11
+    thanksgiving: 2022-11-24
+    christmas: 2022-12-26
+  2023:
+    new_year: 2023-01-02
+    mlk: 2023-01-16
+    presidents: 2023-02-20
+    memorial: 2023-05-29
+    juneteenth: 2023-06-19
+    independence: 2023-07-04
+    labor: 2023-09-04
+    columbus: 2023-10-09
+    veterans: 2023-11-10
+    thanksgiving: 2023-11-23
+    christmas: 2023-12-25
+  2024:
+    new_year: 2024-01-01
+    mlk: 2024-01-15
+    presidents: 2024-02-19
+    memorial: 2024-05-27
+    juneteenth: 2024-06-19
+    independence: 2024-07-04
+    labor: 2024-09-02
+    columbus: 2024-10-14
+    veterans: 2024-11-11
+    thanksgiving: 2024-11-28
+    christmas: 2024-12-25
+  2025:
+    new_year: 2025-01-01
+    mlk: 2025-01-20
+    presidents: 2025-02-17
+    memorial: 2025-05-26
+    juneteenth: 2025-06-19
+    independence: 2025-07-04
+    labor: 2025-09-01
+    columbus: 2025-10-13
+    veterans: 2025-11-11
+    thanksgiving: 2025-11-27
+    christmas: 2025-12-25
+quarter_ends: [2022-03-31, 2022-06-30, 2022-09-30, 2022-12-31,
+               2023-03-31, 2023-06-30, 2023-09-30, 2023-12-31,
+               2024-03-31, 2024-06-30, 2024-09-30, 2024-12-31,
+               2025-03-31, 2025-06-30, 2025-09-30, 2025-12-31]
+# Month in which the buyer's fiscal year ends. Calendar year by default; retail commonly closes
+# in January and education in June (assumption, see ASSUMPTIONS.md).
+fiscal_year_end_month:
+  default: 12
+  "44-45": 1
+  "61": 6

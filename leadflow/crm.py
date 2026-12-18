@@ -98,6 +98,16 @@ def account_names(naics2: np.ndarray, rng: np.random.Generator) -> tuple[list[st
             extra = "" if c < cap else f" {c // cap}"
             names[i] = f"{root} {word}{style}{extra}"
             domains[i] = (root + word + style + extra).lower().replace(" ", "") + ".com"
+    # sectors can share a word ("Services"): number a repeated name so names and domains stay unique
+    used_n: set[str] = set()
+    used_d: set[str] = set()
+    for i in range(len(names)):
+        base_n, base_d, k = names[i], domains[i].removesuffix(".com"), 1
+        while names[i] in used_n or domains[i] in used_d:
+            k += 1
+            names[i], domains[i] = f"{base_n} {k}", f"{base_d}{k}.com"
+        used_n.add(names[i])
+        used_d.add(domains[i])
     return names, domains
 
 

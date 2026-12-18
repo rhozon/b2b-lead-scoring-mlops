@@ -13,7 +13,7 @@
     },
     "map_leads": {
       "rows": 12376,
-      "bytes": 448252
+      "bytes": 448335
     },
     "map_activities": {
       "rows": 1230317,
@@ -21,19 +21,19 @@
     },
     "crm_account": {
       "rows": 6000,
-      "bytes": 151617
+      "bytes": 151340
     },
     "crm_lead": {
       "rows": 12717,
-      "bytes": 508098
+      "bytes": 508205
     },
     "crm_contact": {
       "rows": 5126,
-      "bytes": 121585
+      "bytes": 121606
     },
     "crm_opportunity": {
       "rows": 4588,
-      "bytes": 134560
+      "bytes": 134572
     },
     "crm_opportunity_history": {
       "rows": 22760,
@@ -59,10 +59,10 @@
   "total_rows": 2474137,
   "total_mb": 31.6,
   "seconds": {
-    "world": 1.2,
-    "run": 1.0,
-    "tables": 5.1,
-    "total": 9.5
+    "world": 1.4,
+    "run": 1.1,
+    "tables": 5.5,
+    "total": 10.1
   },
-  "peak_memory_mb": 1094.0
+  "peak_memory_mb": 1093.3
 }

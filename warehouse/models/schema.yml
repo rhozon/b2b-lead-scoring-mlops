@@ -1,0 +1,449 @@
+version: 2
+models:
+- name: dim_account
+  description: One row per CRM account, with matched lead counts and whether it ever won a deal.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+  - name: account_name
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: domain
+    data_type: varchar
+    data_tests:
+    - unique
+  - name: naics2
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: naics_desc
+    data_type: varchar
+  - name: employees
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: billing_state
+    data_type: varchar
+  - name: billing_country
+    data_type: varchar
+  - name: account_type
+    data_type: varchar
+  - name: n_leads
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: first_lead_at
+    data_type: timestamp
+  - name: ever_won
+    data_type: boolean
+    data_tests:
+    - not_null
+- name: fct_lead
+  description: One row per CRM lead, with the account it converted to or was matched to (domain, then company name).
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: lead_id
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: match_method
+    data_type: varchar
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - converted
+          - domain
+          - fuzzy_name
+          - none
+  - name: lead_source
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: title
+    data_type: varchar
+  - name: status
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: is_converted
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: created_at
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: converted_at
+    data_type: timestamp
+  - name: map_lead_id
+    data_type: bigint
+- name: fct_web_session
+  description: One row per GA4 session; anonymous sessions are stitched to a lead through the user_pseudo_id once
+    the visitor is identified.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: session_key
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+  - name: user_pseudo_id
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: ga_session_id
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: lead_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('fct_lead')
+          field: lead_id
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: session_start_ts
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: n_events
+    data_type: bigint
+  - name: page_views
+    data_type: bigint
+  - name: pricing_views
+    data_type: bigint
+  - name: docs_views
+    data_type: bigint
+  - name: demo_or_trial
+    data_type: bigint
+  - name: engagement_msec
+    data_type: bigint
+  - name: traffic_medium
+    data_type: varchar
+  - name: traffic_source
+    data_type: varchar
+  - name: device_category
+    data_type: varchar
+- name: fct_map_activity
+  description: One row per marketing automation activity, with the CRM lead and account.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: activity_id
+    data_type: bigint
+    data_tests:
+    - unique
+    - not_null
+  - name: map_lead_id
+    data_type: bigint
+    data_tests:
+    - not_null
+  - name: lead_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('fct_lead')
+          field: lead_id
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: activity_type
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: activity_ts
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: campaign_id
+    data_type: varchar
+  - name: primary_attribute_value
+    data_type: varchar
+  - name: score_delta
+    data_type: double
+- name: fct_opportunity
+  description: One row per opportunity, with stage history timing.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: opportunity_id
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: lead_source
+    data_type: varchar
+  - name: stage_name
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: amount
+    data_type: double
+    data_tests:
+    - not_null
+  - name: is_closed
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: is_won
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: created_at
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: close_date
+    data_type: timestamp
+  - name: first_stage_at
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: closed_at
+    data_type: timestamp
+  - name: n_stage_changes
+    data_type: bigint
+  - name: days_to_close
+    data_type: double
+- name: fct_funnel
+  description: 'One row per lead matched to an account: first call, opportunity and won opportunity on that account
+    after the lead appeared.'
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: lead_id
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_lead')
+          field: lead_id
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: lead_source
+    data_type: varchar
+  - name: naics2
+    data_type: varchar
+  - name: cohort_month
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: created_at
+    data_type: timestamp
+    data_tests:
+    - not_null
+  - name: first_call_at
+    data_type: timestamp
+  - name: first_opp_at
+    data_type: timestamp
+  - name: won_opp_at
+    data_type: timestamp
+  - name: opp90
+    data_type: boolean
+    data_tests:
+    - not_null
+  - name: won180
+    data_type: boolean
+    data_tests:
+    - not_null
+- name: fct_campaign_touch
+  description: 'One row per campaign touch: CRM campaign membership or a marketing automation engagement tied to
+    a campaign.'
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: touch_key
+    data_type: varchar
+    data_tests:
+    - unique
+    - not_null
+  - name: touch_source
+    data_type: varchar
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - campaign_member
+          - marketing_automation
+  - name: touch_type
+    data_type: varchar
+  - name: lead_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('fct_lead')
+          field: lead_id
+  - name: account_id
+    data_type: varchar
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_id
+  - name: campaign_id
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: campaign_type
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: touch_ts
+    data_type: timestamp
+    data_tests:
+    - not_null
+- name: int_lead_account
+  description: Lead-to-account matches from leadflow.matching.
+  columns:
+  - name: lead_id
+    data_tests:
+    - unique
+    - not_null
+  - name: method
+    data_tests:
+    - not_null
+- name: stg_crm_account
+  columns:
+  - name: account_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_crm_lead
+  columns:
+  - name: lead_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_crm_contact
+  columns:
+  - name: contact_id
+    data_tests:
+    - unique
+    - not_null
+  - name: account_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_crm_account')
+          field: account_id
+- name: stg_crm_opportunity
+  columns:
+  - name: opportunity_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_crm_opportunity_history
+  columns:
+  - name: history_id
+    data_tests:
+    - unique
+    - not_null
+  - name: opportunity_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_crm_opportunity')
+          field: opportunity_id
+- name: stg_crm_campaign
+  columns:
+  - name: campaign_id
+    data_tests:
+    - unique
+    - not_null
+- name: stg_crm_campaign_member
+  columns:
+  - name: member_id
+    data_tests:
+    - unique
+    - not_null
+  - name: campaign_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_crm_campaign')
+          field: campaign_id
+- name: stg_crm_task
+  columns:
+  - name: task_id
+    data_tests:
+    - unique
+    - not_null
+  - name: account_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_crm_account')
+          field: account_id
+- name: stg_map_leads
+  columns:
+  - name: map_lead_id
+    data_tests:
+    - unique
+    - not_null
+  - name: lead_id
+    data_tests:
+    - unique
+    - relationships:
+        arguments:
+          to: ref('stg_crm_lead')
+          field: lead_id
+- name: stg_map_activities
+  columns:
+  - name: activity_id
+    data_tests:
+    - unique
+    - not_null

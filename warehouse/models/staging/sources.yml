@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Source-system exports written by scripts/world.py (GA4 BigQuery export, marketing automation, CRM objects, experiment log).
+    meta:
+      external_location: "{{ env_var('LEADS_RAW') }}/{name}.parquet"
+    tables:
+      - name: ga4_events
+      - name: map_leads
+      - name: map_activities
+      - name: crm_account
+      - name: crm_lead
+      - name: crm_contact
+      - name: crm_opportunity
+        loaded_at_field: CreatedDate
+        freshness:
+          warn_after: {count: 30, period: day}
+          error_after: {count: 3650, period: day}
+      - name: crm_opportunity_history
+      - name: crm_campaign
+      - name: crm_campaign_member
+      - name: crm_task
+      - name: exp_assignments

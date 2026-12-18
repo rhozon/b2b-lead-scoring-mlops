@@ -18,24 +18,12 @@ from joblib import Parallel, delayed
 
 from leadflow.policies import LegacyPoints, OracleTopK, RandomPolicy
 from leadflow.rng import rep_seed
+from leadflow.runinfo import commit_id
 from leadflow.truth import drift_truth, policy_values
 from leadflow.types import RoutingPolicy
 from leadflow.world import load_world_config
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def _commit() -> str:
-    import subprocess
-
-    try:
-        head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                              check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "leadflow", "scripts"],
-                               cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-        return head + ("+uncommitted" if dirty else "")
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
 
 
 def _records(df: pd.DataFrame) -> list[dict]:
@@ -97,7 +85,7 @@ def main() -> None:
     }, indent=2), encoding="utf-8")
     (out / "meta.json").write_text(json.dumps({
         "scale": args.scale, "n_accounts": cfg.n_accounts, "k": cfg.k, "seed": args.seed, "reps": args.reps,
-        "config_hash": cfg.config_hash, "commit": _commit(),
+        "config_hash": cfg.config_hash, "commit": commit_id(ROOT),
         "seconds": {"policy_values": round(t_pv, 1), "total": round(time.time() - t0, 1)},
     }, indent=2), encoding="utf-8")
     print(json.dumps({"realized_total": _records(pv["realized_total"]), "drift": summary,

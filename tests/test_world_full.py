@@ -145,3 +145,9 @@ def test_map_and_task_links(pilot):
     worked = run.decisions_all.arm.isin(["called", "explore"]).sum()
     assert len(tasks) == worked
     assert set(tasks.CallDisposition) <= {"Connected", "No Answer"}
+
+
+def test_account_names_and_domains_unique(pilot):
+    _, _, raw = pilot
+    acc = raw.extra["crm_account"]
+    assert acc.Name.is_unique and acc.Website.is_unique

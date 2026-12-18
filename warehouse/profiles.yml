@@ -1,0 +1,7 @@
+leadflow:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LEADS_DUCKDB', env_var('LEADS_DATA', 'C:/Users/rodri/data/b2b-leads') ~ '/warehouse.duckdb') }}"
+      threads: 4

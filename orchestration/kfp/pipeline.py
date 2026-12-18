@@ -5,10 +5,9 @@ DAGs call, run in the project image (LEADS_IMAGE).
     python orchestration/kfp/pipeline.py --compile out.yaml
 
 The world export and the run folder are read from LEADS_RAW and LEADS_OUT inside the image; mounting
-them (a volume or object storage) is left to the cluster.
+them (a volume or object storage) is left to the cluster. No `from __future__ import annotations`
+here: KFP reads the parameter types from real annotations, not from strings.
 """
-from __future__ import annotations
-
 import argparse
 import os
 

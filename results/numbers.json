@@ -540,9 +540,9 @@
     "pt": "51"
   },
   "minutes_scoring": {
-    "value": 5.0,
-    "en": "5",
-    "pt": "5"
+    "value": 6.0,
+    "en": "6",
+    "pt": "6"
   },
   "minutes_uplift": {
     "value": 26.0,

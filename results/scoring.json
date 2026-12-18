@@ -1,7 +1,7 @@
 {
   "meta": {
     "world_id": "full-seed32",
-    "commit": "7bf448c+uncommitted",
+    "commit": "5d1637f",
     "k": 300,
     "train_dates": [
       "2022-04-04",
@@ -38,10 +38,10 @@
     "test_rows": 55436,
     "truth": "no-call chance of an opportunity on the lead's account within 90 days (true_probs)",
     "seconds": {
-      "fit": 258.4,
-      "total": 312.1
+      "fit": 275.5,
+      "total": 336.6
     },
-    "peak_memory_mb": 5486.7
+    "peak_memory_mb": 5489.1
   },
   "models": {
     "S0": {
@@ -469,7 +469,7 @@
       "score": 0.2972972972972973,
       "reasons": [
         "The account is not a customer yet.",
-        "Last engaged 1 days ago.",
+        "Last engaged 1 day ago.",
         "Visited the website in 3 sessions in the last 4 weeks."
       ]
     },
@@ -514,7 +514,7 @@
       "score": 0.24124513618677043,
       "reasons": [
         "The account is not a customer yet.",
-        "Last engaged 1 days ago.",
+        "Last engaged 1 day ago.",
         "Visited the website in 5 sessions in the last 4 weeks."
       ]
     },
@@ -532,7 +532,7 @@
       "score": 0.24124513618677043,
       "reasons": [
         "The account is not a customer yet.",
-        "Last engaged 1 days ago.",
+        "Last engaged 1 day ago.",
         "Visited the website in 6 sessions in the last 4 weeks."
       ]
     },

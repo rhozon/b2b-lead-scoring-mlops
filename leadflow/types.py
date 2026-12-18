@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 import pandas as pd
@@ -67,3 +67,38 @@ class Est:
     se: float
     ci: tuple[float, float]
     note: str = ""
+
+
+@dataclass
+class ProductionLog:
+    """What a production run leaves behind, week by week.
+
+    - `features[week]`: the eligible frame the rule saw (observable columns only);
+    - `selections[week]`: what it chose;
+    - `scores[week]`: the scores it ranked by, indexed by account (production weeks of score rules);
+    - `phase[week]`: "legacy" or "production";
+    - `retrain_dates` and `models[date]`: when a model was fitted or kept, and a short note on it.
+
+    `observed()` returns the observed tables as of the latest retrain while the run goes on, and as
+    of the end of the run afterwards. `run` is the simulator's handle, set after the run: truth code
+    may use it, estimators may not.
+    """
+
+    start: date
+    end: date
+    retrain_dates: list[date] = field(default_factory=list)
+    features: dict[date, pd.DataFrame] = field(default_factory=dict)
+    selections: dict[date, Selection] = field(default_factory=dict)
+    scores: dict[date, pd.Series] = field(default_factory=dict)
+    phase: dict[date, str] = field(default_factory=dict)
+    models: dict[date, str] = field(default_factory=dict)
+    observed: Callable[[], RawTables | None] = field(default=lambda: None)
+    run: Any = None
+
+    def record(self, t: int, week: date, eligible: pd.DataFrame, selection: Selection, phase: str) -> None:
+        self.features[week] = eligible
+        self.selections[week] = selection
+        self.phase[week] = phase
+
+    def weeks(self, phase: str | None = None) -> list[date]:
+        return [w for w in self.features if phase is None or self.phase[w] == phase]

@@ -10,6 +10,7 @@ ARR only for persuadables; for sleeping dogs it lowers the inbound hazard for 26
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -22,7 +23,9 @@ from pydantic import BaseModel, ConfigDict
 
 from .anchors import ROOT, SIZE_BOUNDS, SIZE_CLASSES, load_calendar, load_firms
 from .rng import stream
-from .types import ProductionState, RawTables, RoutingPolicy
+from .types import ProductionState, RawTables, RoutingPolicy, Selection
+
+Recorder = Callable[[int, date, pd.DataFrame, Selection, str], None]
 
 EVENTS = ["visits", "pricing", "email_clicks", "forms", "webinars"]
 LOST, SURE, PERSUADABLE, SLEEPING = 0, 1, 2, 3
@@ -131,6 +134,7 @@ class World:
         self._build_intent()
         self._build_types()
         self._build_contacts_and_engagement()
+        self._acc_np = {c: self.accounts[c].to_numpy() for c in ("naics2", "size_class", "employees", "region")}
 
     # ------------------------------------------------------------------ static world
     def _build_accounts(self) -> None:
@@ -304,22 +308,34 @@ class World:
         self.acc_points = acc_points
 
     # ------------------------------------------------------------------ per-week helpers
-    def features_week(self, t: int) -> pd.DataFrame:
+    def _feature_arrays(self, t: int) -> dict[str, np.ndarray]:
         """Observable account features on Monday t, from known-lead activity in weeks t-13 .. t-1."""
         c4, c13 = _rolling(self.acc_cum, t, 4), _rolling(self.acc_cum, t, 13)
         act = _rolling(self.act_cum, t, 13) > 0
-        f = pd.DataFrame({"account_id": np.arange(self.cfg.n_accounts), "points": self.acc_points[t]})
-        f["visits_4w"], f["visits_13w"] = c4[:, 0], c13[:, 0]
-        f["pricing_4w"], f["pricing_13w"] = c4[:, 1], c13[:, 1]
-        f["email_clicks_13w"], f["forms_13w"], f["webinars_13w"] = c13[:, 2], c13[:, 3], c13[:, 4]
-        f["n_leads_active"] = np.add.reduceat(act.astype(np.int32), self.acc_start)
+        A = self.acc_start
         roles = np.zeros(self.cfg.n_accounts, dtype=np.int32)
         for r in range(len(ROLE_NAMES)):
-            roles += np.add.reduceat((act & (self.c_role == r)).astype(np.int32), self.acc_start) > 0
-        f["roles_engaged"] = roles
-        f["senior_active"] = np.add.reduceat((act & (self.c_role == 0)).astype(np.int32), self.acc_start) > 0
-        f["senior_active"] = f.senior_active.astype(int)
-        return f
+            roles += np.add.reduceat((act & (self.c_role == r)).astype(np.int32), A) > 0
+        senior = np.add.reduceat((act & (self.c_role == 0)).astype(np.int32), A) > 0
+        return {
+            "points": self.acc_points[t],
+            "visits_4w": c4[:, 0], "visits_13w": c13[:, 0], "pricing_4w": c4[:, 1], "pricing_13w": c13[:, 1],
+            "email_clicks_13w": c13[:, 2], "forms_13w": c13[:, 3], "webinars_13w": c13[:, 4],
+            "n_leads_active": np.add.reduceat(act.astype(np.int32), A),
+            "roles_engaged": roles, "senior_active": senior.astype(int),
+        }
+
+    def features_week(self, t: int) -> pd.DataFrame:
+        """Observable account features on Monday t, from known-lead activity in weeks t-13 .. t-1."""
+        return pd.DataFrame({"account_id": np.arange(self.cfg.n_accounts), **self._feature_arrays(t)})
+
+    def eligible_frame(self, t: int, idx: np.ndarray) -> pd.DataFrame:
+        """What a routing rule sees on Monday t: firmographics and features of the eligible accounts."""
+        cols: dict[str, np.ndarray] = {"account_id": np.asarray(idx)}
+        for c in ("naics2", "size_class", "employees", "region"):
+            cols[c] = self._acc_np[c][idx]
+        cols.update({k: v[idx] for k, v in self._feature_arrays(t).items()})
+        return pd.DataFrame(cols)
 
     def lead_active(self, t: int) -> np.ndarray:
         act = _rolling(self.act_cum, t, 13) > 0
@@ -430,11 +446,14 @@ class World:
 
         return LegacyPoints(cutoff=self.cfg.legacy["cutoff"], cherry_pick=self.cfg.legacy["cherry_pick"])
 
-    def run(self, policy: RoutingPolicy, start: date, end: date, tail_weeks: int = HORIZON) -> Run:
+    def run(self, policy: RoutingPolicy, start: date, end: date, tail_weeks: int = HORIZON,
+            recorder: Recorder | None = None) -> Run:
         """Simulate from the world's first week to `end` plus a tail without calls.
 
         Weeks before `start` follow the legacy points rule; weeks from `start` to `end` follow
-        `policy`; the tail lets outcomes of the last decisions mature.
+        `policy`; the tail lets outcomes of the last decisions mature. `recorder`, if given, receives
+        every routed week: index, Monday, the eligible frame the rule saw, its selection and the
+        phase ("legacy" or "production").
         """
         from .policies import NoCall
 
@@ -450,11 +469,11 @@ class World:
         worked_until = np.zeros(n, dtype=int)
         hold_until = np.zeros(n, dtype=int)
         annoyed_until = np.zeros(n, dtype=int)
-        opps: list[tuple] = []
-        decisions: list[tuple] = []
+        run = Run(self, policy, start, end, t_end)
+        opps: list[tuple] = run._opps_rows
+        decisions: list[tuple] = run._dec_rows
         elig_weeks: list[tuple[int, np.ndarray]] = []
         annoy_log: list[tuple[int, int, int]] = []
-        run = Run(self, policy, start, end, t_end)
         for t in range(t_last):
             d = self.day_of[t]
             closing = (status == 1) & (close_day < d)
@@ -471,11 +490,12 @@ class World:
                 idx = np.flatnonzero(elig)
                 elig_weeks.append((t, idx))
                 if len(idx) and not isinstance(pol, NoCall):
-                    feats = self.features_week(t).iloc[idx].reset_index(drop=True)
-                    feats = self.accounts[["account_id", "naics2", "size_class", "employees", "region"]].iloc[idx].reset_index(drop=True).join(feats.drop(columns="account_id"))
+                    feats = self.eligible_frame(t, idx)
                     state = ProductionState(week=self.mondays[t], observed=run._observed_until(t),
                                             oracle=self._oracle(t, idx, annoyed_until))
                     sel = pol.select(state, feats, cfg.k, stream(self.seed, "policy", t))
+                    if recorder is not None:
+                        recorder(t, self.mondays[t], feats, sel, "legacy" if t < t_start else "production")
                     for arm, ids in (("called", sel.called), ("holdout", sel.holdout), ("explore", sel.explore)):
                         ids_a = np.asarray(ids, dtype=int)
                         if arm == "holdout":
@@ -547,17 +567,25 @@ class Run:
     def __init__(self, world: World, policy: RoutingPolicy, start: date, end: date, t_end: int):
         self.world, self.policy, self.start, self.end, self.t_end = world, policy, start, end, t_end
         self.weeks = world.mondays[:t_end]
+        self._opps_rows: list[tuple] = []
+        self._dec_rows: list[tuple] = []
+        self._done = False
 
-    def _finish(self, opps, decisions, elig_weeks, annoy_log) -> None:
+    def _frames(self) -> tuple[pd.DataFrame, pd.DataFrame]:
         w = self.world
-        o = pd.DataFrame(opps, columns=["account_id", "week_idx", "created_day", "close_day", "is_won", "amount", "source"])
+        o = pd.DataFrame(self._opps_rows,
+                         columns=["account_id", "week_idx", "created_day", "close_day", "is_won", "amount", "source"])
         o.insert(0, "opp_id", np.arange(len(o)))
         o["created_date"] = pd.to_datetime(w.cfg.start) + pd.to_timedelta(o.created_day, unit="D")
         o["close_date"] = pd.to_datetime(w.cfg.start) + pd.to_timedelta(o.close_day, unit="D")
-        self.opps_all = o
-        dcs = pd.DataFrame(decisions, columns=["week_idx", "account_id", "arm", "connected"])
+        dcs = pd.DataFrame(self._dec_rows, columns=["week_idx", "account_id", "arm", "connected"])
         dcs["week"] = pd.to_datetime([w.mondays[t] for t in dcs.week_idx]) if len(dcs) else pd.Series(dtype="datetime64[ns]")
-        self.decisions_all = dcs
+        return o, dcs
+
+    def _finish(self, opps, decisions, elig_weeks, annoy_log) -> None:
+        w = self.world
+        self.opps_all, self.decisions_all = self._frames()
+        self._done = True
         self.elig_weeks = elig_weeks
         self._elig = {t: idx for t, idx in elig_weeks}
         self.annoy_log = annoy_log
@@ -586,13 +614,14 @@ class Run:
         eng.insert(0, "week", pd.to_datetime(np.array(w.mondays, dtype="datetime64[D]")[er[:, 1]]))
         eng.insert(0, "account_id", w.c_acc[er[:, 0]])
         eng.insert(0, "lead_id", er[:, 0])
-        o = self.opps_all[self.opps_all.created_day < d].copy()
+        opps_all, decisions_all = (self.opps_all, self.decisions_all) if self._done else self._frames()
+        o = opps_all[opps_all.created_day < d].copy()
         closed = o.close_day < d
         o.loc[~closed, "close_date"] = pd.NaT
         o["is_won"] = o.is_won.where(closed, other=pd.NA).astype("boolean")
         o["is_closed"] = closed
         o = o[["opp_id", "account_id", "created_date", "close_date", "is_closed", "is_won", "amount", "source"]].reset_index(drop=True)
-        dc = self.decisions_all[self.decisions_all.week < monday][["week", "account_id", "arm", "connected"]].reset_index(drop=True)
+        dc = decisions_all[decisions_all.week < monday][["week", "account_id", "arm", "connected"]].reset_index(drop=True)
         acc = w.accounts[["account_id", "name", "domain", "naics2", "size_class", "employees", "region"]].copy()
         return RawTables(accounts=acc, leads=leads, engagement=eng, opportunities=o, decisions=dc)
 

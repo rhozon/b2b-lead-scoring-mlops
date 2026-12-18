@@ -19,3 +19,8 @@ def _key(seed: int, *key: int | str) -> int:
 
 def stream(seed: int, *key: int | str) -> np.random.Generator:
     return np.random.Generator(np.random.Philox(key=_key(seed, *key)))
+
+
+def rep_seed(seed: int, rep: int) -> int:
+    """Seed of replicate `rep` of a study keyed by `seed`."""
+    return _key(seed, "rep", rep) % (2**31 - 1)

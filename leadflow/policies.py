@@ -92,6 +92,7 @@ class ScorePolicy:
     holdout: float = 0.10
     explore: float = 0.05
     name: str = "score"
+    last_scores: pd.Series | None = field(default=None, init=False, repr=False)
 
     def select(self, state, eligible, k, rng) -> Selection:
         n = len(eligible)
@@ -103,6 +104,7 @@ class ScorePolicy:
         X = self.featurize(state, eligible)
         s = pd.Series(np.asarray(self.scorer(X), dtype=float), index=eligible.index)
         s = s.fillna(-np.inf)
+        self.last_scores = pd.Series(s.to_numpy(), index=eligible.account_id.to_numpy())
         order = s.sort_values(ascending=False, kind="mergesort").index
         top_idx, rest_idx = order[:n_top], order[n_top:]
         top_ids = eligible.loc[top_idx, "account_id"].to_numpy()

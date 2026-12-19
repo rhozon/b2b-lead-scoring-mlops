@@ -11,10 +11,19 @@ import pandas as pd
 from .monitor import MonitorState
 
 
+def m5_headroom(group: dict[str, Any]) -> dict[str, Any]:
+    """How far a group's miss rate could still rise above its source rate (1 minus the source rate,
+    since a miss rate cannot pass 1), and whether that leaves room to ring at the group's sample size:
+    the excess needed must be below the headroom. `group`: an entry of `m5_margin`."""
+    head = 1.0 - float(group["source_risk"])
+    return {"headroom": head, "can_ring": bool(float(group["excess_needed"]) < head)}
+
+
 def m5_margin(state: MonitorState) -> dict[str, dict[str, Any]]:
     """M5's decision for each tracked group, read from its state: the excess of the target miss rate
     over the source miss rate it saw, and the excess it needed (the sum of the two confidence-sequence
-    radii). It rings exactly when the first exceeds the second. Empty when M5 had too little data."""
+    radii). It rings exactly when the first exceeds the second. With `m5_headroom`'s headroom and
+    whether the group could ring at all. Empty when M5 had too little data."""
     if state.status == "insufficient_data":
         return {}
     out: dict[str, dict[str, Any]] = {}
@@ -26,6 +35,7 @@ def m5_margin(state: MonitorState) -> dict[str, dict[str, Any]]:
         out[g] = {"n_target": v["n_target"], "source_risk": v["source_risk"], "target_risk": v["target_risk"],
                   "radius_source": r_s, "radius_target": r_t, "excess_seen": v["target_risk"] - v["source_risk"],
                   "excess_needed": r_s + r_t, "rings": bool(v["target_lower"] > v["source_upper"])}
+        out[g].update(m5_headroom(out[g]))
     return out
 
 

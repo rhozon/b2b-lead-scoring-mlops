@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 
-from leadflow.diagnostics import entries_around, m5_margin, matched_drop
+from leadflow.diagnostics import entries_around, m5_headroom, m5_margin, matched_drop
 from leadflow.monitor import m5_sequential_risk
 from leadflow.retrain import _first_entries, _first_entry_rows
 
@@ -64,6 +64,21 @@ def test_m5_margin_reads_the_monitor_decision():
         assert v["n_target"] == st.detail[g]["n_target"]
     assert mg["hit"]["rings"] and not mg["rest"]["rings"]
     assert m5_margin(m5_sequential_risk(rng.random(5), rng.random(5), D)) == {}
+
+
+def test_m5_headroom_says_when_a_group_cannot_ring():
+    h = m5_headroom({"source_risk": 0.9, "excess_needed": 0.15})
+    assert abs(h["headroom"] - 0.1) < 1e-12 and h["can_ring"] is False
+    assert m5_headroom({"source_risk": 0.3, "excess_needed": 0.1})["can_ring"] is True
+
+
+def test_m5_cannot_ring_near_the_ceiling():
+    """The monitor as designed: with a source miss rate of 0.9 on 150 entries, even a target that
+    misses every time cannot ring at 60 entries; the margin reports it."""
+    source = np.r_[np.ones(135), np.zeros(15)]
+    st = m5_sequential_risk(source, np.ones(60), D)
+    mg = m5_margin(st)["all"]
+    assert not st.alarm and mg["can_ring"] is False and mg["excess_needed"] > mg["headroom"]
 
 
 def test_matched_drop_pairs_the_same_accounts_in_both_worlds():

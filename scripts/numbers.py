@@ -115,14 +115,21 @@ def collect() -> Numbers:
         n.add("match_recall", m["recall"], pct)
         n.add("match_unmatched_share", m["unmatched_share"], pct)
     p = _read("pilot.json")
-    if p:
-        c = p["checks"]
+    first = _read("pilot_seed32_first_run.json")
+    if first:
+        # The gate's table shows the five predictions as first run (seed 32); the revised checks come
+        # from pilot.json, run later on a new seed.
+        c = first["checks"]
         n.add("check1_diff", c["1_s2_beats_s0"]["diff"]["mean"], plain(3))
         n.add("check1_diff_mcse", c["1_s2_beats_s0"]["diff"]["mcse"], plain(3))
         n.add("check2_overlap", c["2_topk_overlap"]["overlap"]["mean"], pct)
         n.add("check3_q4_minus_q1", c["3_loop_qini_falls"]["q4_minus_q1"]["mean"], plain(3))
         n.add("check3_q4_minus_q1_mcse", c["3_loop_qini_falls"]["q4_minus_q1"]["mcse"], plain(3))
         n.add("check3_qini_q1", c["3_loop_qini_falls"]["qini_q1"]["mean"], plain(3))
+        n.add("check5_rel_opp", c["5_opp_uplift_exceeds_arr"]["rel_opp"]["mean"], lambda x, lang: pct(x, lang, 0))
+        n.add("check5_rel_arr", c["5_opp_uplift_exceeds_arr"]["rel_arr"]["mean"], lambda x, lang: pct(x, lang, 0))
+        n.add("gate_first_seed", first["seed"], plain(0))
+        n.add("gate_first_reps", len(first["per_rep"]), plain(0))
     u = _read("uplift.json")
     if u:
         for rule, block in u["rules"].items():
@@ -131,28 +138,36 @@ def collect() -> Numbers:
             n.add(f"rule_{rule}_truth_mcse", t["truth_called_from_list"]["mcse"], money)
             n.add(f"rule_{rule}_holdout", t["holdout_estimate"]["mean"], money)
             n.add(f"rule_{rule}_holdout_mcse", t["holdout_estimate"]["mcse"], money)
+            n.add(f"rule_{rule}_realized", t["realized"]["mean"], money)
+            n.add(f"rule_{rule}_realized_mcse", t["realized"]["mcse"], money)
+        import pandas as pd
+
+        tot = pd.DataFrame(u["by_quarter_rows"]).groupby(["seed", "rule"]).realized.sum().unstack()
+        for rule in ("uplift", "value_uplift", "propensity"):
+            d = tot[rule] - tot["points"]
+            key = "real_uplift" if rule == "uplift" else f"real_{rule}"
+            n.add(f"{key}_minus_points", d.mean(), money)
+            n.add(f"{key}_minus_points_mcse", d.std(ddof=1) / len(d) ** 0.5, money)
         ov = u["overlap_propensity_uplift_top_k"]
         n.add("overlap_learned", ov["learned"]["mean"], pct)
         n.add("overlap_true", ov["true"]["mean"], pct)
         inf = u["inflation"]
-        n.add("inflation_opp", inf["true_rel_opp"]["mean"], plain(2))
-        n.add("inflation_arr", inf["true_rel_arr"]["mean"], plain(2))
+        n.add("inflation_opp", inf["true_rel_opp"]["mean"], lambda x, lang: pct(x, lang, 0))
+        n.add("inflation_arr", inf["true_rel_arr"]["mean"], lambda x, lang: pct(x, lang, 0))
         n.add("spill_outside_called", u["spillover"]["outside_list_called_within_180d"]["mean"], pct)
         for group, fits in u["learners"].items():
             for learner, s in fits.items():
                 n.add(f"qini_{group}_{learner}", s["mean"], plain(3))
                 n.add(f"qini_{group}_{learner}_mcse", s["mcse"], plain(3))
         n.add("uplift_reps", u["meta"]["reps"], plain(0))
+        n.add("forest_reps", u["learners"]["randomized"]["causal_forest"]["n"], plain(0))
     if p:
         c4 = p["checks"]["4_d4_segment_calibration"]
         n.add("check4r_did", c4["did_log_oe"]["mean"], plain(3))
         n.add("check4r_did_mcse", c4["did_log_oe"]["mcse"], plain(3))
         n.add("check4r_psi", c4["psi_max"]["mean"], plain(3))
-        c5 = p["checks"]["5_opp_uplift_exceeds_arr"]
-        n.add("check5_rel_opp", c5["rel_opp"]["mean"], plain(2))
-        n.add("check5_rel_arr", c5["rel_arr"]["mean"], plain(2))
         n.add("gate_seed", p["seed"], plain(0))
-    first = _read("pilot_seed32_first_run.json")
+        n.add("gate_reps", len(p["per_rep"]), plain(0))
     if first:
         c4o = first["checks"]["4_d4_silent"]
         n.add("check4_auc_pre", c4o["auc_pre"]["mean"], plain(3))
@@ -258,7 +273,10 @@ def collect() -> Numbers:
                 n.add(f"det91_{d}_{m}", block[m]["within_91d"]["share"], lambda x, lang: pct(x, lang, 0))
                 if med is not None:
                     n.add(f"delay_{d}_{m}", med, plain(0))
-                n.text(f"cell_{d}_{m}", detection_cell(share, med, "en"), detection_cell(share, med, "pt"))
+                # D2's twin differs before the start (duplicate leads are drawn over the whole
+                # history), so cells of monitors that read the retrained model or its labels carry a mark.
+                mark = "\u2020" if d == "d2" and m in ("m2", "m4", "m6") else ""
+                n.text(f"cell_{d}_{m}", detection_cell(share, med, "en") + mark, detection_cell(share, med, "pt") + mark)
             n.add(f"det_{d}_max", max(shares), lambda x, lang: pct(x, lang, 0))
         for pol, b in s["policies"].items():
             n.add(f"pol_{pol}_inc_arr", b["inc_arr"]["mean"], money)
@@ -274,6 +292,7 @@ def collect() -> Numbers:
     if md:
         import inspect
 
+        from leadflow.diagnostics import m5_headroom
         from leadflow.monitor import m5_sequential_risk
 
         s = md["summary"]
@@ -288,7 +307,19 @@ def collect() -> Numbers:
         n.add("m5d_pair_worlds", len(paired), plain(0))
         n.add("m5d_drop_hit", s[end]["drop_hit"]["drop"]["mean"], points)
         n.add("m5d_drop_hit_max", max(abs(p["drop"]) for p in paired), points)
-        n.add("m5d_rate_hit", s[end]["drop_hit"]["rate_twin"]["mean"], lambda x, lang: pct(x, lang, 0))
+        pos = sum(round(p["rate_twin"] * p["n"]) for p in paired)
+        n.add("m5d_pos", pos, plain(0))
+        n.add("m5d_rate_hit", pos / sum(p["n"] for p in paired), lambda x, lang: pct(x, lang, 0))
+        groups = [g for r in rows for g in r["m5"].values()]
+        n.add("m5d_groups", len(groups), plain(0))
+        n.add("m5d_short", sum(not m5_headroom(g)["can_ring"] for g in groups), plain(0))
+        pooled = [r["m5"]["all"] for r in rows if "all" in r["m5"]]
+        heads = [m5_headroom(g)["headroom"] for g in pooled]
+        n.add("m5d_head_lo", min(heads), points)
+        n.add("m5d_head_hi", max(heads), points)
+        n.add("m5d_src_alone", sum(g["radius_source"] > m5_headroom(g)["headroom"] for g in pooled), plain(0))
+        n.add("m5d_src_lo", min(g["source_risk"] for g in pooled), lambda x, lang: pct(x, lang, 0))
+        n.add("m5d_src_hi", max(g["source_risk"] for g in pooled), lambda x, lang: pct(x, lang, 0))
         n.add("m5d_drop_rest", s[end]["drop_rest"]["drop"]["mean"], lambda x, lang: points(x, lang, 2))
         n.add("m5d_drop_rest_mcse", s[end]["drop_rest"]["drop"]["mcse"], lambda x, lang: points(x, lang, 2))
         n.add("m5d_before", s[end]["entries_before"]["mean"], plain(1))

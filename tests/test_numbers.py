@@ -44,3 +44,49 @@ def test_collected_count_reads_pytest_summary():
     assert collected_count("tests/test_a.py::t\n\n145 tests collected in 9.04s\n") == 145
     assert collected_count("2/146 tests collected (144 deselected) in 9.04s") == 2
     assert collected_count("1 test collected in 0.10s") == 1
+
+
+def test_page_labels_and_differences_come_from_results():
+    import json
+
+    import numpy as np
+    import pandas as pd
+
+    from scripts.numbers import ROOT, collect
+
+    it = collect().items
+    res = ROOT / "results"
+    first = json.loads((res / "pilot_seed32_first_run.json").read_text(encoding="utf-8"))
+    c3 = first["checks"]["3_loop_qini_falls"]["q4_minus_q1"]["mean"]
+    assert it["check3_q4_minus_q1"]["value"] == c3 and it["gate_first_reps"]["value"] == len(first["per_rep"])
+    assert it["check1_diff"]["value"] == first["checks"]["1_s2_beats_s0"]["diff"]["mean"]
+    up = json.loads((res / "uplift.json").read_text(encoding="utf-8"))
+    assert it["forest_reps"]["value"] == up["learners"]["randomized"]["causal_forest"]["n"]
+    tot = pd.DataFrame(up["by_quarter_rows"]).groupby(["seed", "rule"]).realized.sum().unstack()
+    d = tot.uplift - tot.points
+    assert abs(it["real_uplift_minus_points"]["value"] - d.mean()) < 1e-6
+    assert abs(it["real_uplift_minus_points_mcse"]["value"] - d.std(ddof=1) / np.sqrt(len(d))) < 1e-6
+    assert abs(it["rule_points_realized"]["value"] - up["rules"]["points"]["total"]["realized"]["mean"]) < 1e-6
+    assert it["inflation_opp"]["en"].endswith("%") and it["check5_rel_opp"]["en"].endswith("%")
+    for m in ("m2", "m4", "m6"):
+        assert it[f"cell_d2_{m}"]["en"].endswith("\u2020")
+    assert not it["cell_d2_m1"]["en"].endswith("\u2020")
+
+
+def test_m5_numbers_state_what_the_sample_allowed():
+    import json
+
+    from leadflow.diagnostics import m5_headroom
+    from scripts.numbers import ROOT, collect
+
+    it = collect().items
+    md = json.loads((ROOT / "results" / "m5_diagnostic.json").read_text(encoding="utf-8"))
+    end = max(md["summary"])
+    rows = [r for r in md["rows"] if r["checkpoint"] == end]
+    groups = [g for r in rows for g in r["m5"].values()]
+    assert it["m5d_groups"]["value"] == len(groups)
+    assert it["m5d_short"]["value"] == sum(not m5_headroom(g)["can_ring"] for g in groups)
+    pairs = [r["drop"]["hit"] for r in rows if r["drop"]["hit"]["n"]]
+    pos = sum(round(p["rate_twin"] * p["n"]) for p in pairs)
+    assert it["m5d_pos"]["value"] == pos
+    assert abs(it["m5d_rate_hit"]["value"] - pos / sum(p["n"] for p in pairs)) < 1e-12

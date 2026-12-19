@@ -208,9 +208,9 @@ def _top_accounts(wd: WorldData, dep: Deployed, day: date) -> pd.DataFrame:
     return a.iloc[: max(1, int(round(TOP_SHARE * len(a))))]
 
 
-def _first_entries(wd: WorldData, dep: Deployed, weeks: list[date], horizon: int) -> pd.DataFrame:
-    """Accounts entering the top share in `weeks`, each kept at its first entry, with the
-    `horizon`-day label of that week (a miss is no opportunity)."""
+def _first_entry_rows(wd: WorldData, dep: Deployed, weeks: list[date], horizon: int) -> pd.DataFrame:
+    """Accounts entering the top share in `weeks`, each kept at its first entry: account, week,
+    sector and the `horizon`-day label of that week (missing when not final or not seen)."""
     seen: set[str] = set()
     rows = []
     for d in weeks:
@@ -218,9 +218,18 @@ def _first_entries(wd: WorldData, dep: Deployed, weeks: list[date], horizon: int
         new = top[~top.index.isin(seen)]
         seen.update(new.index)
         y = wd.y_account(d, horizon).reindex(new.index).to_numpy(dtype=float)
-        rows.append(pd.DataFrame({"loss": 1.0 - y, "naics2": new.naics2.to_numpy()}))
-    out = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame({"loss": [], "naics2": []})
-    return out[np.isfinite(out.loss.to_numpy(dtype=float))]
+        rows.append(pd.DataFrame({"account_id": new.index.to_numpy(), "week": [d] * len(new),
+                                  "naics2": new.naics2.to_numpy(), "y": y}))
+    if not rows:
+        return pd.DataFrame({"account_id": [], "week": [], "naics2": [], "y": []})
+    return pd.concat(rows, ignore_index=True)
+
+
+def _first_entries(wd: WorldData, dep: Deployed, weeks: list[date], horizon: int) -> pd.DataFrame:
+    """The labelled first entries as losses (a miss is no opportunity), with their sector."""
+    r = _first_entry_rows(wd, dep, weeks, horizon)
+    out = pd.DataFrame({"loss": 1.0 - r.y.to_numpy(dtype=float), "naics2": r.naics2.to_numpy()})
+    return out[np.isfinite(out.loss.to_numpy(dtype=float))].reset_index(drop=True)
 
 
 def _matured(wd: WorldData, dep: Deployed, weeks: list[date], l2: bool = False) -> pd.DataFrame:

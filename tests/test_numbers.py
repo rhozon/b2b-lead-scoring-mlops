@@ -17,3 +17,21 @@ def test_fill_replaces_known_keys_and_refuses_unknown(tmp_path):
     src.write_text("Gain {{a}} and {{b}}.", encoding="utf-8")
     with pytest.raises(SystemExit, match="b"):
         fill(src, out, "en", nums)
+
+
+def test_detection_cell_reads_share_and_median_delay():
+    from scripts.numbers import detection_cell
+
+    assert detection_cell(1.0, 80.0, "en") == "100% (80 d)" and detection_cell(1.0, 80.0, "pt") == "100% (80 d)"
+    assert detection_cell(0.37, 265.0, "pt") == "37% (265 d)"
+    assert detection_cell(0.0, None, "en") == "0%"
+
+
+def test_readme_template_has_a_number_for_every_key():
+    import re
+
+    from scripts.numbers import ROOT, collect
+
+    text = (ROOT / "templates" / "README.md").read_text(encoding="utf-8")
+    items = collect().items
+    assert sorted({k for k in re.findall(r"\{\{(\w+)\}\}", text) if k not in items}) == []

@@ -47,6 +47,12 @@ def plain(d: int) -> Callable[[float, str], str]:
     return lambda x, lang: _num(x, d, lang)
 
 
+def detection_cell(share: float, median_days: float | None, lang: str) -> str:
+    """Share of worlds where a monitor saw a drift, with the median delay in days when it did."""
+    s = pct(share, lang, 0)
+    return s if not share or median_days is None else f"{s} ({_num(median_days, 0, lang)} d)"
+
+
 class Numbers:
     def __init__(self) -> None:
         self.items: dict[str, dict[str, Any]] = {}
@@ -191,6 +197,111 @@ def collect() -> Numbers:
                                               "diz que os controles limpos são poucos para aprender")}
         en, pt = reading.get(diag.get("reading", ""), (str(diag.get("reading")), str(diag.get("reading"))))
         n.text("diag_reading", en, pt)
+    wf = _read("world_full.json")
+    if wf:
+        import yaml
+
+        cfg = yaml.safe_load((ROOT / "configs" / "world.yaml").read_text(encoding="utf-8"))
+        n.add("k_full", cfg["capacity"]["per_30000_accounts"] * wf["n_accounts"] / 30000, plain(0))
+    old = _read("scoring_before_label_fix.json")
+    if old:
+        n.add("s2_slope_obs_before_fix", old["models"]["S2"]["calibration_slope_observed"], plain(2))
+        n.add("s2_lift_truth_before_fix", old["models"]["S2"]["lift_at_k_truth"], plain(2))
+    mo = _read("monitoring.json")
+    if mo:
+        s = mo["summary"]
+        n.add("mon_reps", mo["meta"]["reps"], plain(0))
+        n.add("mon_accounts", mo["meta"]["n_accounts"], plain(0))
+        n.add("mon_hours", mo["meta"]["wall_seconds"] / 3600, plain(1))
+        n.add("mon_jobs", mo["meta"]["jobs"], plain(0))
+        for m, fa in s["false_alarms_per_year_null"].items():
+            n.add(f"fa_{m}", fa["mean"], plain(2))
+            n.add(f"fa_{m}_mcse", fa["mcse"], plain(2))
+        for drift, block in s["detection"].items():
+            d = drift.split("_")[0]
+            shares = []
+            for m in ("m1", "m2", "m3", "m4", "m5", "m6"):
+                if m not in block:
+                    continue
+                share = block[m]["detected_share"]["share"]
+                shares.append(share)
+                med = block[m]["delay_days_if_detected"].get("median") if share else None
+                n.add(f"det_{d}_{m}", share, lambda x, lang: pct(x, lang, 0))
+                n.add(f"det91_{d}_{m}", block[m]["within_91d"]["share"], lambda x, lang: pct(x, lang, 0))
+                if med is not None:
+                    n.add(f"delay_{d}_{m}", med, plain(0))
+                n.text(f"cell_{d}_{m}", detection_cell(share, med, "en"), detection_cell(share, med, "pt"))
+            n.add(f"det_{d}_max", max(shares), lambda x, lang: pct(x, lang, 0))
+        for pol, b in s["policies"].items():
+            n.add(f"pol_{pol}_inc_arr", b["inc_arr"]["mean"], money)
+            n.add(f"pol_{pol}_inc_arr_mcse", b["inc_arr"]["mcse"], money)
+            n.add(f"pol_{pol}_minus_r0", b["minus_R0"]["mean"], money)
+            n.add(f"pol_{pol}_minus_r0_mcse", b["minus_R0"]["mcse"], money)
+            n.add(f"pol_{pol}_retrains", b["n_retrain"]["mean"], plain(1))
+        best_pol = s["best_policy_by_mean_inc_arr"]
+        n.text("pol_best", best_pol)
+        n.add("pol_best_minus_r0", s["policies"][best_pol]["minus_R0"]["mean"], money)
+        n.add("pol_best_minus_r0_mcse", s["policies"][best_pol]["minus_R0"]["mcse"], money)
+    bk = _read("bank.json")
+    if bk:
+        t = bk["temporal_vs_shuffled"]
+        n.add("bank_rows", bk["meta"]["rows"], plain(0))
+        n.add("bank_auc_temporal", t["auc_temporal"], plain(3))
+        n.add("bank_auc_shuffled", t["auc_shuffled"]["mean"], plain(3))
+        n.add("bank_auc_shuffled_sd", t["auc_shuffled"]["sd"], plain(3))
+        n.add("bank_shuffle_reps", t["auc_shuffled"]["reps"], plain(0))
+        n.add("bank_train_rate", t["train_rate_temporal"], pct)
+        n.add("bank_test_rate", t["test_rate_temporal"], pct)
+        n.add("bank_train_share", t["train_share"], lambda x, lang: pct(x, lang, 0))
+        mon = bk["monitors"]
+        n.add("bank_origins", mon["origins"], plain(0))
+        n.add("bank_broke", mon["origins_where_calibration_broke"], plain(0))
+        for m in ("m1", "m2", "m3", "m4", "m5", "m6"):
+            for when in ("rang_before_break", "rang_same_month", "rang_after_break", "never_rang"):
+                n.add(f"bank_{m}_{when.replace('rang_', '').replace('_break', '').replace('_month', '')}",
+                      mon[m][when], plain(0))
+            if mon[m]["median_months_of_warning"] is not None:
+                n.add(f"bank_{m}_warning", mon[m]["median_months_of_warning"], plain(1))
+    rg = _read("routing_grid.json")
+    if rg:
+        ks, ex, pols = rg["k"], rg["explore"], rg["policies"]
+        n.add("rg_reps", rg["meta"]["reps"], plain(0))
+        n.add("rg_accounts", rg["meta"]["n_accounts"], plain(0))
+        n.add("rg_k_min", min(ks), plain(0))
+        n.add("rg_k_max", max(ks), plain(0))
+        n.add("rg_explore_max", max(ex), lambda x, lang: pct(x, lang, 0))
+        n.add("rg_base_k", rg["meta"]["base_k"], plain(0))
+        cells = [(i, j) for i in range(len(ks)) for j in range(len(ex))]
+        best = [max(pols, key=lambda r: pols[r]["truth_inc_arr"][i][j]) for i, j in cells]
+        n.add("rg_cells", len(cells), plain(0))
+        for rule in pols:
+            n.add(f"rg_{rule}_best", best.count(rule), plain(0))
+        i, j = ks.index(rg["meta"]["base_k"]), ex.index(0.05)
+        for rule, b in pols.items():
+            n.add(f"rg_{rule}_truth", b["truth_inc_arr"][i][j], money)
+            n.add(f"rg_{rule}_truth_mcse", b["truth_inc_arr_mcse"][i][j], money)
+            n.add(f"rg_{rule}_est", b["estimated"][i][j], money)
+            n.add(f"rg_{rule}_est_mcse", b["estimated_mcse"][i][j], money)
+        est = [b["estimated_mcse"][a][c] for b in pols.values() for a, c in cells]
+        tru = [b["truth_inc_arr_mcse"][a][c] for b in pols.values() for a, c in cells]
+        n.add("rg_se_ratio", sum(est) / sum(tru), plain(1))
+    ci = _read("ci_deploy.json")
+    if ci:
+        ld = ci["load"]
+        for q in ("p50", "p95", "p99"):
+            n.add(f"ci_{q}", ld[f"{q}_ms"], plain(0))
+        n.add("ci_requests", ld["requests"], plain(0))
+        n.add("ci_errors", ld["errors"], plain(0))
+        n.add("ci_concurrency", ld["concurrency"], plain(0))
+        n.text("ci_duration", ld["duration"].replace("s", " s"))
+        n.add("ci_replicas", ci["cluster"]["replicas_ready"], plain(0))
+        n.add("ci_smoke_scored", ci["smoke"]["scored"], plain(0))
+        n.add("ci_smoke_warnings", ci["smoke"]["with_warnings"], plain(0))
+        n.text("ci_run", ci["run"])
+        n.text("ci_image", ci["image_id"].split(":")[-1][:12])
+    tests = sum(len(re.findall(r"^def test_", p.read_text(encoding="utf-8"), re.M))
+                for p in (ROOT / "tests").glob("test_*.py"))
+    n.add("test_count", tests, plain(0))
     timings = {"world": ("world_full.json", lambda d: d["seconds"]["total"]),
                "truth": ("truth/meta.json", lambda d: d["seconds"]["total"]),
                "scoring": ("scoring.json", lambda d: d["meta"]["seconds"]["total"]),

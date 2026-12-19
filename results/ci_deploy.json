@@ -1,0 +1,87 @@
+{
+  "model": {
+    "source": "pin",
+    "asset": "https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v1/lead_scorer-v1.zip",
+    "pinned_version": 1,
+    "registry_version": 1,
+    "model_version": "1",
+    "data_hash": "7dc82916005dff20",
+    "trained_through": "2023-10-02",
+    "deployed": "2024-01-01"
+  },
+  "image": "lead-scorer:ci",
+  "image_id": "sha256:2e04cb7cf2668fe4b548adcdfdbc7759d849774ebca405dca75db62e0b2d5641",
+  "smoke": {
+    "scored": 20,
+    "model_version": "1",
+    "score_min": 0.05098759761139182,
+    "score_max": 0.1713877648179005,
+    "with_warnings": 6
+  },
+  "load": {
+    "tool": "hey",
+    "duration": "30s",
+    "concurrency": 8,
+    "route": "POST /score through kubectl port-forward",
+    "requests_per_sec": 31.6117,
+    "mean_ms": 252.9,
+    "p10_ms": 179.4,
+    "p25_ms": 209.9,
+    "p50_ms": 249.8,
+    "p75_ms": 290.5,
+    "p90_ms": 330.6,
+    "p95_ms": 361.2,
+    "p99_ms": 437.4,
+    "status_codes": {
+      "200": 954
+    },
+    "requests": 954,
+    "errors": 0
+  },
+  "commit": "e7de75e427ddf4cd9817e7a1af814bfdcd79bdbd",
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50428135511",
+  "cluster": {
+    "kind": true,
+    "replicas_ready": 2,
+    "hpa_status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-19T02:02:12Z",
+          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+          "reason": "ScaleDownStabilized",
+          "status": "True",
+          "type": "AbleToScale"
+        },
+        {
+          "lastTransitionTime": "2026-12-19T02:02:42Z",
+          "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+          "reason": "ValidMetricFound",
+          "status": "True",
+          "type": "ScalingActive"
+        },
+        {
+          "lastTransitionTime": "2026-12-19T02:02:42Z",
+          "message": "the desired count is within the acceptable range",
+          "reason": "DesiredWithinRange",
+          "status": "False",
+          "type": "ScalingLimited"
+        }
+      ],
+      "currentMetrics": [
+        {
+          "resource": {
+            "current": {
+              "averageUtilization": 1,
+              "averageValue": "2m"
+            },
+            "name": "cpu"
+          },
+          "type": "Resource"
+        }
+      ],
+      "currentReplicas": 2,
+      "desiredReplicas": 2
+    }
+  },
+  "note": "report of the deploy job in the run above (GitHub Actions artifact deploy_report); this note is the only key added"
+}

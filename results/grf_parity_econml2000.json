@@ -1,0 +1,33 @@
+{
+  "n_train": 4503,
+  "n_train_called": 4029,
+  "n_eval": 39664,
+  "grf_version": "2.6.1",
+  "arr180": {
+    "pearson": 0.310687367807885,
+    "spearman": 0.496305781496275,
+    "ate_grf": 108.670939012143,
+    "mean_cate_grf": 130.519313710047,
+    "mean_cate_econml": 112.720054948371
+  },
+  "opp90": {
+    "pearson": 0.87539454060411,
+    "spearman": 0.826311369836871,
+    "ate_grf": 0.129199371717253,
+    "mean_cate_grf": 0.130211533229565,
+    "mean_cate_econml": 0.129246842165015
+  },
+  "criterion": "Diagnostic, not a check: grf against econml refitted at more trees on the same data, and econml against itself (seed 32 against seed 7). The parity check stays as in results/grf_parity.json.",
+  "econml_trees": 2000,
+  "econml_self_agreement": {
+    "arr180": {
+      "pearson": 0.92333581801064,
+      "spearman": 0.7261496647692759
+    },
+    "opp90": {
+      "pearson": 0.9205016481616106,
+      "spearman": 0.8962420459133825
+    }
+  },
+  "seconds": 190.7
+}

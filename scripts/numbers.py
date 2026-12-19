@@ -152,6 +152,12 @@ def collect() -> Numbers:
             n.add(f"parity2000_{outcome}", gd[outcome]["pearson"], plain(2))
             n.add(f"econml_self_{outcome}", gd["econml_self_agreement"][outcome]["pearson"], plain(2))
         n.add("parity_controls", gp["n_train"] - gp["n_train_called"], plain(0))
+    rp = _read("parity_repeatability.json")
+    if rp:
+        for outcome in ("arr180", "opp90"):
+            n.add(f"grf_self_{outcome}", rp["grf"][outcome]["pearson"], plain(3))
+            n.add(f"econml400_self_{outcome}", rp["econml"]["400"][outcome]["pearson"], plain(3))
+        n.add("share_zero_arr180", rp["share_zero_arr180"], pct)
     lp = _read("loop.json")
     if lp:
         r = lp["check_3_revised"]

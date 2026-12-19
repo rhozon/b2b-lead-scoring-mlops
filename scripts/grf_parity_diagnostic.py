@@ -2,6 +2,7 @@
 compare it with grf through R/grf_parity.R, and measure econml's agreement with itself across seeds.
 
     python -m scripts.grf_parity_diagnostic [--trees 2000] [--jobs 4]
+    python -m scripts.grf_parity_diagnostic --repeatability
 
 Reads LEADS_DATA/grf-parity (written by scripts/run_uplift.py), writes a copy whose evaluation file
 carries the refitted CATEs to LEADS_DATA/grf-parity-<trees>, runs R/grf_parity.R on it (Rscript from
@@ -13,6 +14,7 @@ import argparse
 import json
 import os
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -47,11 +49,43 @@ def econml_refit(train: pd.DataFrame, evaluation: pd.DataFrame, n_estimators: in
     return out, agree
 
 
+def repeatability(train: pd.DataFrame, evaluation: pd.DataFrame, econml_trees: tuple[int, ...], grf: dict,
+                  n_jobs: int = 4) -> dict:
+    """Each package against itself on the parity data: econml at each tree count (seed 32 against 7) and
+    grf's result from R/grf_repeat.R, with the data facts that limit any agreement."""
+    econ = {str(t): econml_refit(train, evaluation, t, n_jobs=n_jobs)[1] for t in econml_trees}
+    return {"grf": {k: grf[k] for k in ("grf_version", "trees", "seeds", "arr180", "opp90")},
+            "econml": econ, "econml_seeds": [32, 7],
+            "share_zero_arr180": grf["share_zero_arr180"], "share_zero_opp90": grf["share_zero_opp90"],
+            "controls": grf["controls"], "n_train": int(len(train)), "n_eval": int(len(evaluation))}
+
+
+def run_repeatability(jobs: int) -> None:
+    t0 = time.time()
+    src = data_dir() / "grf-parity"
+    train = pd.read_parquet(src / "train.parquet")
+    evaluation = pd.read_parquet(src / "eval.parquet")
+    with tempfile.TemporaryDirectory() as tmp:
+        r_out = Path(tmp) / "grf_repeat.json"
+        subprocess.run([os.environ.get("RSCRIPT", "Rscript"), "R/grf_repeat.R", str(src), str(r_out)], check=True)
+        grf = json.loads(r_out.read_text(encoding="utf-8"))
+    res = repeatability(train, evaluation, (400,), grf, n_jobs=jobs)
+    res["seconds"] = round(time.time() - t0, 1)
+    out = Path("results/parity_repeatability.json")
+    out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print(json.dumps({"grf": res["grf"], "econml": res["econml"]}, indent=1))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trees", type=int, default=2000)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--repeatability", action="store_true",
+                    help="each package against itself (grf, econml at 400 trees): results/parity_repeatability.json")
     a = ap.parse_args()
+    if a.repeatability:
+        run_repeatability(a.jobs)
+        return
     t0 = time.time()
     src = data_dir() / "grf-parity"
     dst = data_dir() / f"grf-parity-{a.trees}"

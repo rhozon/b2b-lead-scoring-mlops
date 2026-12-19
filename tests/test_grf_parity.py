@@ -32,3 +32,16 @@ def test_econml_refit_replaces_both_cates_and_measures_self_agreement():
     assert set(agree) == {"arr180", "opp90"}
     assert all(-1 <= agree[k][m] <= 1 for k in agree for m in ("pearson", "spearman"))
     assert np.corrcoef(out.cate_econml, 1 + ev.x2)[0, 1] > 0.5
+
+
+def test_repeatability_file_holds_both_packages(tmp_path):
+    from scripts.grf_parity_diagnostic import repeatability
+
+    tr, ev = _parity_data(1_500, 2)
+    r_out = {"grf_version": "2.6.1", "trees": 2000, "seeds": [32, 7],
+             "arr180": {"pearson": 0.99, "spearman": 0.98}, "opp90": {"pearson": 0.99, "spearman": 0.99},
+             "share_zero_arr180": 0.97, "share_zero_opp90": 0.86, "controls": 10}
+    res = repeatability(tr, ev, econml_trees=(40,), grf=r_out, n_jobs=1)
+    assert res["grf"]["arr180"]["pearson"] == 0.99 and res["grf"]["trees"] == 2000
+    assert set(res["econml"]) == {"40"} and set(res["econml"]["40"]) == {"arr180", "opp90"}
+    assert res["share_zero_arr180"] == 0.97 and res["controls"] == 10

@@ -53,6 +53,16 @@ def test_registry_log_register_alias_export(tmp_path, monkeypatch, tiny_scorer, 
     assert alias_version("lead_scorer", "champion") == 1
     z = export_model(v, tmp_path / "dist")
     assert z.name == "lead_scorer-v1.zip"
+    import zipfile
+
+    with zipfile.ZipFile(z) as zf:
+        meta = zf.read("MLmodel").decode("utf-8")
+    assert str(tmp_path) not in meta and "file:///" not in meta and ":\\" not in meta, meta
+    import mlflow.pyfunc
+
+    with zipfile.ZipFile(z) as zf:
+        zf.extractall(tmp_path / "unzipped")
+    assert mlflow.pyfunc.load_model(str(tmp_path / "unzipped")) is not None
     back = load_scorer(z)
     X = features_asof(tiny_export[1], DAY, "lead").head(50)
     assert back.version == "1" and back.data_hash == tiny_scorer.data_hash

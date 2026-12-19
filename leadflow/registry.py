@@ -133,6 +133,19 @@ def alias_version(name: str, alias: str) -> int:
     return int(MlflowClient().get_model_version_by_alias(name, alias).version)
 
 
+def _drop_local_paths(mlmodel: Path) -> None:
+    """Remove the fields of an MLmodel file that record where the model was logged on this machine
+    (the store's artifact location and each artifact's source file); loading uses only the relative
+    artifact paths."""
+    meta = yaml.safe_load(mlmodel.read_text(encoding="utf-8"))
+    meta.pop("artifact_path", None)
+    for flavor in meta.get("flavors", {}).values():
+        for art in (flavor.get("artifacts") or {}).values():
+            if isinstance(art, dict):
+                art.pop("uri", None)
+    mlmodel.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+
+
 def export_model(version: int, out: Path, name: str = MODEL_NAME) -> Path:
     """Zip the MLflow model folder of a registered version (the GitHub Release asset)."""
     mlflow = _mlflow()
@@ -140,6 +153,7 @@ def export_model(version: int, out: Path, name: str = MODEL_NAME) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         local = mlflow.artifacts.download_artifacts(artifact_uri=f"models:/{name}/{version}", dst_path=tmp)
+        _drop_local_paths(Path(local) / "MLmodel")
         base = out / f"{name}-v{version}"
         return Path(shutil.make_archive(str(base), "zip", root_dir=local))
 

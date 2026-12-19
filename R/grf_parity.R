@@ -14,7 +14,8 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-data_root <- Sys.getenv("LEADS_DATA", "C:/Users/rodri/data/b2b-leads")
+home <- Sys.getenv("USERPROFILE", Sys.getenv("HOME"))
+data_root <- Sys.getenv("LEADS_DATA", file.path(home, "data", "b2b-leads"))
 dir_in <- if (length(args) >= 1) args[1] else file.path(data_root, "grf-parity")
 out <- if (length(args) >= 2) args[2] else "results/grf_parity.json"
 

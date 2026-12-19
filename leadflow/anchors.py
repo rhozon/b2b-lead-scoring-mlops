@@ -24,7 +24,7 @@ SIZE_BOUNDS = {
 
 def data_dir() -> Path:
     """Where generated worlds, the warehouse and Monte Carlo outputs live (outside the repo)."""
-    return Path(os.environ.get("LEADS_DATA", "C:/Users/rodri/data/b2b-leads"))
+    return Path(os.environ["LEADS_DATA"]) if os.environ.get("LEADS_DATA") else Path.home() / "data" / "b2b-leads"
 
 
 def load_firms(path: Path | None = None) -> pd.DataFrame:

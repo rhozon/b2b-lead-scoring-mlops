@@ -1,0 +1,4 @@
+# Champion: S2 trained for 2024-01-01 on the full world (seed 32). The deploy workflow builds the image from this asset.
+model_version: 1
+data_hash: 7dc82916005dff20
+asset_url: https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v1/lead_scorer-v1.zip

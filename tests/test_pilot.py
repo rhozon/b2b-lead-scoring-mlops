@@ -142,5 +142,5 @@ def test_gate_uses_revised_checks_and_keeps_originals():
     assert c4["original_prediction"]["pass"] is False
     assert c4["original_prediction"]["criterion"] == CRITERIA_ORIGINAL["4_d4_silent"]
     c3 = checks["3_loop_qini_falls"]
-    assert c3["pass"] is False and "Task 8" not in c3["status"] and c3["status"]
+    assert c3["pass"] is False and "task" not in c3["status"].lower() and c3["status"]
     assert all(checks[name]["pass"] for name in GATE)

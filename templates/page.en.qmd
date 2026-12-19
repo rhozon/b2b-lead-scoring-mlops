@@ -1,0 +1,406 @@
+---
+title: ""
+pagetitle: "Who Should Sales Call This Week? Lead and Account Scoring in Production, Case Study"
+description: "A synthetic B2B SaaS funnel with known truth, built on real U.S. firm counts and real CRM schemas, scores leads and accounts, routes calls under a weekly capacity, keeps a randomized holdout, retrains on its own outcomes and monitors a model whose labels arrive months late. Real drift on UCI Bank Marketing. dbt, MLflow, Airflow, FastAPI, Docker and Kubernetes in CI, with an app that runs in the browser."
+toc: false
+---
+
+::: {.rh-section}
+<div class="rh-kicker">Case Study 32 · December 2026</div>
+# Who Should Sales Call This Week?
+
+<p style="font-size:1.1rem;">Lead and account scoring from model to incremental pipeline, in production and monitored</p>
+
+<p style="font-family:'IBM Plex Mono',monospace; font-size:.8rem; letter-spacing:.02em;">
+Lead scoring · Account scoring · Censored labels · Uplift · Randomized holdout · Feedback loop · Delayed-label monitoring · Confidence sequences · dbt · MLflow · Airflow · FastAPI · Docker · Kubernetes · Python · SQL · JavaScript · {{test_count}} tests
+</p>
+:::
+
+::: {.rh-section}
+**The company data in this case are synthetic.** The firm counts by sector and size (U.S. Census Bureau,
+Statistics of U.S. Businesses 2022), the U.S. federal calendar and the GA4, Salesforce and Marketo schemas are
+real, and so are the UCI Bank Marketing data in the real-data section. No company publishes its CRM with
+randomized sales outreach, so the case builds a seller in which the effect of every call is known and scores each
+method against it. No number below describes a real company.
+:::
+
+::: {.rh-section}
+## 1. The question
+
+A B2B software seller has a sales team that can call {{k_full}} accounts a week out of about 30,000. Leads arrive
+from the website, from marketing campaigns and from the CRM. Three questions follow.
+
+* **Prediction.** Which leads and accounts will open an opportunity in the next 90 days, and with what value?
+* **Cause.** On which of them does a call change the outcome? The highest score is not, by itself, where a call pays most.
+* **Operation.** With the model in production and the label arriving months later, how do you know it broke, and when do you retrain?
+
+::: {.callout-note appearance="simple" title="The one-page memo"}
+- **The likeliest buyers are not where a call helps most.** The top list by chance of buying and the top list by
+  effect of the call share only {{overlap_true}} of accounts; calling by effect adds {{truth_uplift_minus_propensity}}
+  more ARR over two years.
+- **Learning that effect from past calls is hard.** Rules learned from the data did not beat the points rule the
+  team already used. A random holdout, a tenth of each week's list left uncalled, is what shows what calls add.
+- **A model that learns only from the accounts it chose to call learns badly,** and a tenth of the calls spent at
+  random did not fix it.
+- **The model can break without any alarm.** A budget freeze that cut sales in two sectors, with leads that looked
+  the same, was seen by no monitor in more than {{det_d4_max}} of {{mon_reps}} simulated runs.
+- **Retraining on a schedule or on alarms did not pay** beyond the noise of the simulation.
+- **On real data, the usual test flatters:** AUC {{bank_auc_shuffled}} on a random split, {{bank_auc_temporal}} on later months.
+- **What to do:** keep a random holdout every week; judge the model by the revenue calls add; test on later
+  months; watch calibration by segment as outcomes arrive, and listen to sales.
+:::
+:::
+
+::: {.rh-section}
+## 2. The world and what is real
+
+| | Source |
+|---|---|
+| Firm counts by sector and size | SUSB 2022, U.S. Census Bureau (public domain) |
+| Calendar: federal holidays, quarter ends, fiscal year ends | real |
+| Raw table schemas | GA4 BigQuery export, Salesforce standard objects, Marketo activity types (schemas real, records simulated) |
+| Bank Marketing | UCI, Moro et al. 2014, CC BY 4.0: {{bank_rows}} telemarketing contacts, 2008 to 2010 |
+| The company, accounts, contacts, visits, campaigns, sales team and deals | simulated; every rate is an assumption listed in the repository |
+
+Each account-week has a hidden fit, a hidden intent and a response type: a sure thing buys anyway, a persuadable
+buys if called, a lost cause never buys, and a sleeping dog is put off by the call. The sales team calls by a
+points rule plus a rep's hunch, which reads the hidden intent, so past calls are confounded. The generator and
+its estimands were frozen under a git tag before any estimator touched them, and the hidden state never reaches an
+estimator, the API or the app.
+:::
+
+::: {.rh-section}
+## Try it
+
+The app runs on the same results as this page. The funnel by source and stage; this week's sales queue with each
+account's score, estimated and true effect of a call and the reasons; routing rules under any capacity and
+exploration share; the monitoring timeline of 2024 and 2025 with each monitor's state and each retrain decision;
+and a holdout planner.
+
+```{=html}
+<link rel="stylesheet" href="../assets/case32/sim.css?v=1">
+<div id="lsm-app" data-src="../assets/case32/data.json?v=1"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/case32/core.js?v=1"></script>
+<script src="../assets/case32/sim.js?v=1"></script>
+```
+:::
+
+::: {.rh-section}
+## 3. Funnel and matching
+
+Leads reach the CRM with an e-mail and a company field, not an account key. Matching on e-mail domain and company
+name recovers the true lead-to-account key with precision {{match_precision}} and recall {{match_recall}};
+{{match_unmatched_share}} of leads stay unmatched (personal e-mail domains, unknown firms). They are kept and
+scored on lead-level features, never dropped. The whole funnel is SQL in dbt (staging, marts, contracts and
+tests), and the same SQL builds the features for training and for serving.
+:::
+
+::: {.rh-section}
+## 4. Scoring, and the censoring mistake
+
+Four scores, fitted with what was known on 2024-01-01 and judged against the true no-call chance of an
+opportunity within 90 days:
+
+| Score | What it is | AUC vs truth | Lift at K vs truth | Calibration slope |
+|---|---|---|---|---|
+| S0 | the marketing automation points rule in use | {{s0_auc_truth}} | {{s0_lift_truth}} | |
+| S1 | points table fitted to data | {{s1_auc_truth}} | {{s1_lift_truth}} | {{s1_slope_obs}} |
+| S2, naive labels | LightGBM, open windows counted as negatives | {{s2_naive_auc_truth}} | {{s2_naive_lift_truth}} | {{s2_naive_slope_obs}} |
+| S2 | LightGBM on censored labels (deployed) | {{s2_auc_truth}} | {{s2_lift_truth}} | {{s2_slope_obs}} |
+| S3 | discrete-time hazard | {{s3_auc_truth}} | {{s3_lift_truth}} | {{s3_slope_obs}} |
+
+* **The censoring mistake.** On the label cut, naive labels put the positive rate at {{naive_rate_at_cut}},
+  against {{observed_rate_matured}} once every window has matured. The naive model ranks about as well but is
+  badly calibrated (slope {{s2_naive_slope_obs}}); treating open windows as censored fixes it (slope {{s2_slope_obs}}).
+* **A label leak, found and fixed.** The first version of the labels dropped every snapshot of an unmatched lead
+  unless the lead converted later, which selects on the outcome. After the fix, S2's calibration slope went from
+  {{s2_slope_obs_before_fix}} to {{s2_slope_obs}} and its lift at K from {{s2_lift_truth_before_fix}} to
+  {{s2_lift_truth}}. A test reproduces the leak.
+* **Account score.** Accounts are ranked by their best lead: AUC {{account_auc_truth}}, lift at K {{account_lift_truth}}.
+* **Value.** A two-part value model sets deal size (size elasticity {{value_size_elasticity}}) but cannot rank
+  expected ARR (Spearman {{value_spearman}} against the truth): in this world the chance of winning sets the
+  order, not firm size. Expected value is the score's chance times the deal size, never the value model alone.
+:::
+
+::: {.rh-section}
+## 5. Propensity against uplift
+
+**The truth first.** With every account's true effect known, calling the top {{k_full}} accounts a week by true
+uplift for eight quarters adds {{truth_oracle_uplift_arr}} of ARR won within 180 days, against
+{{truth_oracle_propensity_arr}} by true propensity (difference {{truth_uplift_minus_propensity}}, SE
+{{truth_uplift_minus_propensity_mcse}}, {{truth_reps}} worlds). The points rule adds {{truth_legacy_arr}} and
+random calling {{truth_random_arr}}: the points rule leaves {{truth_legacy_loss}} on the table.
+
+**Then what the data can teach** (pilot worlds, eight quarters, {{uplift_reps}} worlds, incremental ARR of the
+accounts called, every rule with the same 10% holdout and 5% exploration):
+
+| Rule | True incremental ARR | Holdout estimate |
+|---|---|---|
+| points (legacy) | {{rule_points_truth}} (SE {{rule_points_truth_mcse}}) | {{rule_points_holdout}} (SE {{rule_points_holdout_mcse}}) |
+| propensity (S2) | {{rule_propensity_truth}} (SE {{rule_propensity_truth_mcse}}) | {{rule_propensity_holdout}} (SE {{rule_propensity_holdout_mcse}}) |
+| uplift (T-learner) | {{rule_uplift_truth}} (SE {{rule_uplift_truth_mcse}}) | {{rule_uplift_holdout}} (SE {{rule_uplift_holdout_mcse}}) |
+| value-weighted uplift | {{rule_value_uplift_truth}} (SE {{rule_value_uplift_truth_mcse}}) | {{rule_value_uplift_holdout}} (SE {{rule_value_uplift_holdout_mcse}}) |
+| random | {{rule_random_truth}} (SE {{rule_random_truth_mcse}}) | {{rule_random_holdout}} (SE {{rule_random_holdout_mcse}}) |
+
+The learned rules do not beat the points rule. The learned propensity and uplift lists overlap by
+{{overlap_learned}} (the true lists by {{overlap_true}}), so the two rules call different accounts; the uplift
+models are not good enough to turn that into more ARR. A call raises the chance of an opportunity by a factor of
+{{inflation_opp}} but expected ARR by only {{inflation_arr}}, so optimizing for opportunities created would
+overstate what calls are worth. And {{spill_outside_called}} of the accounts left off a week's list are called in
+a later week, inside their outcome window: "not called this week" is a weak control.
+
+The app's routing grid, run apart at a smaller scale ({{rg_accounts}} accounts, {{rg_k_min}} to {{rg_k_max}} calls
+a week, exploration up to {{rg_explore_max}}, {{rg_reps}} worlds), tells the same story: the points rule has the
+highest true incremental ARR in {{rg_points_best}} of {{rg_cells}} cells. The holdout estimates are much noisier
+than the truth: their Monte Carlo SE is about {{rg_se_ratio}} times the truth's.
+
+**Uplift learners**, Qini against the true ARR uplift:
+
+| Learner | Randomized data | Observational data |
+|---|---|---|
+| T-learner | {{qini_randomized_T}} | {{qini_observational_T}} |
+| X-learner | {{qini_randomized_X}} | {{qini_observational_X}} |
+| DR-learner | {{qini_randomized_DR}} | {{qini_observational_DR}} |
+| causal forest | {{qini_randomized_causal_forest}} | {{qini_observational_causal_forest}} |
+
+**A check that failed: causal forest parity.** R's grf and Python's econml, fitted on the same randomized data,
+had to agree above 0.9. They did not: {{parity_arr180}} for ARR and {{parity_opp90}} for opportunities. Each
+package refitted with another seed agrees with itself at {{grf_self_arr180}} and {{grf_self_opp90}} (grf) and at
+{{econml400_self_arr180}} and {{econml400_self_opp90}} (econml, 400 trees). With 2,000 trees econml's
+self-agreement rose to {{econml_self_arr180}} and {{econml_self_opp90}}, while its agreement with grf stayed at
+{{parity2000_arr180}} and {{parity2000_opp90}}. The miss is not Monte Carlo noise: with {{share_zero_arr180}} of ARR
+outcomes at zero, the two forests rank accounts differently. The criterion is unchanged and the check is reported
+as failed.
+:::
+
+::: {.rh-section}
+## 6. The feedback loop
+
+The uplift rule retrains every quarter on the outcomes of the accounts it chose. Exploration, a share of capacity
+called at random, is the textbook remedy:
+
+| Exploration | True incremental ARR, 8 quarters | Cost against none | Qini in the 8th quarter |
+|---|---|---|---|
+| 0% | {{loop_inc_arr_0}} | {{loop_explore_cost_0}} | {{loop_qini_last_0}} |
+| 5% | {{loop_inc_arr_5}} | {{loop_explore_cost_5}} | {{loop_qini_last_5}} |
+| 10% | {{loop_inc_arr_10}} | {{loop_explore_cost_10}} | {{loop_qini_last_10}} |
+| 20% | {{loop_inc_arr_20}} | {{loop_explore_cost_20}} | {{loop_qini_last_20}} |
+
+Exploration cost money and did not fix the learning: the Qini stays below random at every share. A diagnostic
+declared before it ran tested one explanation: the rule learns from called accounts against every other eligible
+account, and many of those controls get called later, inside their outcome window. Using only the holdout as
+controls raised the 8th-quarter Qini by {{diag_minus_all_10}} (SE {{diag_minus_all_10_mcse}}) at 10% exploration,
+which {{diag_reading}}, but the rule stays below random ({{diag_qini_10}}). The holdout comes only from inside the
+list, so effects on explored accounts outside it are extrapolated.
+:::
+
+::: {.rh-section}
+## 7. The model in production
+
+Plain task functions sit behind one command line; Airflow DAGs and a Kubeflow pipeline are thin wrappers over the
+same functions. The model is registered in MLflow, released as a GitHub asset and pinned by version; the image
+serves it with FastAPI.
+
+| Piece | Where it ran |
+|---|---|
+| Lint, types, unit and integration tests; dbt build and source freshness on a pilot world | GitHub Actions, every push |
+| Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions |
+| Kubeflow pipeline | **compiled, not executed** (no Kubeflow cluster ran it) |
+| Docker image on Kubernetes (kind) with {{ci_replicas}} replicas and an autoscaler | GitHub Actions ([run]({{ci_run}})): {{ci_requests}} requests in {{ci_duration}} at concurrency {{ci_concurrency}}, {{ci_errors}} errors, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
+| Promotion gate on a pull request | GitHub Actions: in the test pull request the gate rejected the challenger and failed its check |
+| Training, registry, release | laptop |
+
+The same challenger passed the gate on the laptop's full world and failed it on CI's pilot world: a gate that
+compares two good models on one world moves by more than the gap between them. It needs a margin, or several
+worlds or weeks.
+:::
+
+::: {.rh-section}
+## 8. Monitoring with delayed labels
+
+The deployed score runs from January 2024 to December 2025 under six monitors, in {{mon_reps}} simulated worlds
+({{mon_accounts}} accounts each). Each world carries one drift and has a twin without it; a monitor detects the
+drift when it rings in the drift world and not in the twin. Settings were fixed on worlds without drift, before
+any drift result was read.
+
+| Monitor | Labels | What it watches |
+|---|---|---|
+| M1 | none | input drift: PSI and chi-square per feature, Benjamini-Hochberg across features |
+| M2 | none | score drift: PSI and Kolmogorov-Smirnov |
+| M3 | none | data quality: schema, missing share, new categories, volume, freshness |
+| M4 | none | expected precision of the top of the queue from the model's own probabilities |
+| M5 | 30-day partial label | confidence sequence on the miss rate of the top of the queue, valid over all looks |
+| M6 | matured, 90 and 180 days | AUC, and observed over expected by sector |
+
+Share of worlds in which each monitor detected each drift (median delay in days), and false alarms a year:
+
+| Drift | Kind | M1 | M2 | M3 | M4 | M5 | M6 |
+|---|---|---|---|---|---|---|---|
+| D1 consent, March 2024 | benign | {{cell_d1_m1}} | {{cell_d1_m2}} | {{cell_d1_m3}} | {{cell_d1_m4}} | {{cell_d1_m5}} | {{cell_d1_m6}} |
+| D2 paid social, July 2024 | harmful | {{cell_d2_m1}} | {{cell_d2_m2}} | {{cell_d2_m3}} | {{cell_d2_m4}} | {{cell_d2_m5}} | {{cell_d2_m6}} |
+| D3 title optional, October 2024 | benign | {{cell_d3_m1}} | {{cell_d3_m2}} | {{cell_d3_m3}} | {{cell_d3_m4}} | {{cell_d3_m5}} | {{cell_d3_m6}} |
+| D4 budget freeze, February 2025 | harmful | {{cell_d4_m1}} | {{cell_d4_m2}} | {{cell_d4_m3}} | {{cell_d4_m4}} | {{cell_d4_m5}} | {{cell_d4_m6}} |
+| D5 price, June 2025 | harmful | {{cell_d5_m1}} | {{cell_d5_m2}} | {{cell_d5_m3}} | {{cell_d5_m4}} | {{cell_d5_m5}} | {{cell_d5_m6}} |
+| False alarms a year | | {{fa_m1}} | {{fa_m2}} | {{fa_m3}} | {{fa_m4}} | {{fa_m5}} | {{fa_m6}} |
+
+**The prediction, written before the run:** "M1 rings on the tracking change (D1, benign) and not on the budget
+freeze (D4, harmful); M5 catches the freeze a few weeks late." The first half held: {{det_d1_m1}} against
+{{det_d4_m1}}. **The second half failed.** M5 never rang, on the freeze or on any drift. No monitor saw the freeze
+in more than {{det_d4_max}} of worlds, and no monitor saw the price rise in any world: neither drift changes the
+inputs, and the labels that would show them are few and late.
+
+The likely cause for M5, from reading the code and not tested: its stream holds every account that entered the top
+of the queue since deployment, by sector. The freeze starts thirteen months later and in two sectors, so earlier
+data dilute it, and each sector's stream is small at this scale. A stream that forgets old data is the obvious
+change; it was not tried, because the monitors were fixed before the results. The freeze shows when one knows where
+to look: the pilot gate found it in calibration by sector ({{check4r_did}}, SE {{check4r_did_mcse}}, on larger
+worlds), the measure M6 watches, yet M6 saw it in {{det_d4_m6}} of worlds here.
+
+The label-free monitors ring on changes that do not hurt the model: M3 caught both benign drifts
+({{det_d1_m3}} and {{det_d3_m3}}). On the harmful drift that reaches the inputs, the paid social source, M3 rang
+after a median {{delay_d2_m3}} days and M1 after {{delay_d2_m1}}.
+
+**Retraining**, valued by the true ARR uplift of the accounts each policy's model would queue:
+
+| Policy | When it retrains | Retrains | Against never retraining |
+|---|---|---|---|
+| R0 | never | {{pol_R0_retrains}} | {{pol_R0_inc_arr}} in total |
+| R1 | every quarter | {{pol_R1_retrains}} | {{pol_R1_minus_r0}} (SE {{pol_R1_minus_r0_mcse}}) |
+| R2 | on an M1 or M3 alarm | {{pol_R2_retrains}} | {{pol_R2_minus_r0}} (SE {{pol_R2_minus_r0_mcse}}) |
+| R3 | on an M4 or M5 alarm | {{pol_R3_retrains}} | {{pol_R3_minus_r0}} (SE {{pol_R3_minus_r0_mcse}}) |
+| R4 | challenger in shadow, promoted when it beats the champion on matured labels | {{pol_R4_retrains}} | never promoted, same as R0 |
+
+No policy beats never retraining beyond Monte Carlo noise.
+:::
+
+::: {.rh-section}
+## 9. Real drift: Bank Marketing
+
+{{bank_rows}} telemarketing contacts of a Portuguese bank, May 2008 to November 2010. Call duration is dropped
+(it is known only after the call). The bank never contacted at random, so no uplift is estimated here.
+
+* **Random splits hide drift.** Trained on the first {{bank_train_share}} of contacts in time and tested on the
+  rest, the model has AUC {{bank_auc_temporal}}; on random splits, {{bank_auc_shuffled}} (sd
+  {{bank_auc_shuffled_sd}}). The positive rate went from {{bank_train_rate}} to {{bank_test_rate}} through the
+  2008 to 2009 crisis.
+* **Monitors on real drift.** Deploying at every month with enough history gives {{bank_origins}} deployments;
+  calibration broke in {{bank_broke}}. Here the inputs moved with the outcome (interest rates and employment are
+  features), so M1 rang before the break in {{bank_m1_before}} of them and in the month of the break in {{bank_m1_same}}.
+  M6 mostly rang after the break ({{bank_m6_after}} times), and M4 and M5 never rang.
+:::
+
+::: {.rh-section}
+## The pilot gate, as written, and what missed
+
+Before the full runs, five predictions were written down with pass criteria and run on pilot worlds. Two missed.
+
+| Check | Prediction | Result |
+|---|---|---|
+| 1 | S2 beats the points rule on lift at K | passed (difference {{check1_diff}}, SE {{check1_diff_mcse}}) |
+| 2 | true top K by propensity and by uplift overlap under 50% | passed ({{check2_overlap}}) |
+| 3 | the uplift rule's Qini falls from Q1 to Q4 of 2024 as the loop feeds on itself | **missed**: Q4 minus Q1 was {{check3_q4_minus_q1}} (SE {{check3_q4_minus_q1_mcse}}); it started below random ({{check3_qini_q1}}) |
+| 4 | the February 2025 freeze lowers the pooled AUC by at least 0.05 while input drift stays low | **missed**: the pooled AUC rose {{check4_auc_rise}} (SE {{check4_auc_rise_mcse}}) |
+| 5 | calling raises the chance of an opportunity more than expected ARR | passed ({{check5_rel_opp}} against {{check5_rel_arr}}) |
+
+Check 3 was replaced, after the miss, by an exploration check (10% exploration against none, 8th quarter), which
+also failed ({{check3r_diff}}, SE {{check3r_diff_mcse}}) and led to the diagnostic in section 6. Check 4 became
+calibration by sector, run on worlds of a new seed: {{check4r_did}} (SE {{check4r_did_mcse}}), passed. The revised
+checks were chosen after the misses; nothing in the world was tuned.
+:::
+
+::: {.rh-section}
+## 10. Limits
+
+* The world is one plausible B2B SaaS seller and every rate is an assumption. The claims are about which method
+  recovers the truth in this world.
+* Learned uplift rules lose to the points rule here; a world with a stronger, more learnable effect could reverse that.
+* The monitoring study ran {{mon_reps}} worlds of {{mon_accounts}} accounts, where the per-sector test has little
+  power; M5 is reported as designed, not changed after its prediction failed.
+* Bank Marketing has no random contact, so no uplift is estimated on it.
+* Kubernetes ran on kind inside CI, not on a cloud cluster; Kubeflow was compiled, not executed.
+:::
+
+::: {.rh-section}
+## What the truth holds
+
+Revealed after the results: D1, 30% of web sessions stop being exported (consent; benign). D2, a paid social
+program brings a low-intent lead source (harmful). D3, job title becomes optional and 25% of new leads have none
+(benign). D4, a budget freeze in NAICS 52 and 44-45 cuts conversion with inputs unchanged (harmful). D5, deal value
+rises 15%. Sure things have high intent and get the highest scores, and a call changes little for them;
+persuadables have medium intent and a good fit, and a call raises their chance a lot. That is why propensity and
+uplift lists differ.
+:::
+
+::: {.rh-section}
+## Applied to your business
+
+Any team that routes sales or service calls under a fixed capacity faces the same three questions: who will buy,
+who will buy because of the call, and how to know the model still works when the outcome arrives months later.
+The same work applies to inside sales, renewals, collections and customer success. It starts with the
+<a href="../oquant.html#packages">Data &amp; AI Diagnostic</a> and runs in your environment.
+:::
+
+::: {.rh-section}
+## Code
+
+```{=html}
+<p>
+<a class="rh-btn" href="https://github.com/rhozon/b2b-lead-scoring-mlops">github.com/rhozon/b2b-lead-scoring-mlops</a>
+<a href="https://github.com/rhozon/b2b-lead-scoring-mlops/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rhozon/b2b-lead-scoring-mlops/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+```
+
+With Python 3.12:
+
+```bash
+uv sync
+python -m scripts.world --scale full --seed 32               # about {{minutes_world}} min
+python -m scripts.truth --scale full --reps 20               # about {{minutes_truth}} min
+dbt build --project-dir warehouse --profiles-dir warehouse
+python -m scripts.run_scoring                                # about {{minutes_scoring}} min
+python -m scripts.run_uplift                                 # about {{minutes_uplift}} min
+python -m scripts.run_loop                                   # about {{minutes_loop}} min
+python -m scripts.run_monitoring_mc --reps 100               # about {{minutes_monitoring}} min
+python -m scripts.run_bank                                   # about {{minutes_bank}} min
+python -m scripts.export_app
+pytest -m "not slow" && pytest -m slow
+```
+
+The suite has **{{test_count}} tests**: the generator against its configured rates, the truth by intervention,
+leakage of hidden state, as-of features, the estimators on small worlds, the monitors, the API, the CLI against the
+API, and the app's JavaScript against Python. Every number on this page is filled from the repository's `results/`.
+:::
+
+::: {.rh-section}
+## References
+
+- Athey, S., Tibshirani, J. and Wager, S. (2019). Generalized random forests. *The Annals of Statistics*. [doi:10.1214/18-AOS1709](https://doi.org/10.1214/18-AOS1709)
+- Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society Series B*. [doi:10.1111/j.2517-6161.1995.tb02031.x](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)
+- Breck, E., Cai, S., Nielsen, E., Salib, M. and Sculley, D. (2017). The ML test score: a rubric for ML production readiness and technical debt reduction. *IEEE Big Data*. [doi:10.1109/BigData.2017.8258038](https://doi.org/10.1109/BigData.2017.8258038)
+- Chapelle, O. (2014). Modeling delayed feedback in display advertising. *KDD*. [doi:10.1145/2623330.2623634](https://doi.org/10.1145/2623330.2623634)
+- Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. *WSDM*. [doi:10.1145/2433396.2433413](https://doi.org/10.1145/2433396.2433413)
+- Devriendt, F., Moldovan, D. and Verbeke, W. (2018). A literature survey and experimental evaluation of the state-of-the-art in uplift modeling. *Big Data*. [doi:10.1089/big.2017.0104](https://doi.org/10.1089/big.2017.0104)
+- González-Flores, L., Rubiano-Moreno, J. and Sosa-Gómez, G. (2025). The relevance of lead prioritization: a B2B lead scoring model based on machine learning. *Frontiers in Artificial Intelligence*. [doi:10.3389/frai.2025.1554325](https://doi.org/10.3389/frai.2025.1554325)
+- Guduguntla, V., Das, D. and Soni, K. (2026). VALOR: value-aware revenue uplift modeling with treatment-gated representation for B2B sales. *Lecture Notes in Computer Science*. [doi:10.1007/978-3-032-37685-5_15](https://doi.org/10.1007/978-3-032-37685-5_15)
+- Hanley, J. A. and McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. *Radiology*. [doi:10.1148/radiology.143.1.7063747](https://doi.org/10.1148/radiology.143.1.7063747)
+- Howard, S. R., Ramdas, A., McAuliffe, J. and Sekhon, J. (2021). Time-uniform, nonparametric, nonasymptotic confidence sequences. *The Annals of Statistics*. [doi:10.1214/20-AOS1991](https://doi.org/10.1214/20-AOS1991)
+- Johari, R., Koomen, P., Pekelis, L. and Walsh, D. (2022). Always valid inference: continuous monitoring of A/B tests. *Operations Research*. [doi:10.1287/opre.2021.2135](https://doi.org/10.1287/opre.2021.2135)
+- Kennedy, E. H. (2023). Towards optimal doubly robust estimation of heterogeneous causal effects. *Electronic Journal of Statistics*. [doi:10.1214/23-EJS2157](https://doi.org/10.1214/23-EJS2157)
+- Kivimäki, J., Nurminen, J. K., Białek, J. and Kuberski, W. (2025). Confidence-based estimators for predictive performance in model monitoring. *Journal of Artificial Intelligence Research*. [doi:10.1613/jair.1.16709](https://doi.org/10.1613/jair.1.16709)
+- Kreuzberger, D., Kühl, N. and Hirschl, S. (2023). Machine learning operations (MLOps): overview, definition, and architecture. *IEEE Access*. [doi:10.1109/ACCESS.2023.3262138](https://doi.org/10.1109/ACCESS.2023.3262138)
+- Künzel, S. R., Sekhon, J. S., Bickel, P. J. and Yu, B. (2019). Metalearners for estimating heterogeneous treatment effects using machine learning. *PNAS*. [doi:10.1073/pnas.1804597116](https://doi.org/10.1073/pnas.1804597116)
+- Lakkaraju, H., Kleinberg, J., Leskovec, J., Ludwig, J. and Mullainathan, S. (2017). The selective labels problem. *KDD*. [doi:10.1145/3097983.3098066](https://doi.org/10.1145/3097983.3098066)
+- Moro, S., Cortez, P. and Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems*. [doi:10.1016/j.dss.2014.03.001](https://doi.org/10.1016/j.dss.2014.03.001)
+- Morris, T. P., White, I. R. and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. *Statistics in Medicine*. [doi:10.1002/sim.8086](https://doi.org/10.1002/sim.8086)
+- Perdomo, J., Zrnic, T., Mendler-Dünner, C. and Hardt, M. (2020). Performative prediction. *ICML*. [doi:10.48550/arXiv.2002.06673](https://doi.org/10.48550/arXiv.2002.06673)
+- Podkopaev, A. and Ramdas, A. (2022). Tracking the risk of a deployed model and detecting harmful distribution shifts. *ICLR*. [doi:10.48550/arXiv.2110.06177](https://doi.org/10.48550/arXiv.2110.06177)
+- Rabanser, S., Günnemann, S. and Lipton, Z. C. (2019). Failing loudly: an empirical study of methods for detecting dataset shift. *NeurIPS*. [doi:10.48550/arXiv.1810.11953](https://doi.org/10.48550/arXiv.1810.11953)
+- Wu, M., Andreev, P. and Benyoucef, M. (2026). Profiling before scoring: a two-stage predictive model for B2B lead prioritization. *Journal of Personal Selling & Sales Management*. [doi:10.1080/08853134.2026.2633231](https://doi.org/10.1080/08853134.2026.2633231)
+
+Data: Moro, S., Rita, P. and Cortez, P. (2014). Bank Marketing. UCI Machine Learning Repository, CC BY 4.0. [doi:10.24432/C5K306](https://doi.org/10.24432/C5K306). U.S. Census Bureau, Statistics of U.S. Businesses 2022 (public domain).
+
+No work found in this search evaluates the whole chain against a known truth and in incremental pipeline:
+scoring, routing under capacity, a randomized holdout, retraining on data the rule itself produced and monitoring
+with delayed labels. The gap is one of integration, not of a new method, and it is "not found in this search".
+:::

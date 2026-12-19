@@ -27,7 +27,7 @@ def test_detection_cell_reads_share_and_median_delay():
     assert detection_cell(0.0, None, "en") == "0%"
 
 
-@pytest.mark.parametrize("name", ["README.md", "memo.md"])
+@pytest.mark.parametrize("name", ["README.md", "memo.md", "page.en.qmd", "page.pt.qmd"])
 def test_templates_have_a_number_for_every_key(name):
     import re
 

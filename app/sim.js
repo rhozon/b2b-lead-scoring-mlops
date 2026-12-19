@@ -230,7 +230,13 @@
     var c1 = el('div', 'lsm-chart'); box.appendChild(c1);
     var tw = el('div'); box.appendChild(tw);
     var ch = chart(c1, { type: 'line', data: { datasets: [] }, options: { scales: { x: { type: 'linear', title: { display: true, text: t.axK } },
-      y: { title: { display: true, text: t.axV }, ticks: { callback: function (v) { return money(v); } } } } } });
+      y: { title: { display: true, text: t.axV }, ticks: { callback: function (v) { return money(v); } } } } },
+      plugins: [{ id: 'lsmK', afterDatasetsDraw: function (c) {
+        if (!ok(c.$lsmK)) return;
+        var x = c.scales.x, a = c.chartArea, ctx = c.ctx, px = x.getPixelForValue(c.$lsmK);
+        ctx.save(); ctx.strokeStyle = COL.ink; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke(); ctx.restore();
+      } }] });
     function near(arr, v) { var j = 0; arr.forEach(function (a, i) { if (Math.abs(a - v) < Math.abs(arr[j] - v)) j = i; }); return j; }
     function draw() {
       var j = near(es, ex), i = near(ks, k), vals = {};
@@ -244,8 +250,7 @@
           ch.data.datasets.push({ label: (t.pol[p] || p) + ', ' + t.tru, data: ks.map(function (kk, r) { return { x: kk, y: pp.truth_inc_arr[r][j] }; }), borderColor: POL[p] || COL.ink, backgroundColor: POL[p] || COL.ink });
           ch.data.datasets.push({ label: (t.pol[p] || p) + ', ' + t.est, data: ks.map(function (kk, r) { return { x: kk, y: pp.estimated[r][j] }; }), borderColor: POL[p] || COL.ink, borderDash: [5, 4], pointRadius: 2 });
         });
-        ch.data.datasets.push({ label: t.k, data: [], hidden: false });
-        ch.options.plugins = ch.options.plugins || {};
+        ch.data.datasets.push({ label: t.k, data: [], borderColor: COL.ink, borderDash: [2, 3], pointRadius: 0 });
         ch.$lsmK = k; ch.update();
       }
       tw.innerHTML = '';

@@ -82,8 +82,10 @@ def queue_sample(con, scorer, week: date, run=None, n: int = 200, k: int | None 
     """One week's eligible accounts ranked by account score (the best lead's score), the top `n`
     with their reasons, the estimated uplift when a model is given (`est_uplift`: account feature
     frame -> Series by account id), and, when the world's run is given, the true uplift on ARR and
-    on the chance of an opportunity (as `truth_*`). Also how much the top-K lists by score and by
-    uplift overlap, over all eligible accounts."""
+    on the chance of an opportunity (as `truth_*`). With the run, the accounts are those the
+    simulator itself could call that week (its eligibility adds the call cool-down and the holdout
+    lock), so every row has its truth. Also how much the top-K lists by score and by uplift overlap,
+    over all eligible accounts."""
     from .features import features_asof
     from .tasks import eligible
     from .truth import true_uplift
@@ -94,6 +96,13 @@ def queue_sample(con, scorer, week: date, run=None, n: int = 200, k: int | None 
     sc = scorer.score_frame(f)
     best = sc.loc[sc.groupby("account_id").score.idxmax()].set_index("account_id")
     acc = pd.DataFrame({"score": best.score, "reasons": best.reasons})
+    truth: dict[str, pd.Series] = {}
+    if run is not None:
+        for outcome in ("arr180", "opp90"):
+            tu = true_uplift(run, week, outcome)
+            tu.index = [_sf_account(int(a)) for a in tu.index]
+            truth[f"truth_uplift_{outcome.replace('180', '').replace('90', '')}"] = tu
+        acc = acc[acc.index.isin(truth["truth_uplift_arr"].dropna().index)]
     acc = acc.sort_values("score", ascending=False, kind="mergesort")
     acc["rank"] = np.arange(1, len(acc) + 1)
     k = k or max(1, len(acc) // 10)
@@ -104,10 +113,8 @@ def queue_sample(con, scorer, week: date, run=None, n: int = 200, k: int | None 
         acc["in_uplift_top_k"] = acc.index.isin(by_up)
     acc["in_score_top_k"] = acc["rank"] <= k
     if run is not None:
-        for outcome in ("arr180", "opp90"):
-            tu = true_uplift(run, week, outcome)
-            tu.index = [_sf_account(int(a)) for a in tu.index]
-            acc[f"truth_uplift_{outcome.replace('180', '').replace('90', '')}"] = tu.reindex(acc.index).to_numpy()
+        for name, tu in truth.items():
+            acc[name] = tu.reindex(acc.index).to_numpy()
         by_true = acc.truth_uplift_arr.sort_values(ascending=False, kind="mergesort").index[:k]
         acc["truth_in_best_k"] = acc.index.isin(by_true)
         out["truth_overlap_score_top_k_with_best_k"] = float(acc.loc[acc.in_score_top_k, "truth_in_best_k"].mean())

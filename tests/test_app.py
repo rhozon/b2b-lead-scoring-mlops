@@ -45,6 +45,15 @@ def test_no_hidden_columns_in_export_except_labeled_truth(tiny_run, tiny_export,
     assert sorted(hidden_keys(bad)) == ["queue.rows.0.uplift_true", "x.p_opp90_1"]
 
 
+def test_queue_rows_carry_truth_when_the_run_is_given(tiny_run, tiny_export, tiny_scorer):
+    from leadflow.export import queue_sample
+
+    q = queue_sample(tiny_export[1], tiny_scorer, week=pd.Timestamp("2024-03-04").date(), run=tiny_run, n=50)
+    rows = q["rows"]
+    assert len(rows) and rows.truth_uplift_arr.notna().all() and rows.truth_uplift_opp.notna().all()
+    assert rows["rank"].tolist() == list(range(1, len(rows) + 1))
+
+
 @needs_node
 def test_core_js_loads_as_browser_script():
     script = (f"const vm=require('vm');const fs=require('fs');const ctx={{window:{{}}}};ctx.globalThis=ctx;"

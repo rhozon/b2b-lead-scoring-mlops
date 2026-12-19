@@ -50,15 +50,25 @@ TEMPLATES: dict[str, Callable[[Any], str]] = {
                                 else f"The company has about {math.exp(float(v)):,.0f} employees."),
     "active_13w": lambda v: ("Engaged with marketing in the last 13 weeks." if float(v) > 0
                              else "Has been quiet for 13 weeks."),
-    "customer": lambda v: "The account is already a customer." if float(v) > 0 else "The account is not a customer yet.",
+    "customer": lambda v: "The account is already a customer.",
     "role_family": lambda v: f"Job title reads as {ROLE_WORDS.get(str(v), str(v))}.",
     "lead_source": lambda v: f"Came in through {v}.",
     "naics2": lambda v: f"The company is in NAICS sector {v}.",
 }
 
 
+# Facts true of every account the queue can hold say nothing about why one ranks high: the queue
+# takes non-customers only.
+QUIET = {"customer": lambda v: float(v) <= 0}
+
+
 def _sayable(X: pd.DataFrame, f: str, i: int) -> bool:
-    return f in TEMPLATES and (f == "days_since_touch" or not pd.isna(X[f].iloc[i]))
+    if f not in TEMPLATES:
+        return False
+    v = X[f].iloc[i]
+    if f != "days_since_touch" and pd.isna(v):
+        return False
+    return not (f in QUIET and QUIET[f](v))
 
 
 def reasons(model, X: pd.DataFrame, top: int = 3) -> list[list[str]]:

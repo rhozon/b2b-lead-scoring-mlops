@@ -127,6 +127,17 @@ def test_reasons_are_sentences(pilot):
     assert S3_CUTS == (0, 30, 60, 90)
 
 
+def test_reasons_skip_a_fact_true_of_every_queued_account():
+    class _Model:
+        def contributions(self, X):
+            return pd.DataFrame({"customer": [0.9, 0.9], "pricing_4w": [0.5, 0.5]}, index=X.index)
+
+    X = pd.DataFrame({"customer": [0, 1], "pricing_4w": [3, 2]})
+    rs = reasons(_Model(), X, top=3)
+    assert rs[0] == ["Viewed the pricing page 3 times in the last 4 weeks."]
+    assert rs[1][0] == "The account is already a customer."
+
+
 def test_unmatched_leads_keep_a_label_and_a_missing_firm_size(pilot):
     """A lead with no matched account is labeled whether or not it converts later (selecting it on a
     later conversion would leak the outcome), and its firm size is missing, as it is at serving."""

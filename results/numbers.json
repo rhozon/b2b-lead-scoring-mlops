@@ -1885,9 +1885,14 @@
     "pt": "2e04cb7cf266"
   },
   "test_count": {
-    "value": 137.0,
-    "en": "137",
-    "pt": "137"
+    "value": 146.0,
+    "en": "146",
+    "pt": "146"
+  },
+  "test_count_slow": {
+    "value": 2.0,
+    "en": "2",
+    "pt": "2"
   },
   "minutes_world": {
     "value": 1.0,

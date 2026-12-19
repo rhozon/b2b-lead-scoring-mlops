@@ -48,6 +48,28 @@ def plain(d: int) -> Callable[[float, str], str]:
     return lambda x, lang: _num(x, d, lang)
 
 
+def collected_count(summary: str) -> int:
+    """Number of tests selected in pytest's collection summary: 145 in "145 tests collected", 2 in
+    "2/146 tests collected (144 deselected)"."""
+    m = re.search(r"(\d+)(?:/\d+)? tests? collected", summary)
+    if not m:
+        raise ValueError(f"no collection summary in: {summary[-200:]}")
+    return int(m.group(1))
+
+
+def count_tests() -> dict[str, int]:
+    """Collect every test, slow ones included, and count them; written to results/tests.json."""
+    import subprocess
+    import sys
+
+    def run(marker: str) -> int:
+        out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider",
+                              "-m", marker], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return collected_count(out)
+
+    return {"collected": run("slow or not slow"), "slow": run("slow")}
+
+
 def detection_cell(share: float, median_days: float | None, lang: str) -> str:
     """Share of worlds where a monitor saw a drift, with the median delay in days when it did."""
     s = pct(share, lang, 0)
@@ -300,9 +322,10 @@ def collect() -> Numbers:
         n.add("ci_smoke_warnings", ci["smoke"]["with_warnings"], plain(0))
         n.text("ci_run", ci["run"])
         n.text("ci_image", ci["image_id"].split(":")[-1][:12])
-    tests = sum(len(re.findall(r"^def test_", p.read_text(encoding="utf-8"), re.M))
-                for p in (ROOT / "tests").glob("test_*.py"))
-    n.add("test_count", tests, plain(0))
+    tc = _read("tests.json")
+    if tc:
+        n.add("test_count", tc["collected"], plain(0))
+        n.add("test_count_slow", tc["slow"], plain(0))
     timings = {"world": ("world_full.json", lambda d: d["seconds"]["total"]),
                "truth": ("truth/meta.json", lambda d: d["seconds"]["total"]),
                "scoring": ("scoring.json", lambda d: d["meta"]["seconds"]["total"]),
@@ -335,7 +358,10 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fill", nargs=2, metavar=("TEMPLATE", "OUT"), default=None)
     ap.add_argument("--lang", choices=["en", "pt"], default="en")
+    ap.add_argument("--count-tests", action="store_true", help="collect the test suite into results/tests.json first")
     args = ap.parse_args(argv)
+    if args.count_tests:
+        (RES / "tests.json").write_text(json.dumps(count_tests(), indent=2) + "\n", encoding="utf-8")
     items = collect().items
     (RES / "numbers.json").write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
     if args.fill:

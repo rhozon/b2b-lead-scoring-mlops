@@ -36,3 +36,11 @@ def test_templates_have_a_number_for_every_key(name):
     text = (ROOT / "templates" / name).read_text(encoding="utf-8")
     items = collect().items
     assert sorted({k for k in re.findall(r"\{\{(\w+)\}\}", text) if k not in items}) == []
+
+
+def test_collected_count_reads_pytest_summary():
+    from scripts.numbers import collected_count
+
+    assert collected_count("tests/test_a.py::t\n\n145 tests collected in 9.04s\n") == 145
+    assert collected_count("2/146 tests collected (144 deselected) in 9.04s") == 2
+    assert collected_count("1 test collected in 0.10s") == 1

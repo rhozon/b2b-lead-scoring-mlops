@@ -9,13 +9,13 @@ changes the pin; CI rebuilds a throwaway registry from the asset and applies the
 from __future__ import annotations
 
 import math
+import re
 import shutil
 import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-import pandas as pd
 import yaml
 
 from .anchors import data_dir
@@ -50,21 +50,7 @@ def _experiment_id(mlflow) -> str:
     return mlflow.create_experiment(EXPERIMENT, artifact_location=art.as_uri())
 
 
-def _scorer_model_class():
-    import mlflow.pyfunc
-
-    class ScorerModel(mlflow.pyfunc.PythonModel):
-        """pyfunc wrapper: predict returns the score of each lead row."""
-
-        def load_context(self, context):
-            from .scorer import load_scorer
-
-            self.scorer = load_scorer(context.artifacts["scorer"])
-
-        def predict(self, context, model_input, params=None):
-            return self.scorer.score_frame(pd.DataFrame(model_input))[["score"]]
-
-    return ScorerModel
+PYFUNC_CODE = Path(__file__).with_name("pyfunc_model.py")
 
 
 def pip_requirements() -> list[str]:
@@ -88,7 +74,7 @@ def log_training(run_name: str, model: LeadScorer, metrics: dict[str, Any], data
             mlflow.log_metrics({k: float(v) for k, v in metrics.items()
                                 if isinstance(v, int | float) and math.isfinite(float(v))})
             mlflow.set_tags({"data_hash": data_hash, "trained_through": model.trained_through})
-            mlflow.pyfunc.log_model(name="model", python_model=_scorer_model_class()(), artifacts={"scorer": str(path)},
+            mlflow.pyfunc.log_model(name="model", python_model=str(PYFUNC_CODE), artifacts={"scorer": str(path)},
                                     signature=signature, pip_requirements=pip_requirements())
             return run.info.run_id
 
@@ -135,11 +121,13 @@ def alias_version(name: str, alias: str) -> int:
 
 def _drop_local_paths(mlmodel: Path) -> None:
     """Remove the fields of an MLmodel file that record where the model was logged on this machine
-    (the store's artifact location and each artifact's source file); loading uses only the relative
-    artifact paths."""
+    (the store's artifact location and each artifact's source file) and keep only the file name of the
+    model code; loading uses only the relative artifact paths and that file name."""
     meta = yaml.safe_load(mlmodel.read_text(encoding="utf-8"))
     meta.pop("artifact_path", None)
     for flavor in meta.get("flavors", {}).values():
+        if flavor.get("model_code_path"):
+            flavor["model_code_path"] = re.split(r"[\\/]", str(flavor["model_code_path"]))[-1]
         for art in (flavor.get("artifacts") or {}).values():
             if isinstance(art, dict):
                 art.pop("uri", None)

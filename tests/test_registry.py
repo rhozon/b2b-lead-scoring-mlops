@@ -1,4 +1,5 @@
 import copy
+from pathlib import Path
 
 import numpy as np
 from conftest import DAY
@@ -57,7 +58,10 @@ def test_registry_log_register_alias_export(tmp_path, monkeypatch, tiny_scorer, 
 
     with zipfile.ZipFile(z) as zf:
         meta = zf.read("MLmodel").decode("utf-8")
+        held = {n: zf.read(n) for n in zf.namelist()}
     assert str(tmp_path) not in meta and "file:///" not in meta and ":\\" not in meta, meta
+    assert not [n for n, b in held.items() if b"Users" in b or str(Path.home()).encode() in b]
+    assert not [n for n in held if n.endswith(".pkl")]
     import mlflow.pyfunc
 
     with zipfile.ZipFile(z) as zf:

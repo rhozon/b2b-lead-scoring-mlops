@@ -4,4 +4,6 @@ leadflow:
     dev:
       type: duckdb
       path: "{{ env_var('LEADS_DUCKDB', env_var('LEADS_DATA', env_var('USERPROFILE', env_var('HOME', '.')) ~ '/data/b2b-leads') ~ '/warehouse.duckdb') }}"
-      threads: 4
+      # one thread: the Python model imports numpy in a worker thread, and numpy briefly adds and
+      # removes OPENBLAS_MAIN_FREE, which breaks any other thread reading the environment then
+      threads: 1

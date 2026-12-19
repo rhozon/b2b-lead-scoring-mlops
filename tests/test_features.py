@@ -122,6 +122,16 @@ def test_staging_sql_has_no_other_jinja():
         assert "{{" not in s and "{%" not in s, f.name
 
 
+def test_dbt_builds_on_one_thread():
+    # The Python model imports numpy inside a dbt worker thread; numpy sets and then deletes
+    # OPENBLAS_MAIN_FREE while it loads, and a second thread reading os.environ at that moment
+    # fails with KeyError('OPENBLAS_MAIN_FREE').
+    import yaml
+
+    profile = yaml.safe_load((ROOT / "warehouse" / "profiles.yml").read_text(encoding="utf-8"))
+    assert profile["leadflow"]["outputs"]["dev"]["threads"] == 1
+
+
 @pytest.mark.slow
 def test_attach_raw_matches_dbt_staging(tmp_path, monkeypatch):
     import shutil

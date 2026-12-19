@@ -1,5 +1,6 @@
 """Weekly monitoring: the label-free monitors of the week against the model's references
-(leadflow.cli.run_weekly_monitor). When any monitor alarms, the retrain DAG is triggered for the same
+(leadflow.cli.run_weekly_monitor). When the report asks for a retrain (an alarm of a monitor in
+leadflow.tasks.RETRAIN_ON, which follows the monitoring study), the retrain DAG is triggered for the same
 day; the report is written either way.
 
 Environment as in daily_scoring: LEADS_PYTHON, LEADS_SCALE, LEADS_SEED.
@@ -24,13 +25,13 @@ def monitor_week(day: str, scale: str, seed: int) -> dict:
     return json.loads(json.dumps(res, default=str))
 
 
-def any_alarm(ti) -> bool:
-    return bool((ti.xcom_pull(task_ids="monitor") or {}).get("alarms"))
+def retrain_asked(ti) -> bool:
+    return bool((ti.xcom_pull(task_ids="monitor") or {}).get("retrain"))
 
 
 with DAG(
     dag_id="weekly_monitoring",
-    description="label-free monitors; an alarm triggers the retrain DAG",
+    description="label-free monitors; an M4 alarm triggers the retrain DAG",
     start_date=datetime(2024, 1, 1),
     schedule="0 7 * * 1",
     catchup=False,
@@ -46,7 +47,7 @@ with DAG(
                    "seed": int(os.environ.get("LEADS_SEED", "32"))},
         expect_airflow=False,
     )
-    alarm = ShortCircuitOperator(task_id="alarm", python_callable=any_alarm)
+    alarm = ShortCircuitOperator(task_id="alarm", python_callable=retrain_asked)
     trigger = TriggerDagRunOperator(task_id="trigger_retrain", trigger_dag_id="retrain",
                                     conf={"day": "{{ ds }}"})
     monitor >> alarm >> trigger

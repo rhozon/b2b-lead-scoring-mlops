@@ -2,8 +2,9 @@
 the champion (leadflow.cli.run_retrain). The report (promotion_<day>.json) is the evidence for the
 pull request that changes deploy/champion.yaml; promotion itself is that pull request.
 
-Runs on a calendar (LEADS_RETRAIN_SCHEDULE, default the first day of each quarter) and when the
-weekly monitors alarm (triggered with conf {"day": ...}).
+Triggered by the weekly monitoring DAG when its report asks for a retrain (conf {"day": ...}). No
+calendar by default: in the monitoring study no calendar policy beat never retraining, and the best on
+average retrained on alarms. LEADS_RETRAIN_SCHEDULE sets a cron schedule if one is wanted.
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ with DAG(
     dag_id="retrain",
     description="challenger training and promotion gate",
     start_date=datetime(2024, 1, 1),
-    schedule=os.environ.get("LEADS_RETRAIN_SCHEDULE", "0 8 1 1,4,7,10 *"),
+    schedule=os.environ.get("LEADS_RETRAIN_SCHEDULE") or None,
     catchup=False,
     max_active_runs=1,
     default_args={"retries": 0},

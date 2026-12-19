@@ -151,7 +151,7 @@ def run_weekly_monitor(day: date | str, raw: Path | str | None = None, scale: st
     res = tasks.weekly_monitor(_connect(raw, scale, seed), d, scorer)
     path = _out(out) / f"monitor_{d}.json"
     path.write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
-    return {"report": str(path), "alarms": res["alarms"]}
+    return {"report": str(path), "alarms": res["alarms"], "retrain": res["retrain"]}
 
 
 def run_retrain(day: date | str, raw: Path | str | None = None, scale: str = "full", seed: int = 32,

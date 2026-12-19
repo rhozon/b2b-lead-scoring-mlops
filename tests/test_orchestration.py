@@ -111,3 +111,19 @@ def test_deploy_report_reads_hey_percentiles():
     r = parse_hey(HEY_SAMPLE)
     assert r["p95_ms"] == 40.2 and r["p50_ms"] == 18.1 and r["mean_ms"] == 20.4
     assert r["requests"] == 11750 and r["errors"] == 5 and r["requests_per_sec"] == 391.5021
+
+
+def test_retrain_triggers_follow_the_monitoring_study():
+    import json
+
+    from leadflow.retrain import POLICIES
+    from leadflow.tasks import CLI_MONITORS, RETRAIN_ON, RETRAIN_SCHEDULE, retrain_due
+
+    study = json.loads((ROOT / "results" / "monitoring.json").read_text(encoding="utf-8"))
+    best = POLICIES[study["summary"]["best_policy_by_mean_inc_arr"]]()
+    assert not best.quarterly and RETRAIN_SCHEDULE is None
+    assert set(RETRAIN_ON) == set(best.triggers) & set(CLI_MONITORS)
+    assert retrain_due({"alarms": ["m1", "m3"]}) is False and retrain_due({"alarms": ["m4"]}) is True
+    weekly = (ROOT / "orchestration" / "airflow" / "dags" / "weekly_monitoring.py").read_text(encoding="utf-8")
+    retrain = (ROOT / "orchestration" / "airflow" / "dags" / "retrain.py").read_text(encoding="utf-8")
+    assert '.get("retrain")' in weekly and '"0 8 1 1,4,7,10 *"' not in retrain

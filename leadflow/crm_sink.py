@@ -73,12 +73,32 @@ def write_back(scores: pd.DataFrame, crm_url: str, client: Any = None, batch: in
             "calls": (len(recs) + batch - 1) // batch}
 
 
-def sales_queue(account_scores: pd.DataFrame, k: int, scored_on: date | None = None) -> pd.DataFrame:
-    """The week's call list: the k accounts with the highest score (fewer if fewer are eligible), each
-    once, with the reasons of its best lead and the scoring date. `account_scores`: account_id,
-    score, reasons, plus any segment columns to carry."""
+def sales_queue(account_scores: pd.DataFrame, k: int, scored_on: date | None = None, holdout: float = 0.0,
+                explore: float = 0.0, rng: np.random.Generator | None = None) -> pd.DataFrame:
+    """The week's call list: k accounts (fewer if fewer are eligible), each once, with the reasons of
+    its best lead, the scoring date and its arm. As in the simulator's production rule
+    (`leadflow.policies.ScorePolicy`), `explore` is a share of the list's size given to accounts drawn
+    at random from those outside the top list, and `holdout` is the share of the top list drawn not to
+    be called; both are computed on the list's actual size. Arms: call, holdout (do not call) and
+    explore. `account_scores`: account_id, score, reasons, plus any segment columns to carry."""
     acc = account_scores.dropna(subset=["account_id"]).drop_duplicates("account_id")
-    q = acc.sort_values(["score", "account_id"], ascending=[False, True], kind="mergesort").head(max(k, 0)).copy()
+    acc = acc.sort_values(["score", "account_id"], ascending=[False, True], kind="mergesort")
+    size = min(max(k, 0), len(acc))
+    n_explore = int(round(explore * size))
+    n_top = size - n_explore
+    top, rest = acc.head(n_top).copy(), acc.iloc[n_top:]
+    if (holdout or n_explore) and rng is None:
+        raise ValueError("a holdout or exploration draw needs a random generator")
+    top["arm"] = "call"
+    n_hold = int(round(holdout * n_top))
+    if n_hold and rng is not None:
+        top.iloc[np.sort(rng.choice(n_top, size=n_hold, replace=False)), top.columns.get_loc("arm")] = "holdout"
+    n_explore = min(n_explore, len(rest))
+    picks = rest.iloc[:0].copy()
+    if n_explore and rng is not None:
+        picks = rest.iloc[np.sort(rng.choice(len(rest), size=n_explore, replace=False))].copy()
+    picks["arm"] = "explore"
+    q = pd.concat([top, picks])
     q.insert(0, "rank", np.arange(1, len(q) + 1))
     q["reasons"] = q.reasons.map(join_reasons)
     q["scored_on"] = str(scored_on) if scored_on else ""

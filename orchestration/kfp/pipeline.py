@@ -1,4 +1,4 @@
-"""The weekly cycle as a Kubeflow pipeline: monitor the week, retrain when a monitor alarms, score
+"""The weekly cycle as a Kubeflow pipeline: monitor the week, retrain when the report asks for it, score
 the day. The components are lightweight wrappers over the same leadflow.cli functions the Airflow
 DAGs call, run in the project image (LEADS_IMAGE).
 
@@ -22,7 +22,7 @@ def weekly_monitor(day: str, scale: str, seed: int) -> int:
 
     res = run_weekly_monitor(day, scale=scale, seed=seed)
     print(res)
-    return len(res["alarms"])
+    return int(bool(res["retrain"]))
 
 
 @dsl.component(base_image=IMAGE)
@@ -43,12 +43,12 @@ def daily(day: str, scale: str, seed: int, crm_url: str) -> str:
     return json.dumps(run_daily(day, scale=scale, seed=seed, crm_url=crm_url or None), default=str)
 
 
-@dsl.pipeline(name="lead-scoring-weekly", description="monitor, retrain on alarm, score")
+@dsl.pipeline(name="lead-scoring-weekly", description="monitor, retrain when asked, score")
 def weekly_cycle(day: str, scale: str = "full", seed: int = 32, crm_url: str = ""):
-    alarms = weekly_monitor(day=day, scale=scale, seed=seed)
-    with dsl.If(alarms.output > 0, name="any-alarm"):
+    asked = weekly_monitor(day=day, scale=scale, seed=seed)
+    with dsl.If(asked.output > 0, name="retrain-asked"):
         retrain(day=day, scale=scale, seed=seed)
-    daily(day=day, scale=scale, seed=seed, crm_url=crm_url).after(alarms)
+    daily(day=day, scale=scale, seed=seed, crm_url=crm_url).after(asked)
 
 
 def main() -> None:

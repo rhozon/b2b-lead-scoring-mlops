@@ -28,6 +28,14 @@ GATE_WEEKS = 13                # a challenger leaves out the last 13 weeks of fi
 REF_WEEKS = 52
 REF_EVERY = 4                  # production references read every 4th week of the year (13 weeks)
 QUALITY_DAYS = 56
+HOLDOUT = 0.10                 # share of the top list drawn not to be called (design: production routing)
+EXPLORE = 0.05                 # share of capacity called at random outside the top list
+CLI_MONITORS = ("m1", "m2", "m3", "m4")
+# The monitoring study's best policy on average was R3 (retrain on an M4 or M5 alarm, no calendar),
+# within Monte Carlo noise of never retraining. M5 needs label windows the weekly command does not
+# have, so the weekly report asks for a retrain on M4 alone.
+RETRAIN_ON = ("m4",)
+RETRAIN_SCHEDULE: str | None = None
 TOP_SHARE = 0.10
 ALPHA_LOOK = 0.0027            # each weekly test at 3-sigma limits (Shewhart): a monitor looks 52 times a year
 M1_FEATURES = ["lead_source", "role_family", "legacy_points", "sessions_4w", "sessions_13w", "pricing_4w",
@@ -194,7 +202,10 @@ def gate_metrics(scorer: LeadScorer, con: duckdb.DuckDBPyConnection, weeks: list
 def daily(con: duckdb.DuckDBPyConnection, day: date, scorer: LeadScorer, out_dir: Path, k: int,
           crm_url: str | None = None, client: Any = None) -> dict[str, Any]:
     """Score the eligible leads on `day`, write the scores back to the CRM (when a URL or client is
-    given), and write the lead scores (parquet) and the sales queue (CSV) to `out_dir`."""
+    given), and write the lead scores (parquet) and the sales queue (CSV) to `out_dir`. The queue
+    draws its holdout and exploration with a generator seeded by the date, so a rerun of the same day
+    gives the same draw. The queue keeps no memory between runs: the simulator's 13-week cool-down
+    after a call and 26-week lock of a holdout account are not applied here."""
     t0 = time.time()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -204,7 +215,8 @@ def daily(con: duckdb.DuckDBPyConnection, day: date, scorer: LeadScorer, out_dir
     if crm_url or client is not None:
         wb = write_back(scored, crm_url or "", client=client)
     acc = account_table(scored).merge(account_segments(con), on="account_id", how="left")
-    queue = sales_queue(acc, k, scored_on=day)
+    queue = sales_queue(acc, k, scored_on=day, holdout=HOLDOUT, explore=EXPLORE,
+                        rng=np.random.default_rng(day.toordinal()))
     scores_path = out_dir / f"scores_{day}.parquet"
     scored.assign(reasons=scored.reasons.map(join_reasons), warnings=scored.warnings.map(join_reasons)).to_parquet(
         scores_path, index=False)
@@ -212,8 +224,14 @@ def daily(con: duckdb.DuckDBPyConnection, day: date, scorer: LeadScorer, out_dir
     queue.to_csv(queue_path, index=False)
     return {"date": str(day), "model_version": scorer.version, "leads_scored": int(len(scored)),
             "leads_with_warnings": int(scored.warnings.map(len).gt(0).sum()), "accounts": int(len(acc)),
-            "queue_rows": int(len(queue)), "write_back": wb, "scores": str(scores_path), "queue": str(queue_path),
+            "queue_rows": int(len(queue)), "queue_arms": {str(a): int(n) for a, n in queue.arm.value_counts().items()},
+            "write_back": wb, "scores": str(scores_path), "queue": str(queue_path),
             "seconds": round(time.time() - t0, 1)}
+
+
+def retrain_due(report: dict[str, Any]) -> bool:
+    """Whether a weekly monitor report asks for a retrain: an alarm of a monitor in `RETRAIN_ON`."""
+    return any(a in RETRAIN_ON for a in report.get("alarms", []))
 
 
 def weekly_monitor(con: duckdb.DuckDBPyConnection, day: date, scorer: LeadScorer) -> dict[str, Any]:
@@ -234,10 +252,12 @@ def weekly_monitor(con: duckdb.DuckDBPyConnection, day: date, scorer: LeadScorer
               m3_data_quality(ref["quality"], leads, day, required=["title", "lead_source"],
                               volume_reference=ref["volume"], volume_current=vol, last_event=last),
               m4_estimated_performance(ref["chunks"], acc, day, TOP_SHARE)]
-    return {"date": str(day), "model_version": scorer.version, "reference_weeks": ref["weeks"],
-            "monitors": [{"name": s.name, "status": s.status, "alarm": bool(s.alarm), "value": s.value,
-                          "detail": json.loads(json.dumps(s.detail, default=str))} for s in states],
-            "alarms": [s.name for s in states if s.alarm]}
+    rep = {"date": str(day), "model_version": scorer.version, "reference_weeks": ref["weeks"],
+           "monitors": [{"name": s.name, "status": s.status, "alarm": bool(s.alarm), "value": s.value,
+                         "detail": json.loads(json.dumps(s.detail, default=str))} for s in states],
+           "alarms": [s.name for s in states if s.alarm]}
+    rep["retrain"] = retrain_due(rep)
+    return rep
 
 
 def retrain(con: duckdb.DuckDBPyConnection, day: date, champion: LeadScorer, k: int, seed: int = 32,

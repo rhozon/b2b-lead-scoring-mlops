@@ -258,7 +258,7 @@ The laptop and CI stand in for a cloud stack: see [docs/cloud_mapping.md](docs/c
 
 ## Tests
 
-146 tests (`pytest -m "not slow"` and `pytest -m slow`), plus JavaScript checks of the app.
+152 tests (`pytest -m "not slow"` and `pytest -m slow`), plus JavaScript checks of the app.
 
 ## License
 

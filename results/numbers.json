@@ -1519,6 +1519,96 @@
     "en": "$26K",
     "pt": "US$ 26 mil"
   },
+  "m5d_reps": {
+    "value": 10.0,
+    "en": "10",
+    "pt": "10"
+  },
+  "m5d_min_n": {
+    "value": 50.0,
+    "en": "50",
+    "pt": "50"
+  },
+  "m5d_hit_tracked": {
+    "value": 0.0,
+    "en": "0",
+    "pt": "0"
+  },
+  "m5d_pairs": {
+    "value": 41.0,
+    "en": "41",
+    "pt": "41"
+  },
+  "m5d_pair_worlds": {
+    "value": 9.0,
+    "en": "9",
+    "pt": "9"
+  },
+  "m5d_drop_hit": {
+    "value": 0.0,
+    "en": "0.0 points",
+    "pt": "0,0 pontos"
+  },
+  "m5d_drop_hit_max": {
+    "value": 0.0,
+    "en": "0.0 points",
+    "pt": "0,0 pontos"
+  },
+  "m5d_rate_hit": {
+    "value": 0.15555555555555556,
+    "en": "16%",
+    "pt": "16%"
+  },
+  "m5d_drop_rest": {
+    "value": 0.000366018453219226,
+    "en": "0.04 points",
+    "pt": "0,04 pontos"
+  },
+  "m5d_drop_rest_mcse": {
+    "value": 0.0011209326738157604,
+    "en": "0.11 points",
+    "pt": "0,11 pontos"
+  },
+  "m5d_before": {
+    "value": 21.4,
+    "en": "21.4",
+    "pt": "21,4"
+  },
+  "m5d_after": {
+    "value": 4.1,
+    "en": "4.1",
+    "pt": "4,1"
+  },
+  "m5d_after_91": {
+    "value": 1.3,
+    "en": "1.3",
+    "pt": "1,3"
+  },
+  "m5d_after_share": {
+    "value": 0.15967088575527905,
+    "en": "16%",
+    "pt": "16%"
+  },
+  "m5d_seen": {
+    "value": 0.0225405634494081,
+    "en": "2.3 points",
+    "pt": "2,3 pontos"
+  },
+  "m5d_seen_twin": {
+    "value": 0.02246002344749155,
+    "en": "2.2 points",
+    "pt": "2,2 pontos"
+  },
+  "m5d_needed": {
+    "value": 0.14776175440839484,
+    "en": "14.8 points",
+    "pt": "14,8 pontos"
+  },
+  "m5d_seconds": {
+    "value": 141.5,
+    "en": "142",
+    "pt": "142"
+  },
   "bank_rows": {
     "value": 41188.0,
     "en": "41,188",
@@ -1928,6 +2018,11 @@
     "value": 486.0,
     "en": "486",
     "pt": "486"
+  },
+  "minutes_m5d": {
+    "value": 2.0,
+    "en": "2",
+    "pt": "2"
   },
   "minutes_bank": {
     "value": 6.0,

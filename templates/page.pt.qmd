@@ -256,12 +256,19 @@ nenhuma deriva. Nenhum monitor viu o congelamento em mais de {{det_d4_max}} dos 
 aumento de preço em mundo algum: nenhuma das duas derivas muda as entradas, e os rótulos que as mostrariam são
 poucos e tardios.
 
-A causa provável no M5, pela leitura do código e sem teste: seu fluxo guarda toda conta que entrou no topo da fila
-desde a implantação, por setor. O congelamento começa treze meses depois e em dois setores, então os dados
-anteriores o diluem, e o fluxo de cada setor é pequeno nesta escala. Um fluxo que esquece dados antigos é a mudança
-óbvia; não foi testada, porque os monitores foram fixados antes dos resultados. O congelamento aparece quando se
-sabe onde olhar: o portão piloto o achou na calibração por setor ({{check4r_did}}, EP {{check4r_did_mcse}}, em
-mundos maiores), a medida que o M6 observa, mas o M6 o viu em {{det_d4_m6}} dos mundos aqui.
+**Por que o M5 ficou calado**, por um diagnóstico rodado depois do resultado e declarado antes de rodar (os
+primeiros {{m5d_reps}} mundos, o mundo do congelamento contra seu gêmeo sem o congelamento, monitores sem mudança).
+Primeiro, o rótulo: entre as contas que entraram no topo da fila nos setores congelados depois do início, o rótulo
+de oportunidade em 30 dias foi o mesmo com e sem o congelamento em todos os {{m5d_pairs}} pares (taxa de
+{{m5d_rate_hit}} nos dois). Uma oportunidade abre sozinha, a uma taxa que o congelamento corta, ou quando uma
+ligação de vendas é atendida, o que o congelamento não toca; as contas do topo da fila recebem ligação, então o
+congelamento mora quase todo na taxa de ganho, que um rótulo de "oportunidade criada" não enxerga. Segundo, o M5
+nunca acompanhou nenhum dos dois setores sozinho (menos de {{m5d_min_n}} entradas em todos os mundos). Terceiro,
+diluição: {{m5d_after}} entradas depois do início contra {{m5d_before}} antes, por mundo. No fluxo agregado a taxa de
+erro ficou {{m5d_seen}} acima da fonte, {{m5d_seen_twin}} no gêmeo, contra {{m5d_needed}} necessários. A previsão pediu ao M5
+uma deriva que seu rótulo não mostra; ela continua falha, e o M5 continua como foi desenhado. O congelamento aparece
+quando se sabe onde olhar: o portão piloto o achou na calibração por setor ({{check4r_did}}, EP {{check4r_did_mcse}},
+em mundos maiores), a medida que o M6 observa, mas o M6 o viu em {{det_d4_m6}} dos mundos aqui.
 
 Os monitores sem rótulo tocam em mudanças que não prejudicam o modelo: o M3 pegou as duas derivas inofensivas
 ({{det_d1_m3}} e {{det_d3_m3}}). Na deriva nociva que chega às entradas, a nova origem de mídia social paga, o M3
@@ -325,7 +332,8 @@ checagens revistas foram escolhidas depois dos erros; nada no mundo foi ajustado
 * As regras de uplift aprendidas perdem para a regra de pontos aqui; um mundo com efeito mais forte e mais fácil de
   aprender poderia inverter isso.
 * O estudo de monitoramento rodou {{mon_reps}} mundos de {{mon_accounts}} contas, onde o teste por setor tem pouco
-  poder; o M5 aparece como foi desenhado, sem mudança depois que sua previsão falhou.
+  poder; o M5 aparece como foi desenhado, sem mudança depois que sua previsão falhou, e seu diagnóstico rodou
+  depois do resultado em {{m5d_reps}} mundos.
 * A Bank Marketing não tem contato ao acaso, então nenhum uplift é estimado nela.
 * O Kubernetes rodou no kind dentro do CI, não num cluster de nuvem; o Kubeflow foi compilado, não executado.
 :::

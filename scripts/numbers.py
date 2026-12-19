@@ -48,6 +48,11 @@ def plain(d: int) -> Callable[[float, str], str]:
     return lambda x, lang: _num(x, d, lang)
 
 
+def points(x: float, lang: str, d: int = 1) -> str:
+    """A difference of two rates, in percentage points."""
+    return _num(100 * x, d, lang) + (" pontos" if lang == "pt" else " points")
+
+
 def collected_count(summary: str) -> int:
     """Number of tests selected in pytest's collection summary: 145 in "145 tests collected", 2 in
     "2/146 tests collected (144 deselected)"."""
@@ -265,6 +270,35 @@ def collect() -> Numbers:
         n.text("pol_best", best_pol)
         n.add("pol_best_minus_r0", s["policies"][best_pol]["minus_R0"]["mean"], money)
         n.add("pol_best_minus_r0_mcse", s["policies"][best_pol]["minus_R0"]["mcse"], money)
+    md = _read("m5_diagnostic.json")
+    if md:
+        import inspect
+
+        from leadflow.monitor import m5_sequential_risk
+
+        s = md["summary"]
+        c91, end = sorted(s)
+        rows = [r for r in md["rows"] if r["checkpoint"] == end]
+        hit = rows[0]["hit_sectors"]
+        paired = [r["drop"]["hit"] for r in rows if r["drop"]["hit"]["n"]]
+        n.add("m5d_reps", md["meta"]["reps"], plain(0))
+        n.add("m5d_min_n", inspect.signature(m5_sequential_risk).parameters["min_n"].default, plain(0))
+        n.add("m5d_hit_tracked", len({r["rep"] for r in md["rows"] if any(g in r["m5"] for g in hit)}), plain(0))
+        n.add("m5d_pairs", sum(p["n"] for p in paired), plain(0))
+        n.add("m5d_pair_worlds", len(paired), plain(0))
+        n.add("m5d_drop_hit", s[end]["drop_hit"]["drop"]["mean"], points)
+        n.add("m5d_drop_hit_max", max(abs(p["drop"]) for p in paired), points)
+        n.add("m5d_rate_hit", s[end]["drop_hit"]["rate_twin"]["mean"], lambda x, lang: pct(x, lang, 0))
+        n.add("m5d_drop_rest", s[end]["drop_rest"]["drop"]["mean"], lambda x, lang: points(x, lang, 2))
+        n.add("m5d_drop_rest_mcse", s[end]["drop_rest"]["drop"]["mcse"], lambda x, lang: points(x, lang, 2))
+        n.add("m5d_before", s[end]["entries_before"]["mean"], plain(1))
+        n.add("m5d_after", s[end]["entries_after"]["mean"], plain(1))
+        n.add("m5d_after_91", s[c91]["entries_after"]["mean"], plain(1))
+        n.add("m5d_after_share", s[end]["entries_after_share"]["mean"], lambda x, lang: pct(x, lang, 0))
+        n.add("m5d_seen", s[end]["m5_all"]["excess_seen"]["mean"], points)
+        n.add("m5d_seen_twin", s[end]["m5_twin_all"]["excess_seen"]["mean"], points)
+        n.add("m5d_needed", s[end]["m5_all"]["excess_needed"]["mean"], points)
+        n.add("m5d_seconds", md["meta"]["wall_seconds"], plain(0))
     bk = _read("bank.json")
     if bk:
         t = bk["temporal_vs_shuffled"]
@@ -333,6 +367,7 @@ def collect() -> Numbers:
                "loop": ("loop.json", lambda d: d["meta"]["seconds"]),
                "diagnostic": ("loop_controls_holdout.json", lambda d: d["meta"]["seconds"]),
                "monitoring": ("monitoring.json", lambda d: d["meta"]["wall_seconds"]),
+               "m5d": ("m5_diagnostic.json", lambda d: d["meta"]["wall_seconds"]),
                "bank": ("bank.json", lambda d: d["meta"]["seconds"]),
                "routing": ("routing_grid.json", lambda d: d["meta"]["seconds"])}
     for key, (name, get) in timings.items():

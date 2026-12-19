@@ -250,12 +250,18 @@ freeze (D4, harmful); M5 catches the freeze a few weeks late." The first half he
 in more than {{det_d4_max}} of worlds, and no monitor saw the price rise in any world: neither drift changes the
 inputs, and the labels that would show them are few and late.
 
-The likely cause for M5, from reading the code and not tested: its stream holds every account that entered the top
-of the queue since deployment, by sector. The freeze starts thirteen months later and in two sectors, so earlier
-data dilute it, and each sector's stream is small at this scale. A stream that forgets old data is the obvious
-change; it was not tried, because the monitors were fixed before the results. The freeze shows when one knows where
-to look: the pilot gate found it in calibration by sector ({{check4r_did}}, SE {{check4r_did_mcse}}, on larger
-worlds), the measure M6 watches, yet M6 saw it in {{det_d4_m6}} of worlds here.
+**Why M5 stayed silent**, from a diagnostic run after the result and declared before running (the first
+{{m5d_reps}} worlds, the freeze world against its twin with the freeze off, monitors unchanged). First, the label:
+among accounts entering the top of the queue in the frozen sectors after the start, the 30-day opportunity label was
+the same with and without the freeze in all {{m5d_pairs}} pairs (rate {{m5d_rate_hit}} in both). An opportunity
+opens on its own, at a rate the freeze cuts, or when a sales call connects, which the freeze leaves alone; accounts
+at the top of the queue get called, so the freeze lives mostly in the win rate, which an "opportunity created" label
+cannot see. Second, M5 never tracked either frozen sector on its own (fewer than {{m5d_min_n}} entries in every
+world). Third, dilution: {{m5d_after}} entries after the start against {{m5d_before}} before, per world. In the pooled
+stream the miss rate stood {{m5d_seen}} above the source, {{m5d_seen_twin}} in the twin, against {{m5d_needed}} needed.
+The prediction asked M5 for a drift its label cannot show; it stays failed, and M5 stays as designed. The freeze
+shows when one knows where to look: the pilot gate found it in calibration by sector ({{check4r_did}}, SE
+{{check4r_did_mcse}}, on larger worlds), the measure M6 watches, yet M6 saw it in {{det_d4_m6}} of worlds here.
 
 The label-free monitors ring on changes that do not hurt the model: M3 caught both benign drifts
 ({{det_d1_m3}} and {{det_d3_m3}}). On the harmful drift that reaches the inputs, the paid social source, M3 rang
@@ -316,7 +322,8 @@ checks were chosen after the misses; nothing in the world was tuned.
   recovers the truth in this world.
 * Learned uplift rules lose to the points rule here; a world with a stronger, more learnable effect could reverse that.
 * The monitoring study ran {{mon_reps}} worlds of {{mon_accounts}} accounts, where the per-sector test has little
-  power; M5 is reported as designed, not changed after its prediction failed.
+  power; M5 is reported as designed, not changed after its prediction failed, and its diagnostic ran after the
+  result on {{m5d_reps}} worlds.
 * Bank Marketing has no random contact, so no uplift is estimated on it.
 * Kubernetes ran on kind inside CI, not on a cloud cluster; Kubeflow was compiled, not executed.
 :::

@@ -1,0 +1,2629 @@
+{
+  "meta": {
+    "scale": "mc",
+    "reps": 10,
+    "seed": 34,
+    "jobs": 4,
+    "commit": "720ac72",
+    "wall_seconds": 141.5,
+    "seconds_per_rep": {
+      "n": 10,
+      "mean": 45.56,
+      "mcse": 0.6829999186595038,
+      "median": 45.3
+    },
+    "peak_memory_mb_main": 169.8
+  },
+  "declared": "Declared before running, after the monitoring Monte Carlo found M5 silent on the budget freeze: the first ten worlds of that run, the D4 world and its null twin, the null world's model never retrained, the monitors unchanged. Reading fixed in advance: a clear true drop with the excess seen below the excess needed in every world means M5 lacked power at that sample size; a drop near zero means the 30-day label among top accounts barely moves under the freeze. The prediction stays failed either way.",
+  "label_horizon_days": 30,
+  "summary": {
+    "2025-05-05": {
+      "worlds": 10,
+      "m5_alarm": {
+        "n": 10,
+        "share": 0.0,
+        "mcse": 0.0
+      },
+      "m5_twin_alarm": {
+        "n": 10,
+        "share": 0.0,
+        "mcse": 0.0
+      },
+      "drop_hit": {
+        "drop": {
+          "n": 7,
+          "mean": 0.0,
+          "mcse": 0.0,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 7,
+          "mean": 0.0,
+          "mcse": 0.0,
+          "median": 0.0
+        },
+        "rate_drift": {
+          "n": 7,
+          "mean": 0.0,
+          "mcse": 0.0,
+          "median": 0.0
+        },
+        "n": {
+          "n": 10,
+          "mean": 1.3,
+          "mcse": 0.334995854037363,
+          "median": 1.5
+        }
+      },
+      "drop_rest": {
+        "drop": {
+          "n": 10,
+          "mean": -0.002372340425531915,
+          "mcse": 0.003974101625296299,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 10,
+          "mean": 0.08602131512462992,
+          "mcse": 0.011744008324311717,
+          "median": 0.08798613785136697
+        },
+        "rate_drift": {
+          "n": 10,
+          "mean": 0.08839365555016183,
+          "mcse": 0.01216826347562215,
+          "median": 0.08336951801997394
+        },
+        "n": {
+          "n": 10,
+          "mean": 49.1,
+          "mcse": 1.6763054614240211,
+          "median": 51.0
+        }
+      },
+      "drop_all": {
+        "drop": {
+          "n": 10,
+          "mean": -0.0023401360544217688,
+          "mcse": 0.003842198711339387,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 10,
+          "mean": 0.08436994153684464,
+          "mcse": 0.011904295585370206,
+          "median": 0.08629629629629629
+        },
+        "rate_drift": {
+          "n": 10,
+          "mean": 0.08671007759126641,
+          "mcse": 0.012399205424555828,
+          "median": 0.08081632653061224
+        },
+        "n": {
+          "n": 10,
+          "mean": 50.4,
+          "mcse": 1.7587874611030558,
+          "median": 51.5
+        }
+      },
+      "entries_after_share": {
+        "n": 10,
+        "mean": 0.05629342667423163,
+        "mcse": 0.015065186988002023,
+        "median": 0.05030303030303031
+      },
+      "entries_after": {
+        "n": 10,
+        "mean": 1.3,
+        "mcse": 0.334995854037363,
+        "median": 1.5
+      },
+      "entries_before": {
+        "n": 10,
+        "mean": 21.4,
+        "mcse": 2.0231987873991355,
+        "median": 21.5
+      },
+      "diluted_shift": {
+        "n": 10,
+        "mean": 0.0,
+        "mcse": 0.0,
+        "median": 0.0
+      },
+      "m5_52": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_44-45": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_all": {
+        "tracked": 10,
+        "n_target": {
+          "n": 10,
+          "mean": 920.1,
+          "mcse": 32.81749194831588,
+          "median": 918.0
+        },
+        "source_risk": {
+          "n": 10,
+          "mean": 0.9070684659508432,
+          "mcse": 0.005475279337214897,
+          "median": 0.9091404517608148
+        },
+        "target_risk": {
+          "n": 10,
+          "mean": 0.9317270005925258,
+          "mcse": 0.004223005557630642,
+          "median": 0.9346173995040687
+        },
+        "excess_seen": {
+          "n": 10,
+          "mean": 0.024658534641682738,
+          "mcse": 0.004166974062322215,
+          "median": 0.02641439130382156
+        },
+        "excess_needed": {
+          "n": 10,
+          "mean": 0.1522540454200323,
+          "mcse": 0.0023502652817030192,
+          "median": 0.148982931213061
+        },
+        "rings": {
+          "n": 10,
+          "share": 0.0,
+          "mcse": 0.0
+        },
+        "seen_below_needed": {
+          "n": 10,
+          "share": 1.0,
+          "mcse": 0.0
+        }
+      },
+      "m5_twin_52": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_twin_44-45": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_twin_all": {
+        "tracked": 10,
+        "n_target": {
+          "n": 10,
+          "mean": 920.0,
+          "mcse": 32.93562745046093,
+          "median": 918.0
+        },
+        "source_risk": {
+          "n": 10,
+          "mean": 0.9070684659508432,
+          "mcse": 0.005475279337214897,
+          "median": 0.9091404517608148
+        },
+        "target_risk": {
+          "n": 10,
+          "mean": 0.9318354355295753,
+          "mcse": 0.004221706023986011,
+          "median": 0.9346173995040687
+        },
+        "excess_seen": {
+          "n": 10,
+          "mean": 0.02476696957873221,
+          "mcse": 0.0042060143220077175,
+          "median": 0.02641439130382156
+        },
+        "excess_needed": {
+          "n": 10,
+          "mean": 0.1522588168153265,
+          "mcse": 0.0023531041661597487,
+          "median": 0.148982931213061
+        },
+        "rings": {
+          "n": 10,
+          "share": 0.0,
+          "mcse": 0.0
+        },
+        "seen_below_needed": {
+          "n": 10,
+          "share": 1.0,
+          "mcse": 0.0
+        }
+      }
+    },
+    "2025-12-29": {
+      "worlds": 10,
+      "m5_alarm": {
+        "n": 10,
+        "share": 0.0,
+        "mcse": 0.0
+      },
+      "m5_twin_alarm": {
+        "n": 10,
+        "share": 0.0,
+        "mcse": 0.0
+      },
+      "drop_hit": {
+        "drop": {
+          "n": 9,
+          "mean": 0.0,
+          "mcse": 0.0,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 9,
+          "mean": 0.15555555555555556,
+          "mcse": 0.06781419786518723,
+          "median": 0.0
+        },
+        "rate_drift": {
+          "n": 9,
+          "mean": 0.15555555555555556,
+          "mcse": 0.06781419786518723,
+          "median": 0.0
+        },
+        "n": {
+          "n": 10,
+          "mean": 4.1,
+          "mcse": 0.6046119049072352,
+          "median": 5.0
+        }
+      },
+      "drop_rest": {
+        "drop": {
+          "n": 10,
+          "mean": 0.000366018453219226,
+          "mcse": 0.0011209326738157604,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 10,
+          "mean": 0.08286179839218265,
+          "mcse": 0.006671707502894493,
+          "median": 0.08404145077720207
+        },
+        "rate_drift": {
+          "n": 10,
+          "mean": 0.08249577993896343,
+          "mcse": 0.006372335484079316,
+          "median": 0.08405286343612335
+        },
+        "n": {
+          "n": 10,
+          "mean": 208.7,
+          "mcse": 5.092587205384357,
+          "median": 204.0
+        }
+      },
+      "drop_all": {
+        "drop": {
+          "n": 10,
+          "mean": 0.0003584392640902808,
+          "mcse": 0.0010987538805482754,
+          "median": 0.0
+        },
+        "rate_twin": {
+          "n": 10,
+          "mean": 0.08399823682727948,
+          "mcse": 0.007048125624747597,
+          "median": 0.08365170712834896
+        },
+        "rate_drift": {
+          "n": 10,
+          "mean": 0.0836397975631892,
+          "mcse": 0.0066191474541422565,
+          "median": 0.08498086734693877
+        },
+        "n": {
+          "n": 10,
+          "mean": 212.8,
+          "mcse": 5.368219237119305,
+          "median": 209.5
+        }
+      },
+      "entries_after_share": {
+        "n": 10,
+        "mean": 0.15967088575527905,
+        "mcse": 0.026188463880771527,
+        "median": 0.16666666666666666
+      },
+      "entries_after": {
+        "n": 10,
+        "mean": 4.1,
+        "mcse": 0.6046119049072352,
+        "median": 5.0
+      },
+      "entries_before": {
+        "n": 10,
+        "mean": 21.4,
+        "mcse": 2.0231987873991355,
+        "median": 21.5
+      },
+      "diluted_shift": {
+        "n": 10,
+        "mean": 0.0,
+        "mcse": 0.0,
+        "median": 0.0
+      },
+      "m5_52": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_44-45": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_all": {
+        "tracked": 10,
+        "n_target": {
+          "n": 10,
+          "mean": 1082.5,
+          "mcse": 34.60162167041051,
+          "median": 1072.5
+        },
+        "source_risk": {
+          "n": 10,
+          "mean": 0.9070684659508432,
+          "mcse": 0.005475279337214897,
+          "median": 0.9091404517608148
+        },
+        "target_risk": {
+          "n": 10,
+          "mean": 0.929609029400251,
+          "mcse": 0.004360250215919679,
+          "median": 0.9304627448243847
+        },
+        "excess_seen": {
+          "n": 10,
+          "mean": 0.0225405634494081,
+          "mcse": 0.004068797086146162,
+          "median": 0.02281645893114964
+        },
+        "excess_needed": {
+          "n": 10,
+          "mean": 0.14776175440839484,
+          "mcse": 0.0021549451352089123,
+          "median": 0.14479509570331367
+        },
+        "rings": {
+          "n": 10,
+          "share": 0.0,
+          "mcse": 0.0
+        },
+        "seen_below_needed": {
+          "n": 10,
+          "share": 1.0,
+          "mcse": 0.0
+        }
+      },
+      "m5_twin_52": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_twin_44-45": {
+        "tracked": 0,
+        "n_target": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "source_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "target_risk": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_seen": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "excess_needed": {
+          "n": 0,
+          "mean": null,
+          "mcse": null,
+          "median": null
+        },
+        "rings": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        },
+        "seen_below_needed": {
+          "n": 0,
+          "share": null,
+          "mcse": null
+        }
+      },
+      "m5_twin_all": {
+        "tracked": 10,
+        "n_target": {
+          "n": 10,
+          "mean": 1082.8,
+          "mcse": 34.63325312791483,
+          "median": 1072.5
+        },
+        "source_risk": {
+          "n": 10,
+          "mean": 0.9070684659508432,
+          "mcse": 0.005475279337214897,
+          "median": 0.9091404517608148
+        },
+        "target_risk": {
+          "n": 10,
+          "mean": 0.9295284893983347,
+          "mcse": 0.00443786606617759,
+          "median": 0.9301148788214699
+        },
+        "excess_seen": {
+          "n": 10,
+          "mean": 0.02246002344749155,
+          "mcse": 0.003997373595664043,
+          "median": 0.022263465075633704
+        },
+        "excess_needed": {
+          "n": 10,
+          "mean": 0.14775478641308487,
+          "mcse": 0.0021555463187943433,
+          "median": 0.14479529941180674
+        },
+        "rings": {
+          "n": 10,
+          "share": 0.0,
+          "mcse": 0.0
+        },
+        "seen_below_needed": {
+          "n": 10,
+          "share": 1.0,
+          "mcse": 0.0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "rep": 0,
+      "seed": 1675327495,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 2,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 40,
+          "rate_drift": 0.075,
+          "rate_twin": 0.05,
+          "drop": -0.025,
+          "drop_se": 0.024999999999999998
+        },
+        "all": {
+          "n": 42,
+          "rate_drift": 0.07142857142857142,
+          "rate_twin": 0.047619047619047616,
+          "drop": -0.023809523809523808,
+          "drop_se": 0.023809523809523805
+        }
+      },
+      "entries": {
+        "before": 31,
+        "after": 2,
+        "share_after": 0.06060606060606061
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 797,
+          "source_risk": 0.8945783132530121,
+          "target_risk": 0.9372647427854455,
+          "radius_source": 0.09631248611530763,
+          "radius_target": 0.06236018124373022,
+          "excess_seen": 0.0426864295324334,
+          "excess_needed": 0.15867266735903784,
+          "rings": false
+        },
+        "62": {
+          "n_target": 132,
+          "source_risk": 0.8888888888888888,
+          "target_risk": 0.9166666666666666,
+          "radius_source": 0.2299954857408948,
+          "radius_target": 0.15883361888884528,
+          "excess_seen": 0.02777777777777779,
+          "excess_needed": 0.3888291046297401,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 796,
+          "source_risk": 0.8945783132530121,
+          "target_risk": 0.9384422110552764,
+          "radius_source": 0.09631248611530763,
+          "radius_target": 0.0623980533606876,
+          "excess_seen": 0.043863897802264296,
+          "excess_needed": 0.15871053947599523,
+          "rings": false
+        },
+        "62": {
+          "n_target": 132,
+          "source_risk": 0.8888888888888888,
+          "target_risk": 0.9166666666666666,
+          "radius_source": 0.2299954857408948,
+          "radius_target": 0.15883361888884528,
+          "excess_seen": 0.02777777777777779,
+          "excess_needed": 0.3888291046297401,
+          "rings": false
+        }
+      },
+      "rep_seconds": 46.7
+    },
+    {
+      "rep": 0,
+      "seed": 1675327495,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 4,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 190,
+          "rate_drift": 0.042105263157894736,
+          "rate_twin": 0.042105263157894736,
+          "drop": 0.0,
+          "drop_se": 0.00746289438066075
+        },
+        "all": {
+          "n": 194,
+          "rate_drift": 0.041237113402061855,
+          "rate_twin": 0.041237113402061855,
+          "drop": 0.0,
+          "drop_se": 0.007308621621254639
+        }
+      },
+      "entries": {
+        "before": 31,
+        "after": 4,
+        "share_after": 0.11428571428571428
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 949,
+          "source_risk": 0.8945783132530121,
+          "target_risk": 0.9420442571127503,
+          "radius_source": 0.09631248611530763,
+          "radius_target": 0.057330126523907565,
+          "excess_seen": 0.047465943859738235,
+          "excess_needed": 0.1536426126392152,
+          "rings": false
+        },
+        "62": {
+          "n_target": 153,
+          "source_risk": 0.8888888888888888,
+          "target_risk": 0.9215686274509803,
+          "radius_source": 0.2299954857408948,
+          "radius_target": 0.14597303419445418,
+          "excess_seen": 0.0326797385620915,
+          "excess_needed": 0.37596851993534897,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 949,
+          "source_risk": 0.8945783132530121,
+          "target_risk": 0.9420442571127503,
+          "radius_source": 0.09631248611530763,
+          "radius_target": 0.057330126523907565,
+          "excess_seen": 0.047465943859738235,
+          "excess_needed": 0.1536426126392152,
+          "rings": false
+        },
+        "62": {
+          "n_target": 154,
+          "source_risk": 0.8888888888888888,
+          "target_risk": 0.922077922077922,
+          "radius_source": 0.2299954857408948,
+          "radius_target": 0.14543672356515858,
+          "excess_seen": 0.03318903318903321,
+          "excess_needed": 0.37543220930605337,
+          "rings": false
+        }
+      },
+      "rep_seconds": 46.7
+    },
+    {
+      "rep": 1,
+      "seed": 1703431989,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 2,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 47,
+          "rate_drift": 0.0851063829787234,
+          "rate_twin": 0.10638297872340426,
+          "drop": 0.02127659574468085,
+          "drop_se": 0.02127659574468085
+        },
+        "all": {
+          "n": 49,
+          "rate_drift": 0.08163265306122448,
+          "rate_twin": 0.10204081632653061,
+          "drop": 0.02040816326530612,
+          "drop_se": 0.02040816326530612
+        }
+      },
+      "entries": {
+        "before": 19,
+        "after": 2,
+        "share_after": 0.09523809523809523
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 782,
+          "source_risk": 0.9149659863945578,
+          "target_risk": 0.928388746803069,
+          "radius_source": 0.10255016225121127,
+          "radius_target": 0.06293601219829115,
+          "excess_seen": 0.013422760408511203,
+          "excess_needed": 0.16548617444950242,
+          "rings": false
+        },
+        "62": {
+          "n_target": 144,
+          "source_risk": 0.9622641509433962,
+          "target_risk": 0.9097222222222222,
+          "radius_source": 0.28199861982044094,
+          "radius_target": 0.15108676535376653,
+          "excess_seen": -0.052541928721174025,
+          "excess_needed": 0.43308538517420747,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 782,
+          "source_risk": 0.9149659863945578,
+          "target_risk": 0.9271099744245525,
+          "radius_source": 0.10255016225121127,
+          "radius_target": 0.06293601219829115,
+          "excess_seen": 0.012143988029994612,
+          "excess_needed": 0.16548617444950242,
+          "rings": false
+        },
+        "62": {
+          "n_target": 144,
+          "source_risk": 0.9622641509433962,
+          "target_risk": 0.9097222222222222,
+          "radius_source": 0.28199861982044094,
+          "radius_target": 0.15108676535376653,
+          "excess_seen": -0.052541928721174025,
+          "excess_needed": 0.43308538517420747,
+          "rings": false
+        }
+      },
+      "rep_seconds": 44.3
+    },
+    {
+      "rep": 1,
+      "seed": 1703431989,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 6,
+          "rate_drift": 0.3333333333333333,
+          "rate_twin": 0.3333333333333333,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 205,
+          "rate_drift": 0.06829268292682927,
+          "rate_twin": 0.07317073170731707,
+          "drop": 0.004878048780487805,
+          "drop_se": 0.004878048780487805
+        },
+        "all": {
+          "n": 211,
+          "rate_drift": 0.07582938388625593,
+          "rate_twin": 0.08056872037914692,
+          "drop": 0.004739336492890996,
+          "drop_se": 0.004739336492890995
+        }
+      },
+      "entries": {
+        "before": 19,
+        "after": 6,
+        "share_after": 0.24
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 944,
+          "source_risk": 0.9149659863945578,
+          "target_risk": 0.9279661016949152,
+          "radius_source": 0.10255016225121127,
+          "radius_target": 0.057475739854280006,
+          "excess_seen": 0.013000115300357384,
+          "excess_needed": 0.16002590210549128,
+          "rings": false
+        },
+        "62": {
+          "n_target": 166,
+          "source_risk": 0.9622641509433962,
+          "target_risk": 0.9096385542168675,
+          "radius_source": 0.28199861982044094,
+          "radius_target": 0.13943630609819868,
+          "excess_seen": -0.05262559672652878,
+          "excess_needed": 0.4214349259186396,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 945,
+          "source_risk": 0.9149659863945578,
+          "target_risk": 0.926984126984127,
+          "radius_source": 0.10255016225121127,
+          "radius_target": 0.05744652368505032,
+          "excess_seen": 0.012018140589569182,
+          "excess_needed": 0.1599966859362616,
+          "rings": false
+        },
+        "62": {
+          "n_target": 166,
+          "source_risk": 0.9622641509433962,
+          "target_risk": 0.9096385542168675,
+          "radius_source": 0.28199861982044094,
+          "radius_target": 0.13943630609819868,
+          "excess_seen": -0.05262559672652878,
+          "excess_needed": 0.4214349259186396,
+          "rings": false
+        }
+      },
+      "rep_seconds": 44.3
+    },
+    {
+      "rep": 2,
+      "seed": 1147146764,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 1,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 53,
+          "rate_drift": 0.09433962264150944,
+          "rate_twin": 0.09433962264150944,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 54,
+          "rate_drift": 0.09259259259259259,
+          "rate_twin": 0.09259259259259259,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 24,
+        "after": 1,
+        "share_after": 0.04
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1045,
+          "source_risk": 0.8949880668257757,
+          "target_risk": 0.9349282296650717,
+          "radius_source": 0.08861903147892802,
+          "radius_target": 0.05655221383595377,
+          "excess_seen": 0.03994016283929602,
+          "excess_needed": 0.1451712453148818,
+          "rings": false
+        },
+        "62": {
+          "n_target": 151,
+          "source_risk": 0.890625,
+          "target_risk": 0.9470198675496688,
+          "radius_source": 0.25854199264677025,
+          "radius_target": 0.15272871799221988,
+          "excess_seen": 0.056394867549668826,
+          "excess_needed": 0.4112707106389901,
+          "rings": false
+        },
+        "72": {
+          "n_target": 201,
+          "source_risk": 0.9473684210526315,
+          "target_risk": 0.9203980099502488,
+          "radius_source": 0.2311266263147641,
+          "radius_target": 0.13022066436867907,
+          "excess_seen": -0.02697041110238274,
+          "excess_needed": 0.3613472906834432,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1045,
+          "source_risk": 0.8949880668257757,
+          "target_risk": 0.9349282296650717,
+          "radius_source": 0.08861903147892802,
+          "radius_target": 0.05655221383595377,
+          "excess_seen": 0.03994016283929602,
+          "excess_needed": 0.1451712453148818,
+          "rings": false
+        },
+        "62": {
+          "n_target": 151,
+          "source_risk": 0.890625,
+          "target_risk": 0.9470198675496688,
+          "radius_source": 0.25854199264677025,
+          "radius_target": 0.15272871799221988,
+          "excess_seen": 0.056394867549668826,
+          "excess_needed": 0.4112707106389901,
+          "rings": false
+        },
+        "72": {
+          "n_target": 201,
+          "source_risk": 0.9473684210526315,
+          "target_risk": 0.9203980099502488,
+          "radius_source": 0.2311266263147641,
+          "radius_target": 0.13022066436867907,
+          "excess_seen": -0.02697041110238274,
+          "excess_needed": 0.3613472906834432,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.3
+    },
+    {
+      "rep": 2,
+      "seed": 1147146764,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 5,
+          "rate_drift": 0.4,
+          "rate_twin": 0.4,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 227,
+          "rate_drift": 0.0881057268722467,
+          "rate_twin": 0.09251101321585903,
+          "drop": 0.004405286343612335,
+          "drop_se": 0.004405286343612334
+        },
+        "all": {
+          "n": 232,
+          "rate_drift": 0.09482758620689655,
+          "rate_twin": 0.09913793103448276,
+          "drop": 0.004310344827586207,
+          "drop_se": 0.004310344827586206
+        }
+      },
+      "entries": {
+        "before": 24,
+        "after": 5,
+        "share_after": 0.1724137931034483
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1223,
+          "source_risk": 0.8949880668257757,
+          "target_risk": 0.9304987735077678,
+          "radius_source": 0.08861903147892802,
+          "radius_target": 0.05244127584674152,
+          "excess_seen": 0.03551070668199208,
+          "excess_needed": 0.14106030732566954,
+          "rings": false
+        },
+        "62": {
+          "n_target": 172,
+          "source_risk": 0.890625,
+          "target_risk": 0.9476744186046512,
+          "radius_source": 0.25854199264677025,
+          "radius_target": 0.14192032979912317,
+          "excess_seen": 0.05704941860465118,
+          "excess_needed": 0.4004623224458934,
+          "rings": false
+        },
+        "72": {
+          "n_target": 243,
+          "source_risk": 0.9473684210526315,
+          "target_risk": 0.9176954732510288,
+          "radius_source": 0.2311266263147641,
+          "radius_target": 0.11754409300034796,
+          "excess_seen": -0.029672947801602678,
+          "excess_needed": 0.34867071931511207,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1224,
+          "source_risk": 0.8949880668257757,
+          "target_risk": 0.9297385620915033,
+          "radius_source": 0.08861903147892802,
+          "radius_target": 0.052420763491969,
+          "excess_seen": 0.0347504952657276,
+          "excess_needed": 0.14103979497089703,
+          "rings": false
+        },
+        "62": {
+          "n_target": 172,
+          "source_risk": 0.890625,
+          "target_risk": 0.9476744186046512,
+          "radius_source": 0.25854199264677025,
+          "radius_target": 0.14192032979912317,
+          "excess_seen": 0.05704941860465118,
+          "excess_needed": 0.4004623224458934,
+          "rings": false
+        },
+        "72": {
+          "n_target": 243,
+          "source_risk": 0.9473684210526315,
+          "target_risk": 0.9135802469135802,
+          "radius_source": 0.2311266263147641,
+          "radius_target": 0.11754409300034796,
+          "excess_seen": -0.03378817413905133,
+          "excess_needed": 0.34867071931511207,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.3
+    },
+    {
+      "rep": 3,
+      "seed": 1961199458,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 0,
+          "rate_drift": null,
+          "rate_twin": null,
+          "drop": null,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 53,
+          "rate_drift": 0.11320754716981132,
+          "rate_twin": 0.11320754716981132,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 53,
+          "rate_drift": 0.11320754716981132,
+          "rate_twin": 0.11320754716981132,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 13,
+        "after": 0,
+        "share_after": 0.0
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 928,
+          "source_risk": 0.9246753246753247,
+          "target_risk": 0.9515086206896551,
+          "radius_source": 0.08930955307040855,
+          "radius_target": 0.057949679059735026,
+          "excess_seen": 0.026833296014330488,
+          "excess_needed": 0.14725923213014358,
+          "rings": false
+        },
+        "72": {
+          "n_target": 181,
+          "source_risk": 0.9545454545454546,
+          "target_risk": 0.9668508287292817,
+          "radius_source": 0.2025376618293786,
+          "radius_target": 0.1329015650732419,
+          "excess_seen": 0.012305374183827156,
+          "excess_needed": 0.3354392269026205,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 928,
+          "source_risk": 0.9246753246753247,
+          "target_risk": 0.9515086206896551,
+          "radius_source": 0.08930955307040855,
+          "radius_target": 0.057949679059735026,
+          "excess_seen": 0.026833296014330488,
+          "excess_needed": 0.14725923213014358,
+          "rings": false
+        },
+        "72": {
+          "n_target": 181,
+          "source_risk": 0.9545454545454546,
+          "target_risk": 0.9668508287292817,
+          "radius_source": 0.2025376618293786,
+          "radius_target": 0.1329015650732419,
+          "excess_seen": 0.012305374183827156,
+          "excess_needed": 0.3354392269026205,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.6
+    },
+    {
+      "rep": 3,
+      "seed": 1961199458,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 0,
+          "rate_drift": null,
+          "rate_twin": null,
+          "drop": null,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 192,
+          "rate_drift": 0.078125,
+          "rate_twin": 0.078125,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 192,
+          "rate_drift": 0.078125,
+          "rate_twin": 0.078125,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 13,
+        "after": 0,
+        "share_after": 0.0
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1067,
+          "source_risk": 0.9246753246753247,
+          "target_risk": 0.9493908153701968,
+          "radius_source": 0.08930955307040855,
+          "radius_target": 0.05419949315581818,
+          "excess_seen": 0.02471549069487211,
+          "excess_needed": 0.14350904622622673,
+          "rings": false
+        },
+        "72": {
+          "n_target": 206,
+          "source_risk": 0.9545454545454546,
+          "target_risk": 0.970873786407767,
+          "radius_source": 0.2025376618293786,
+          "radius_target": 0.1238293357029634,
+          "excess_seen": 0.016328331862312417,
+          "excess_needed": 0.326366997532342,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1066,
+          "source_risk": 0.9246753246753247,
+          "target_risk": 0.949343339587242,
+          "radius_source": 0.08930955307040855,
+          "radius_target": 0.054223800419270995,
+          "excess_seen": 0.02466801491191739,
+          "excess_needed": 0.14353335348967955,
+          "rings": false
+        },
+        "72": {
+          "n_target": 206,
+          "source_risk": 0.9545454545454546,
+          "target_risk": 0.970873786407767,
+          "radius_source": 0.2025376618293786,
+          "radius_target": 0.1238293357029634,
+          "excess_seen": 0.016328331862312417,
+          "excess_needed": 0.326366997532342,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.6
+    },
+    {
+      "rep": 4,
+      "seed": 1208454735,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 3,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 52,
+          "rate_drift": 0.057692307692307696,
+          "rate_twin": 0.057692307692307696,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 55,
+          "rate_drift": 0.05454545454545454,
+          "rate_twin": 0.05454545454545454,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 25,
+        "after": 3,
+        "share_after": 0.10714285714285714
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1038,
+          "source_risk": 0.9315403422982885,
+          "target_risk": 0.9460500963391136,
+          "radius_source": 0.08970901365854511,
+          "radius_target": 0.056735367352190536,
+          "excess_seen": 0.014509754040825107,
+          "excess_needed": 0.14644438101073565,
+          "rings": false
+        },
+        "62": {
+          "n_target": 153,
+          "source_risk": 0.927710843373494,
+          "target_risk": 0.9607843137254902,
+          "radius_source": 0.21852524611549584,
+          "radius_target": 0.15159021809320128,
+          "excess_seen": 0.03307347035199626,
+          "excess_needed": 0.3701154642086971,
+          "rings": false
+        },
+        "72": {
+          "n_target": 172,
+          "source_risk": 0.9166666666666666,
+          "target_risk": 0.9186046511627907,
+          "radius_source": 0.23932811739779647,
+          "radius_target": 0.14192032979912317,
+          "excess_seen": 0.0019379844961240345,
+          "excess_needed": 0.38124844719691964,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1038,
+          "source_risk": 0.9315403422982885,
+          "target_risk": 0.9460500963391136,
+          "radius_source": 0.08970901365854511,
+          "radius_target": 0.056735367352190536,
+          "excess_seen": 0.014509754040825107,
+          "excess_needed": 0.14644438101073565,
+          "rings": false
+        },
+        "62": {
+          "n_target": 153,
+          "source_risk": 0.927710843373494,
+          "target_risk": 0.9607843137254902,
+          "radius_source": 0.21852524611549584,
+          "radius_target": 0.15159021809320128,
+          "excess_seen": 0.03307347035199626,
+          "excess_needed": 0.3701154642086971,
+          "rings": false
+        },
+        "72": {
+          "n_target": 172,
+          "source_risk": 0.9166666666666666,
+          "target_risk": 0.9186046511627907,
+          "radius_source": 0.23932811739779647,
+          "radius_target": 0.14192032979912317,
+          "excess_seen": 0.0019379844961240345,
+          "excess_needed": 0.38124844719691964,
+          "rings": false
+        }
+      },
+      "rep_seconds": 50.0
+    },
+    {
+      "rep": 4,
+      "seed": 1208454735,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 5,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 200,
+          "rate_drift": 0.08,
+          "rate_twin": 0.08,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 205,
+          "rate_drift": 0.07804878048780488,
+          "rate_twin": 0.07804878048780488,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 25,
+        "after": 5,
+        "share_after": 0.16666666666666666
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1188,
+          "source_risk": 0.9315403422982885,
+          "target_risk": 0.9419191919191919,
+          "radius_source": 0.08970901365854511,
+          "radius_target": 0.05317553042579937,
+          "excess_seen": 0.010378849620903408,
+          "excess_needed": 0.14288454408434448,
+          "rings": false
+        },
+        "62": {
+          "n_target": 174,
+          "source_risk": 0.927710843373494,
+          "target_risk": 0.9597701149425287,
+          "radius_source": 0.21852524611549584,
+          "radius_target": 0.14100809625929378,
+          "excess_seen": 0.032059271569034764,
+          "excess_needed": 0.3595333423747896,
+          "rings": false
+        },
+        "72": {
+          "n_target": 198,
+          "source_risk": 0.9166666666666666,
+          "target_risk": 0.9242424242424242,
+          "radius_source": 0.23932811739779647,
+          "radius_target": 0.13129596769674057,
+          "excess_seen": 0.007575757575757569,
+          "excess_needed": 0.37062408509453704,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1191,
+          "source_risk": 0.9315403422982885,
+          "target_risk": 0.9420654911838791,
+          "radius_source": 0.08970901365854511,
+          "radius_target": 0.05311132163047827,
+          "excess_seen": 0.01052514888559053,
+          "excess_needed": 0.14282033528902338,
+          "rings": false
+        },
+        "62": {
+          "n_target": 174,
+          "source_risk": 0.927710843373494,
+          "target_risk": 0.9597701149425287,
+          "radius_source": 0.21852524611549584,
+          "radius_target": 0.14100809625929378,
+          "excess_seen": 0.032059271569034764,
+          "excess_needed": 0.3595333423747896,
+          "rings": false
+        },
+        "72": {
+          "n_target": 200,
+          "source_risk": 0.9166666666666666,
+          "target_risk": 0.925,
+          "radius_source": 0.23932811739779647,
+          "radius_target": 0.13057608675476617,
+          "excess_seen": 0.008333333333333415,
+          "excess_needed": 0.36990420415256264,
+          "rings": false
+        }
+      },
+      "rep_seconds": 50.0
+    },
+    {
+      "rep": 5,
+      "seed": 401993229,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 2,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 52,
+          "rate_drift": 0.019230769230769232,
+          "rate_twin": 0.019230769230769232,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 54,
+          "rate_drift": 0.018518518518518517,
+          "rate_twin": 0.018518518518518517,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 15,
+        "after": 2,
+        "share_after": 0.11764705882352941
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 908,
+          "source_risk": 0.9033149171270718,
+          "target_risk": 0.9394273127753304,
+          "radius_source": 0.09214677961185669,
+          "radius_target": 0.05855985068412173,
+          "excess_seen": 0.03611239564825863,
+          "excess_needed": 0.15070663029597842,
+          "rings": false
+        },
+        "62": {
+          "n_target": 134,
+          "source_risk": 0.8545454545454545,
+          "target_risk": 0.9402985074626866,
+          "radius_source": 0.2749545142171137,
+          "radius_target": 0.15745896693606676,
+          "excess_seen": 0.08575305291723212,
+          "excess_needed": 0.43241348115318046,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 908,
+          "source_risk": 0.9033149171270718,
+          "target_risk": 0.9394273127753304,
+          "radius_source": 0.09214677961185669,
+          "radius_target": 0.05855985068412173,
+          "excess_seen": 0.03611239564825863,
+          "excess_needed": 0.15070663029597842,
+          "rings": false
+        },
+        "62": {
+          "n_target": 134,
+          "source_risk": 0.8545454545454545,
+          "target_risk": 0.9402985074626866,
+          "radius_source": 0.2749545142171137,
+          "radius_target": 0.15745896693606676,
+          "excess_seen": 0.08575305291723212,
+          "excess_needed": 0.43241348115318046,
+          "rings": false
+        }
+      },
+      "rep_seconds": 45.2
+    },
+    {
+      "rep": 5,
+      "seed": 401993229,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 5,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 219,
+          "rate_drift": 0.0958904109589041,
+          "rate_twin": 0.0958904109589041,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 224,
+          "rate_drift": 0.09375,
+          "rate_twin": 0.09375,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 15,
+        "after": 5,
+        "share_after": 0.25
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1078,
+          "source_risk": 0.9033149171270718,
+          "target_risk": 0.9304267161410018,
+          "radius_source": 0.09214677961185669,
+          "radius_target": 0.05393436556854392,
+          "excess_seen": 0.027111799013930016,
+          "excess_needed": 0.1460811451804006,
+          "rings": false
+        },
+        "62": {
+          "n_target": 162,
+          "source_risk": 0.8545454545454545,
+          "target_risk": 0.9259259259259259,
+          "radius_source": 0.2749545142171137,
+          "radius_target": 0.1413517973166103,
+          "excess_seen": 0.07138047138047143,
+          "excess_needed": 0.416306311533724,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1079,
+          "source_risk": 0.9033149171270718,
+          "target_risk": 0.9304911955514366,
+          "radius_source": 0.09214677961185669,
+          "radius_target": 0.05391046572207725,
+          "excess_seen": 0.027176278424364764,
+          "excess_needed": 0.14605724533393394,
+          "rings": false
+        },
+        "62": {
+          "n_target": 162,
+          "source_risk": 0.8545454545454545,
+          "target_risk": 0.9259259259259259,
+          "radius_source": 0.2749545142171137,
+          "radius_target": 0.1413517973166103,
+          "excess_seen": 0.07138047138047143,
+          "excess_needed": 0.416306311533724,
+          "rings": false
+        }
+      },
+      "rep_seconds": 45.2
+    },
+    {
+      "rep": 6,
+      "seed": 450307726,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 0,
+          "rate_drift": null,
+          "rate_twin": null,
+          "drop": null,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 40,
+          "rate_drift": 0.125,
+          "rate_twin": 0.125,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 40,
+          "rate_drift": 0.125,
+          "rate_twin": 0.125,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 29,
+        "after": 0,
+        "share_after": 0.0
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 851,
+          "source_risk": 0.8835227272727273,
+          "target_risk": 0.9095182138660399,
+          "radius_source": 0.0968421638307515,
+          "radius_target": 0.06244711095071431,
+          "excess_seen": 0.025995486593312633,
+          "excess_needed": 0.15928927478146582,
+          "rings": false
+        },
+        "62": {
+          "n_target": 145,
+          "source_risk": 0.9016393442622951,
+          "target_risk": 0.9103448275862069,
+          "radius_source": 0.2669444087183154,
+          "radius_target": 0.156306015346515,
+          "excess_seen": 0.008705483323911856,
+          "excess_needed": 0.4232504240648304,
+          "rings": false
+        },
+        "72": {
+          "n_target": 158,
+          "source_risk": 0.9076923076923077,
+          "target_risk": 0.9240506329113924,
+          "radius_source": 0.2559015574486859,
+          "radius_target": 0.14885281661731486,
+          "excess_seen": 0.016358325219084757,
+          "excess_needed": 0.4047543740660008,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 851,
+          "source_risk": 0.8835227272727273,
+          "target_risk": 0.9095182138660399,
+          "radius_source": 0.0968421638307515,
+          "radius_target": 0.06244711095071431,
+          "excess_seen": 0.025995486593312633,
+          "excess_needed": 0.15928927478146582,
+          "rings": false
+        },
+        "62": {
+          "n_target": 145,
+          "source_risk": 0.9016393442622951,
+          "target_risk": 0.9103448275862069,
+          "radius_source": 0.2669444087183154,
+          "radius_target": 0.156306015346515,
+          "excess_seen": 0.008705483323911856,
+          "excess_needed": 0.4232504240648304,
+          "rings": false
+        },
+        "72": {
+          "n_target": 158,
+          "source_risk": 0.9076923076923077,
+          "target_risk": 0.9240506329113924,
+          "radius_source": 0.2559015574486859,
+          "radius_target": 0.14885281661731486,
+          "excess_seen": 0.016358325219084757,
+          "excess_needed": 0.4047543740660008,
+          "rings": false
+        }
+      },
+      "rep_seconds": 47.2
+    },
+    {
+      "rep": 6,
+      "seed": 450307726,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 2,
+          "rate_drift": 0.5,
+          "rate_twin": 0.5,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 223,
+          "rate_drift": 0.11659192825112108,
+          "rate_twin": 0.1210762331838565,
+          "drop": 0.004484304932735426,
+          "drop_se": 0.004484304932735428
+        },
+        "all": {
+          "n": 225,
+          "rate_drift": 0.12,
+          "rate_twin": 0.12444444444444444,
+          "drop": 0.0044444444444444444,
+          "drop_se": 0.004444444444444445
+        }
+      },
+      "entries": {
+        "before": 29,
+        "after": 2,
+        "share_after": 0.06451612903225806
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1036,
+          "source_risk": 0.8835227272727273,
+          "target_risk": 0.9044401544401545,
+          "radius_source": 0.0968421638307515,
+          "radius_target": 0.05678804105166235,
+          "excess_seen": 0.02091742716742717,
+          "excess_needed": 0.15363020488241386,
+          "rings": false
+        },
+        "62": {
+          "n_target": 167,
+          "source_risk": 0.9016393442622951,
+          "target_risk": 0.9221556886227545,
+          "radius_source": 0.2669444087183154,
+          "radius_target": 0.14428206539831978,
+          "excess_seen": 0.02051634436045946,
+          "excess_needed": 0.41122647411663515,
+          "rings": false
+        },
+        "72": {
+          "n_target": 186,
+          "source_risk": 0.9076923076923077,
+          "target_risk": 0.9193548387096774,
+          "radius_source": 0.2559015574486859,
+          "radius_target": 0.1358870414936465,
+          "excess_seen": 0.011662531017369693,
+          "excess_needed": 0.3917885989423324,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1035,
+          "source_risk": 0.8835227272727273,
+          "target_risk": 0.9033816425120773,
+          "radius_source": 0.0968421638307515,
+          "radius_target": 0.05681443572602496,
+          "excess_seen": 0.019858915239350017,
+          "excess_needed": 0.15365659955677646,
+          "rings": false
+        },
+        "62": {
+          "n_target": 167,
+          "source_risk": 0.9016393442622951,
+          "target_risk": 0.9221556886227545,
+          "radius_source": 0.2669444087183154,
+          "radius_target": 0.14428206539831978,
+          "excess_seen": 0.02051634436045946,
+          "excess_needed": 0.41122647411663515,
+          "rings": false
+        },
+        "72": {
+          "n_target": 186,
+          "source_risk": 0.9076923076923077,
+          "target_risk": 0.9193548387096774,
+          "radius_source": 0.2559015574486859,
+          "radius_target": 0.1358870414936465,
+          "excess_seen": 0.011662531017369693,
+          "excess_needed": 0.3917885989423324,
+          "rings": false
+        }
+      },
+      "rep_seconds": 47.2
+    },
+    {
+      "rep": 7,
+      "seed": 1395398394,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 2,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 55,
+          "rate_drift": 0.07272727272727272,
+          "rate_twin": 0.07272727272727272,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 57,
+          "rate_drift": 0.07017543859649122,
+          "rate_twin": 0.07017543859649122,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 17,
+        "after": 2,
+        "share_after": 0.10526315789473684
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1059,
+          "source_risk": 0.8839506172839506,
+          "target_risk": 0.9150141643059491,
+          "radius_source": 0.0901569306139125,
+          "radius_target": 0.05619142354042683,
+          "excess_seen": 0.031063547021998428,
+          "excess_needed": 0.14634835415433933,
+          "rings": false
+        },
+        "62": {
+          "n_target": 139,
+          "source_risk": 0.8301886792452831,
+          "target_risk": 0.9064748201438849,
+          "radius_source": 0.2936584140325047,
+          "radius_target": 0.16014890562995343,
+          "excess_seen": 0.07628614089860186,
+          "excess_needed": 0.45380731966245813,
+          "rings": false
+        },
+        "72": {
+          "n_target": 189,
+          "source_risk": 0.9285714285714286,
+          "target_risk": 0.9153439153439153,
+          "radius_source": 0.2828037317391636,
+          "radius_target": 0.1346932455146851,
+          "excess_seen": -0.013227513227513255,
+          "excess_needed": 0.4174969772538487,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1060,
+          "source_risk": 0.8839506172839506,
+          "target_risk": 0.9150943396226415,
+          "radius_source": 0.0901569306139125,
+          "radius_target": 0.05616592930139197,
+          "excess_seen": 0.031143722338690893,
+          "excess_needed": 0.14632285991530447,
+          "rings": false
+        },
+        "62": {
+          "n_target": 139,
+          "source_risk": 0.8301886792452831,
+          "target_risk": 0.9064748201438849,
+          "radius_source": 0.2936584140325047,
+          "radius_target": 0.16014890562995343,
+          "excess_seen": 0.07628614089860186,
+          "excess_needed": 0.45380731966245813,
+          "rings": false
+        },
+        "72": {
+          "n_target": 189,
+          "source_risk": 0.9285714285714286,
+          "target_risk": 0.9153439153439153,
+          "radius_source": 0.2828037317391636,
+          "radius_target": 0.1346932455146851,
+          "excess_seen": -0.013227513227513255,
+          "excess_needed": 0.4174969772538487,
+          "rings": false
+        }
+      },
+      "rep_seconds": 46.8
+    },
+    {
+      "rep": 7,
+      "seed": 1395398394,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 6,
+          "rate_drift": 0.16666666666666666,
+          "rate_twin": 0.16666666666666666,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 235,
+          "rate_drift": 0.09361702127659574,
+          "rate_twin": 0.09361702127659574,
+          "drop": 0.0,
+          "drop_se": 0.006030775168766167
+        },
+        "all": {
+          "n": 241,
+          "rate_drift": 0.0954356846473029,
+          "rate_twin": 0.0954356846473029,
+          "drop": 0.0,
+          "drop_se": 0.005880318580769381
+        }
+      },
+      "entries": {
+        "before": 17,
+        "after": 6,
+        "share_after": 0.2608695652173913
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1243,
+          "source_risk": 0.8839506172839506,
+          "target_risk": 0.912308930008045,
+          "radius_source": 0.0901569306139125,
+          "radius_target": 0.05203576653768538,
+          "excess_seen": 0.028358312724094392,
+          "excess_needed": 0.14219269715159788,
+          "rings": false
+        },
+        "62": {
+          "n_target": 167,
+          "source_risk": 0.8301886792452831,
+          "target_risk": 0.8922155688622755,
+          "radius_source": 0.2936584140325047,
+          "radius_target": 0.14428206539831978,
+          "excess_seen": 0.06202688961699243,
+          "excess_needed": 0.4379404794308245,
+          "rings": false
+        },
+        "72": {
+          "n_target": 232,
+          "source_risk": 0.9285714285714286,
+          "target_risk": 0.9051724137931034,
+          "radius_source": 0.2828037317391636,
+          "radius_target": 0.1204931909743101,
+          "excess_seen": -0.023399014778325178,
+          "excess_needed": 0.4032969227134737,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1241,
+          "source_risk": 0.8839506172839506,
+          "target_risk": 0.9121676067687349,
+          "radius_source": 0.0901569306139125,
+          "radius_target": 0.05207587382989687,
+          "excess_seen": 0.02821698948478424,
+          "excess_needed": 0.14223280444380937,
+          "rings": false
+        },
+        "62": {
+          "n_target": 167,
+          "source_risk": 0.8301886792452831,
+          "target_risk": 0.8922155688622755,
+          "radius_source": 0.2936584140325047,
+          "radius_target": 0.14428206539831978,
+          "excess_seen": 0.06202688961699243,
+          "excess_needed": 0.4379404794308245,
+          "rings": false
+        },
+        "72": {
+          "n_target": 232,
+          "source_risk": 0.9285714285714286,
+          "target_risk": 0.9051724137931034,
+          "radius_source": 0.2828037317391636,
+          "radius_target": 0.1204931909743101,
+          "excess_seen": -0.023399014778325178,
+          "excess_needed": 0.4032969227134737,
+          "rings": false
+        }
+      },
+      "rep_seconds": 46.8
+    },
+    {
+      "rep": 8,
+      "seed": 43749610,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 1,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 49,
+          "rate_drift": 0.08163265306122448,
+          "rate_twin": 0.08163265306122448,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "all": {
+          "n": 50,
+          "rate_drift": 0.08,
+          "rate_twin": 0.08,
+          "drop": 0.0,
+          "drop_se": 0.0
+        }
+      },
+      "entries": {
+        "before": 26,
+        "after": 1,
+        "share_after": 0.037037037037037035
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 959,
+          "source_risk": 0.9217171717171717,
+          "target_risk": 0.9343065693430657,
+          "radius_source": 0.08804614239941921,
+          "radius_target": 0.05704236258038742,
+          "excess_seen": 0.01258939762589395,
+          "excess_needed": 0.14508850497980663,
+          "rings": false
+        },
+        "72": {
+          "n_target": 162,
+          "source_risk": 0.9142857142857143,
+          "target_risk": 0.9197530864197531,
+          "radius_source": 0.23422930068989645,
+          "radius_target": 0.1413517973166103,
+          "excess_seen": 0.005467372134038806,
+          "excess_needed": 0.37558109800650674,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 959,
+          "source_risk": 0.9217171717171717,
+          "target_risk": 0.9343065693430657,
+          "radius_source": 0.08804614239941921,
+          "radius_target": 0.05704236258038742,
+          "excess_seen": 0.01258939762589395,
+          "excess_needed": 0.14508850497980663,
+          "rings": false
+        },
+        "72": {
+          "n_target": 163,
+          "source_risk": 0.9142857142857143,
+          "target_risk": 0.9202453987730062,
+          "radius_source": 0.23422930068989645,
+          "radius_target": 0.14086539853732938,
+          "excess_seen": 0.005959684487291894,
+          "excess_needed": 0.3750946992272258,
+          "rings": false
+        }
+      },
+      "rep_seconds": 45.4
+    },
+    {
+      "rep": 8,
+      "seed": 43749610,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 5,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 203,
+          "rate_drift": 0.06896551724137931,
+          "rate_twin": 0.06403940886699508,
+          "drop": -0.0049261083743842365,
+          "drop_se": 0.004926108374384239
+        },
+        "all": {
+          "n": 208,
+          "rate_drift": 0.0673076923076923,
+          "rate_twin": 0.0625,
+          "drop": -0.004807692307692308,
+          "drop_se": 0.004807692307692306
+        }
+      },
+      "entries": {
+        "before": 26,
+        "after": 5,
+        "share_after": 0.16129032258064516
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 1117,
+          "source_risk": 0.9217171717171717,
+          "target_risk": 0.9346463742166518,
+          "radius_source": 0.08804614239941921,
+          "radius_target": 0.053026346298409965,
+          "excess_seen": 0.012929202499480041,
+          "excess_needed": 0.14107248869782918,
+          "rings": false
+        },
+        "72": {
+          "n_target": 195,
+          "source_risk": 0.9142857142857143,
+          "target_risk": 0.9333333333333333,
+          "radius_source": 0.23422930068989645,
+          "radius_target": 0.12757971666851708,
+          "excess_seen": 0.01904761904761909,
+          "excess_needed": 0.36180901735841353,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 1118,
+          "source_risk": 0.9217171717171717,
+          "target_risk": 0.9355992844364938,
+          "radius_source": 0.08804614239941921,
+          "radius_target": 0.05300369428107321,
+          "excess_seen": 0.013882112719322048,
+          "excess_needed": 0.14104983668049242,
+          "rings": false
+        },
+        "72": {
+          "n_target": 196,
+          "source_risk": 0.9142857142857143,
+          "target_risk": 0.9336734693877551,
+          "radius_source": 0.23422930068989645,
+          "radius_target": 0.12722420698950887,
+          "excess_seen": 0.019387755102040827,
+          "excess_needed": 0.3614535076794053,
+          "rings": false
+        }
+      },
+      "rep_seconds": 45.4
+    },
+    {
+      "rep": 9,
+      "seed": 1307885823,
+      "checkpoint": "2025-05-05",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 0,
+          "rate_drift": null,
+          "rate_twin": null,
+          "drop": null,
+          "drop_se": null
+        },
+        "rest": {
+          "n": 50,
+          "rate_drift": 0.16,
+          "rate_twin": 0.14,
+          "drop": -0.02,
+          "drop_se": 0.02
+        },
+        "all": {
+          "n": 50,
+          "rate_drift": 0.16,
+          "rate_twin": 0.14,
+          "drop": -0.02,
+          "drop_se": 0.02
+        }
+      },
+      "entries": {
+        "before": 15,
+        "after": 0,
+        "share_after": 0.0
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 834,
+          "source_risk": 0.9174311926605505,
+          "target_risk": 0.920863309352518,
+          "radius_source": 0.09706598079846263,
+          "radius_target": 0.06100800892596869,
+          "excess_seen": 0.003432116691967524,
+          "excess_needed": 0.15807398972443132,
+          "rings": false
+        },
+        "72": {
+          "n_target": 144,
+          "source_risk": 0.9253731343283582,
+          "target_risk": 0.9444444444444444,
+          "radius_source": 0.2410154646377609,
+          "radius_target": 0.15108676535376653,
+          "excess_seen": 0.019071310116086204,
+          "excess_needed": 0.39210222999152744,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 833,
+          "source_risk": 0.9174311926605505,
+          "target_risk": 0.921968787515006,
+          "radius_source": 0.09706598079846263,
+          "radius_target": 0.0610433450009884,
+          "excess_seen": 0.0045375948544554845,
+          "excess_needed": 0.15810932579945103,
+          "rings": false
+        },
+        "72": {
+          "n_target": 144,
+          "source_risk": 0.9253731343283582,
+          "target_risk": 0.9444444444444444,
+          "radius_source": 0.2410154646377609,
+          "radius_target": 0.15108676535376653,
+          "excess_seen": 0.019071310116086204,
+          "excess_needed": 0.39210222999152744,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.1
+    },
+    {
+      "rep": 9,
+      "seed": 1307885823,
+      "checkpoint": "2025-12-29",
+      "start": "2025-02-01",
+      "hit_sectors": [
+        "52",
+        "44-45"
+      ],
+      "drop": {
+        "hit": {
+          "n": 3,
+          "rate_drift": 0.0,
+          "rate_twin": 0.0,
+          "drop": 0.0,
+          "drop_se": 0.0
+        },
+        "rest": {
+          "n": 193,
+          "rate_drift": 0.09326424870466321,
+          "rate_twin": 0.08808290155440414,
+          "drop": -0.0051813471502590676,
+          "drop_se": 0.005181347150259068
+        },
+        "all": {
+          "n": 196,
+          "rate_drift": 0.09183673469387756,
+          "rate_twin": 0.08673469387755102,
+          "drop": -0.00510204081632653,
+          "drop_se": 0.005102040816326531
+        }
+      },
+      "entries": {
+        "before": 15,
+        "after": 3,
+        "share_after": 0.16666666666666666
+      },
+      "m5_alarm": false,
+      "m5_twin_alarm": false,
+      "m5": {
+        "all": {
+          "n_target": 980,
+          "source_risk": 0.9174311926605505,
+          "target_risk": 0.9224489795918367,
+          "radius_source": 0.09706598079846263,
+          "radius_target": 0.056452614992297256,
+          "excess_seen": 0.005017786931286183,
+          "excess_needed": 0.15351859579075988,
+          "rings": false
+        },
+        "72": {
+          "n_target": 170,
+          "source_risk": 0.9253731343283582,
+          "target_risk": 0.9411764705882353,
+          "radius_source": 0.2410154646377609,
+          "radius_target": 0.1375980016480035,
+          "excess_seen": 0.015803336259877065,
+          "excess_needed": 0.3786134662857644,
+          "rings": false
+        }
+      },
+      "m5_twin": {
+        "all": {
+          "n_target": 980,
+          "source_risk": 0.9174311926605505,
+          "target_risk": 0.923469387755102,
+          "radius_source": 0.09706598079846263,
+          "radius_target": 0.056452614992297256,
+          "excess_seen": 0.006038195094551502,
+          "excess_needed": 0.15351859579075988,
+          "rings": false
+        },
+        "72": {
+          "n_target": 170,
+          "source_risk": 0.9253731343283582,
+          "target_risk": 0.9411764705882353,
+          "radius_source": 0.2410154646377609,
+          "radius_target": 0.1375980016480035,
+          "excess_seen": 0.015803336259877065,
+          "excess_needed": 0.3786134662857644,
+          "rings": false
+        }
+      },
+      "rep_seconds": 43.1
+    }
+  ]
+}

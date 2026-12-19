@@ -40,8 +40,8 @@ from the website, from marketing campaigns and from the CRM. Three questions fol
   more ARR over two years.
 - **Learning that effect from past calls is hard.** Rules learned from the data did not beat the points rule the
   team already used. A random holdout, a tenth of each week's list left uncalled, is what shows what calls add.
-- **A model that learns only from the accounts it chose to call learns badly,** and a tenth of the calls spent at
-  random did not fix it.
+- **A model that learns only from the accounts it chose to call learns badly,** partly because the accounts it
+  compares against get called later, and a tenth of the calls spent at random did not fix it.
 - **The model can break without any alarm.** A budget freeze that cut sales in two sectors, with leads that looked
   the same, was seen by no monitor in more than {{det_d4_max}} of {{mon_reps}} simulated runs.
 - **Retraining on a schedule or on alarms did not pay** beyond the noise of the simulation.
@@ -64,9 +64,11 @@ from the website, from marketing campaigns and from the CRM. Three questions fol
 
 Each account-week has a hidden fit, a hidden intent and a response type: a sure thing buys anyway, a persuadable
 buys if called, a lost cause never buys, and a sleeping dog is put off by the call. The sales team calls by a
-points rule plus a rep's hunch, which reads the hidden intent, so past calls are confounded. The generator and
-its estimands were frozen under a git tag before any estimator touched them, and the hidden state never reaches an
-estimator, the API or the app.
+points rule plus a rep's hunch, which reads the hidden intent, so past calls are confounded. The generator and its
+estimands were frozen under a git tag after the pilot gate, which ran first on the same engine, and before the full
+studies. The hidden state never reaches an estimator or the API, and the app shows the truth only under keys
+labeled as truth. The lead scorer, the monitors and the API go through lead-to-account matching; the account-level
+studies take the simulator's account key, a shortcut that matters only for the leads matching misses.
 :::
 
 ::: {.rh-section}
@@ -92,7 +94,7 @@ and a holdout planner.
 Leads reach the CRM with an e-mail and a company field, not an account key. Matching on e-mail domain and company
 name recovers the true lead-to-account key with precision {{match_precision}} and recall {{match_recall}};
 {{match_unmatched_share}} of leads stay unmatched (personal e-mail domains, unknown firms). They are kept and
-scored on lead-level features, never dropped. The whole funnel is SQL in dbt (staging, marts, contracts and
+scored on lead-level features; the account queue and the monitors, which work by account, leave them out. The whole funnel is SQL in dbt (staging, marts, contracts and
 tests), and the same SQL builds the features for training and for serving.
 :::
 
@@ -129,26 +131,33 @@ opportunity within 90 days:
 **The truth first.** With every account's true effect known, calling the top {{k_full}} accounts a week by true
 uplift for eight quarters adds {{truth_oracle_uplift_arr}} of ARR won within 180 days, against
 {{truth_oracle_propensity_arr}} by true propensity (difference {{truth_uplift_minus_propensity}}, SE
-{{truth_uplift_minus_propensity_mcse}}, {{truth_reps}} worlds). The points rule adds {{truth_legacy_arr}} and
-random calling {{truth_random_arr}}: the points rule leaves {{truth_legacy_loss}} on the table.
+{{truth_uplift_minus_propensity_mcse}}, {{truth_reps}} worlds), each against making no calls. The legacy rule (the
+points queue, from which reps pick with their own judgement) adds {{truth_legacy_arr}} and random calling
+{{truth_random_arr}}: the legacy rule leaves {{truth_legacy_loss}} on the table.
 
-**Then what the data can teach** (pilot worlds, eight quarters, {{uplift_reps}} worlds, incremental ARR of the
-accounts called, every rule with the same 10% holdout and 5% exploration):
+**Then what the data can teach** (pilot worlds, eight quarters, {{uplift_reps}} worlds, every rule with the same
+10% holdout and 5% exploration). Two true measures: the sum of the true uplift of the accounts each rule called
+(each call's own effect), and the ARR the rule added against making no calls, the measure above, which also counts
+calls that overlap in time:
 
-| Rule | True incremental ARR | Holdout estimate |
-|---|---|---|
-| points (legacy) | {{rule_points_truth}} (SE {{rule_points_truth_mcse}}) | {{rule_points_holdout}} (SE {{rule_points_holdout_mcse}}) |
-| propensity (S2) | {{rule_propensity_truth}} (SE {{rule_propensity_truth_mcse}}) | {{rule_propensity_holdout}} (SE {{rule_propensity_holdout_mcse}}) |
-| uplift (T-learner) | {{rule_uplift_truth}} (SE {{rule_uplift_truth_mcse}}) | {{rule_uplift_holdout}} (SE {{rule_uplift_holdout_mcse}}) |
-| value-weighted uplift | {{rule_value_uplift_truth}} (SE {{rule_value_uplift_truth_mcse}}) | {{rule_value_uplift_holdout}} (SE {{rule_value_uplift_holdout_mcse}}) |
-| random | {{rule_random_truth}} (SE {{rule_random_truth_mcse}}) | {{rule_random_holdout}} (SE {{rule_random_holdout_mcse}}) |
+| Rule | Sum of true uplift of accounts called | Realized ARR against no calls | Holdout estimate |
+|---|---|---|---|
+| points (score only, no rep's pick) | {{rule_points_truth}} (SE {{rule_points_truth_mcse}}) | {{rule_points_realized}} (SE {{rule_points_realized_mcse}}) | {{rule_points_holdout}} (SE {{rule_points_holdout_mcse}}) |
+| propensity (S2) | {{rule_propensity_truth}} (SE {{rule_propensity_truth_mcse}}) | {{rule_propensity_realized}} (SE {{rule_propensity_realized_mcse}}) | {{rule_propensity_holdout}} (SE {{rule_propensity_holdout_mcse}}) |
+| uplift (T-learner) | {{rule_uplift_truth}} (SE {{rule_uplift_truth_mcse}}) | {{rule_uplift_realized}} (SE {{rule_uplift_realized_mcse}}) | {{rule_uplift_holdout}} (SE {{rule_uplift_holdout_mcse}}) |
+| value-weighted uplift | {{rule_value_uplift_truth}} (SE {{rule_value_uplift_truth_mcse}}) | {{rule_value_uplift_realized}} (SE {{rule_value_uplift_realized_mcse}}) | {{rule_value_uplift_holdout}} (SE {{rule_value_uplift_holdout_mcse}}) |
+| random | {{rule_random_truth}} (SE {{rule_random_truth_mcse}}) | {{rule_random_realized}} (SE {{rule_random_realized_mcse}}) | {{rule_random_holdout}} (SE {{rule_random_holdout_mcse}}) |
 
-The learned rules do not beat the points rule. The learned propensity and uplift lists overlap by
+The learned rules do not beat the points rule. On realized ARR, paired by world, uplift minus points is
+{{real_uplift_minus_points}} (SE {{real_uplift_minus_points_mcse}}) and value-weighted uplift minus points
+{{real_value_uplift_minus_points}} (SE {{real_value_uplift_minus_points_mcse}}); on the sum of call effects,
+value-weighted uplift sits within one SE of points. The learned propensity and uplift lists overlap by
 {{overlap_learned}} (the true lists by {{overlap_true}}), so the two rules call different accounts; the uplift
-models are not good enough to turn that into more ARR. A call raises the chance of an opportunity by a factor of
-{{inflation_opp}} but expected ARR by only {{inflation_arr}}, so optimizing for opportunities created would
-overstate what calls are worth. And {{spill_outside_called}} of the accounts left off a week's list are called in
-a later week, inside their outcome window: "not called this week" is a weak control.
+models are not good enough to turn that into more ARR. A call raises the chance of an opportunity by
+{{inflation_opp}} but expected ARR by only {{inflation_arr}} (relative increases), so optimizing for opportunities
+created would overstate what calls are worth. And under the random rule that produced the training data,
+{{spill_outside_called}} of the accounts left off a week's list are called in a later week, inside their outcome
+window: "not called this week" is a weak control.
 
 The app's routing grid, run apart at a smaller scale ({{rg_accounts}} accounts, {{rg_k_min}} to {{rg_k_max}} calls
 a week, exploration up to {{rg_explore_max}}, {{rg_reps}} worlds), tells the same story: the points rule has the
@@ -162,7 +171,7 @@ than the truth: their Monte Carlo SE is about {{rg_se_ratio}} times the truth's.
 | T-learner | {{qini_randomized_T}} | {{qini_observational_T}} |
 | X-learner | {{qini_randomized_X}} | {{qini_observational_X}} |
 | DR-learner | {{qini_randomized_DR}} | {{qini_observational_DR}} |
-| causal forest | {{qini_randomized_causal_forest}} | {{qini_observational_causal_forest}} |
+| causal forest (first {{forest_reps}} worlds only) | {{qini_randomized_causal_forest}} | {{qini_observational_causal_forest}} |
 
 **A check that failed: causal forest parity.** R's grf and Python's econml, fitted on the same randomized data,
 had to agree above 0.9. They did not: {{parity_arr180}} for ARR and {{parity_opp90}} for opportunities. Each
@@ -180,7 +189,7 @@ as failed.
 The uplift rule retrains every quarter on the outcomes of the accounts it chose. Exploration, a share of capacity
 called at random, is the textbook remedy:
 
-| Exploration | True incremental ARR, 8 quarters | Cost against none | Qini in the 8th quarter |
+| Exploration | Sum of true uplift of accounts called, 8 quarters | Cost against none | Qini in the 8th quarter |
 |---|---|---|---|
 | 0% | {{loop_inc_arr_0}} | {{loop_explore_cost_0}} | {{loop_qini_last_0}} |
 | 5% | {{loop_inc_arr_5}} | {{loop_explore_cost_5}} | {{loop_qini_last_5}} |
@@ -208,8 +217,12 @@ serves it with FastAPI.
 | Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions |
 | Kubeflow pipeline | **compiled, not executed** (no Kubeflow cluster ran it) |
 | Docker image on Kubernetes (kind) with {{ci_replicas}} replicas and an autoscaler | GitHub Actions ([run]({{ci_run}})): {{ci_requests}} requests in {{ci_duration}} at concurrency {{ci_concurrency}}, {{ci_errors}} errors, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
-| Promotion gate on a pull request | GitHub Actions: in the test pull request the gate rejected the challenger and failed its check |
+| Promotion gate on a pull request | GitHub Actions ([run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50429570716)): on a test pull request the gate rejected the challenger and failed its check |
 | Training, registry, release | laptop |
+
+The daily queue draws its holdout and exploration as the simulator does and marks each row's arm (call, holdout,
+explore). The weekly command runs the label-free monitors M1 to M4 and asks for a retrain on an M4 alarm, following
+the best retrain policy on average in section 8; M5 and M6 need label windows and run in the monitoring study.
 
 The same challenger passed the gate on the laptop's full world and failed it on CI's pilot world: a gate that
 compares two good models on one world moves by more than the gap between them. It needs a margin, or several
@@ -238,11 +251,15 @@ Share of worlds in which each monitor detected each drift (median delay in days)
 | Drift | Kind | M1 | M2 | M3 | M4 | M5 | M6 |
 |---|---|---|---|---|---|---|---|
 | D1 consent, March 2024 | benign | {{cell_d1_m1}} | {{cell_d1_m2}} | {{cell_d1_m3}} | {{cell_d1_m4}} | {{cell_d1_m5}} | {{cell_d1_m6}} |
-| D2 paid social, July 2024 | harmful | {{cell_d2_m1}} | {{cell_d2_m2}} | {{cell_d2_m3}} | {{cell_d2_m4}} | {{cell_d2_m5}} | {{cell_d2_m6}} |
+| D2 paid social, July 2024 (†) | harmful | {{cell_d2_m1}} | {{cell_d2_m2}} | {{cell_d2_m3}} | {{cell_d2_m4}} | {{cell_d2_m5}} | {{cell_d2_m6}} |
 | D3 title optional, October 2024 | benign | {{cell_d3_m1}} | {{cell_d3_m2}} | {{cell_d3_m3}} | {{cell_d3_m4}} | {{cell_d3_m5}} | {{cell_d3_m6}} |
 | D4 budget freeze, February 2025 | harmful | {{cell_d4_m1}} | {{cell_d4_m2}} | {{cell_d4_m3}} | {{cell_d4_m4}} | {{cell_d4_m5}} | {{cell_d4_m6}} |
 | D5 price, June 2025 | harmful | {{cell_d5_m1}} | {{cell_d5_m2}} | {{cell_d5_m3}} | {{cell_d5_m4}} | {{cell_d5_m5}} | {{cell_d5_m6}} |
 | False alarms a year | | {{fa_m1}} | {{fa_m2}} | {{fa_m3}} | {{fa_m4}} | {{fa_m5}} | {{fa_m6}} |
+
+† D2's twin is not an exact copy before the start: switching the paid social source off also changes which leads
+are drawn as duplicates over the whole history, so the D2 world trains its own model on slightly different data. M1
+and M3 read the new source directly; the marked M2, M4 and M6 cells may count alarms unrelated to it.
 
 **The prediction, written before the run:** "M1 rings on the tracking change (D1, benign) and not on the budget
 freeze (D4, harmful); M5 catches the freeze a few weeks late." The first half held: {{det_d1_m1}} against
@@ -251,23 +268,25 @@ in more than {{det_d4_max}} of worlds, and no monitor saw the price rise in any 
 inputs, and the labels that would show them are few and late.
 
 **Why M5 stayed silent**, from a diagnostic run after the result and declared before running (the first
-{{m5d_reps}} worlds, the freeze world against its twin with the freeze off, monitors unchanged). First, the label:
-among accounts entering the top of the queue in the frozen sectors after the start, the 30-day opportunity label was
-the same with and without the freeze in all {{m5d_pairs}} pairs (rate {{m5d_rate_hit}} in both). An opportunity
-opens on its own, at a rate the freeze cuts, or when a sales call connects, which the freeze leaves alone; accounts
-at the top of the queue get called, so the freeze lives mostly in the win rate, which an "opportunity created" label
-cannot see. Second, M5 never tracked either frozen sector on its own (fewer than {{m5d_min_n}} entries in every
-world). Third, dilution: {{m5d_after}} entries after the start against {{m5d_before}} before, per world. In the pooled
-stream the miss rate stood {{m5d_seen}} above the source, {{m5d_seen_twin}} in the twin, against {{m5d_needed}} needed.
-The prediction asked M5 for a drift its label cannot show; it stays failed, and M5 stays as designed. The freeze
-shows when one knows where to look: the pilot gate found it in calibration by sector ({{check4r_did}}, SE
+{{m5d_reps}} worlds, the freeze world against its twin with the freeze off, monitors unchanged). At the size of
+these worlds M5 had no room to ring. A miss rate cannot pass 1, and the source miss rate of the top of the queue
+was {{m5d_src_lo}} to {{m5d_src_hi}}, so a stream could rise only {{m5d_head_lo}} to {{m5d_head_hi}} above it,
+while ringing needed {{m5d_needed}} on average in the pooled stream. In every stream M5 tracked at the end of 2025
+({{m5d_short}} of {{m5d_groups}}, pooled and by sector) the excess needed was larger than the room left; in
+{{m5d_src_alone}} of the {{m5d_reps}} pooled streams the source's own interval, fixed at deployment, already was.
+The other drift worlds share that source and stream size, which fits M5 never ringing on any drift and raising no
+false alarm. The frozen sectors were never tracked on their own (fewer than {{m5d_min_n}} entries in every world).
+Whether the freeze moved the 30-day label at all, the diagnostic cannot say: its {{m5d_pairs}} pairs held
+{{m5d_pos}} positive labels, too few to tell. The prediction stays failed and M5 stays as designed; a power check
+on worlds without drift, before the study, would have shown that it could not ring at this size. The freeze shows
+when one knows where to look: the pilot gate found it in calibration by sector ({{check4r_did}}, SE
 {{check4r_did_mcse}}, on larger worlds), the measure M6 watches, yet M6 saw it in {{det_d4_m6}} of worlds here.
 
 The label-free monitors ring on changes that do not hurt the model: M3 caught both benign drifts
 ({{det_d1_m3}} and {{det_d3_m3}}). On the harmful drift that reaches the inputs, the paid social source, M3 rang
 after a median {{delay_d2_m3}} days and M1 after {{delay_d2_m1}}.
 
-**Retraining**, valued by the true ARR uplift of the accounts each policy's model would queue:
+**Retraining**, valued by the sum of the true ARR uplift of the accounts each policy's model would queue:
 
 | Policy | When it retrains | Retrains | Against never retraining |
 |---|---|---|---|
@@ -277,7 +296,8 @@ after a median {{delay_d2_m3}} days and M1 after {{delay_d2_m1}}.
 | R3 | on an M4 or M5 alarm | {{pol_R3_retrains}} | {{pol_R3_minus_r0}} (SE {{pol_R3_minus_r0_mcse}}) |
 | R4 | challenger in shadow, promoted when it beats the champion on matured labels | {{pol_R4_retrains}} | never promoted, same as R0 |
 
-No policy beats never retraining beyond Monte Carlo noise.
+No policy beats never retraining beyond Monte Carlo noise. The retrain DAG follows the best on average, R3, with
+no calendar.
 :::
 
 ::: {.rh-section}
@@ -299,7 +319,8 @@ No policy beats never retraining beyond Monte Carlo noise.
 ::: {.rh-section}
 ## The pilot gate, as written, and what missed
 
-Before the full runs, five predictions were written down with pass criteria and run on pilot worlds. Two missed.
+Before the full runs, five predictions were written down with pass criteria and run on pilot worlds (seed
+{{gate_first_seed}}, {{gate_first_reps}} worlds). Two missed.
 
 | Check | Prediction | Result |
 |---|---|---|
@@ -307,11 +328,11 @@ Before the full runs, five predictions were written down with pass criteria and 
 | 2 | true top K by propensity and by uplift overlap under 50% | passed ({{check2_overlap}}) |
 | 3 | the uplift rule's Qini falls from Q1 to Q4 of 2024 as the loop feeds on itself | **missed**: Q4 minus Q1 was {{check3_q4_minus_q1}} (SE {{check3_q4_minus_q1_mcse}}); it started below random ({{check3_qini_q1}}) |
 | 4 | the February 2025 freeze lowers the pooled AUC by at least 0.05 while input drift stays low | **missed**: the pooled AUC rose {{check4_auc_rise}} (SE {{check4_auc_rise_mcse}}) |
-| 5 | calling raises the chance of an opportunity more than expected ARR | passed ({{check5_rel_opp}} against {{check5_rel_arr}}) |
+| 5 | calling raises the chance of an opportunity more than expected ARR | passed ({{check5_rel_opp}} against {{check5_rel_arr}}, relative increases) |
 
 Check 3 was replaced, after the miss, by an exploration check (10% exploration against none, 8th quarter), which
 also failed ({{check3r_diff}}, SE {{check3r_diff_mcse}}) and led to the diagnostic in section 6. Check 4 became
-calibration by sector, run on worlds of a new seed: {{check4r_did}} (SE {{check4r_did_mcse}}), passed. The revised
+calibration by sector, run on worlds of a new seed ({{gate_seed}}, {{gate_reps}} worlds): {{check4r_did}} (SE {{check4r_did_mcse}}), passed. The revised
 checks were chosen after the misses; nothing in the world was tuned.
 :::
 
@@ -322,8 +343,10 @@ checks were chosen after the misses; nothing in the world was tuned.
   recovers the truth in this world.
 * Learned uplift rules lose to the points rule here; a world with a stronger, more learnable effect could reverse that.
 * The monitoring study ran {{mon_reps}} worlds of {{mon_accounts}} accounts, where the per-sector test has little
-  power; M5 is reported as designed, not changed after its prediction failed, and its diagnostic ran after the
-  result on {{m5d_reps}} worlds.
+  power; M5 is reported as designed, not changed after its prediction failed. A diagnostic run after the result on
+  {{m5d_reps}} worlds showed it had no room to ring at this size; larger streams are not tested here.
+* The daily queue keeps no memory between runs: the simulator's 13-week cool-down after a call and 26-week lock of
+  a holdout account need a CRM field in a real deployment.
 * Bank Marketing has no random contact, so no uplift is estimated on it.
 * Kubernetes ran on kind inside CI, not on a cloud cluster; Kubeflow was compiled, not executed.
 :::

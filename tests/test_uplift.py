@@ -79,6 +79,8 @@ def _obs_vs_randomized(seed: int) -> tuple[float, float]:
 
 @pytest.mark.slow
 def test_observational_only_biased():
+    """A characterization, not a law: the four pilot worlds (seeds 101 to 104) were picked after an
+    eight-world study in which one seed reversed the comparison; the test pins it on these worlds."""
     res = np.array([_obs_vs_randomized(s) for s in (101, 102, 103, 104)])
     assert res[:, 1].mean() > res[:, 0].mean()
 

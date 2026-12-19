@@ -34,7 +34,8 @@
 ## Evaluation
 
 Numbers are in `results/scoring.json` (written by `python -m scripts.run_scoring`): AUC, lift at K and
-calibration of S0 (random), S1 (points rule), S2 and S3 (hazard model) on 2024 weeks, the naive against
+calibration of S0 (the marketing automation points rule in use), S1 (a points table fitted to data), S2
+and S3 (hazard model) on 2024 weeks, the naive against
 the censoring-aware label, account-level lift against the true opportunity probabilities, and segment
 results. The truth by intervention (`results/truth/`) gives the value of each routing rule.
 
@@ -47,10 +48,12 @@ Firm size and region are account attributes, not personal ones; no personal attr
 ## Monitoring
 
 Weekly label-free monitors against the references stored with the model: input profile (M1), score
-distribution (M2), account-score chunks with expected precision (M3) and data quality and volume (M4);
-label-based monitors once labels are final: precision at K with a confidence sequence (M5) and the
-opportunity rate against the expected one (M6). The study of which monitor sees which drift, and when, is
-in `results/monitoring.json`.
+distribution (M2), data quality and volume (M3) and account-score chunks with expected precision (M4).
+Label-based monitors: the miss rate of the top of the queue on the 30-day partial label, with a
+confidence sequence (M5), and AUC and observed over expected by sector on matured labels (M6). The weekly
+command (`leadflow.cli weekly-monitor`) runs M1 to M4; M5 and M6 run in the monitoring study, where each
+week's label windows are known. The study of which monitor sees which drift, and when, is in
+`results/monitoring.json`.
 
 ## Limitations
 

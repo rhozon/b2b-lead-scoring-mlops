@@ -20,8 +20,8 @@ Lead scoring · Account scoring · Rótulos censurados · Uplift · Holdout alea
 **Os dados de empresa deste caso são sintéticos.** As contagens de empresas por setor e porte (U.S. Census Bureau,
 Statistics of U.S. Businesses 2022), o calendário federal dos EUA e os esquemas do GA4, do Salesforce e do Marketo
 são reais, assim como os dados da UCI Bank Marketing na seção de base real. Nenhuma empresa publica seu CRM com
-abordagem de vendas aleatorizada, então o caso constrói um vendedor em que o efeito de cada ligação é conhecido e
-avalia cada método contra ele. Nenhum número abaixo descreve uma empresa real.
+abordagem de vendas aleatorizada, então o caso constrói uma empresa vendedora em que o efeito de cada ligação é
+conhecido e avalia cada método contra ele. Nenhum número abaixo descreve uma empresa real.
 :::
 
 ::: {.rh-section}
@@ -41,8 +41,8 @@ Uma empresa B2B de software tem um time de vendas que consegue ligar para {{k_fu
 - **Aprender esse efeito com ligações passadas é difícil.** As regras aprendidas com os dados não superaram a regra
   de pontos que o time já usava. O que permite medir é um holdout aleatório: um décimo da lista de cada semana fica
   sem ligação e mostra o que as ligações acrescentam.
-- **Um modelo que aprende só com as contas que escolheu ligar aprende mal,** e gastar um décimo das ligações ao
-  acaso não resolveu.
+- **Um modelo que aprende só com as contas que escolheu ligar aprende mal,** em parte porque as contas com que ele
+  se compara recebem ligação depois, e gastar um décimo das ligações ao acaso não resolveu.
 - **O modelo pode quebrar sem alarme.** Um congelamento de orçamento que derrubou vendas em dois setores, com leads
   iguais aos de antes, não foi visto por nenhum monitor em mais de {{det_d4_max}} de {{mon_reps}} rodadas simuladas.
 - **Retreinar por calendário ou por alarme não compensou** além do ruído da simulação.
@@ -67,8 +67,11 @@ Uma empresa B2B de software tem um time de vendas que consegue ligar para {{k_fu
 Cada conta-semana tem um encaixe oculto, uma intenção oculta e um tipo de resposta: o comprador certo compra de
 qualquer jeito, o persuadível compra se receber a ligação, a causa perdida nunca compra e o "cão adormecido" se
 afasta com a ligação. O time liga por uma regra de pontos mais o palpite do vendedor, que lê a intenção oculta,
-então as ligações passadas são confundidas. O gerador e seus estimandos foram congelados numa tag do git antes que
-qualquer estimador os tocasse, e o estado oculto nunca chega a um estimador, à API ou ao app.
+então as ligações passadas são confundidas. O gerador e seus estimandos foram congelados numa tag do git depois do
+portão piloto, que rodou antes no mesmo motor, e antes dos estudos completos. O estado oculto nunca chega a um
+estimador nem à API, e o app só mostra a verdade sob chaves marcadas como verdade. O pontuador de leads, os
+monitores e a API passam pelo pareamento lead-conta; os estudos por conta usam a chave de conta do simulador, um
+atalho que só pesa para os leads que o pareamento perde.
 :::
 
 ::: {.rh-section}
@@ -94,7 +97,8 @@ cada decisão de retreino; e um planejador de holdout.
 Os leads chegam ao CRM com um e-mail e um campo de empresa, não com a chave da conta. O pareamento por domínio de
 e-mail e nome da empresa recupera a chave verdadeira lead-conta com precisão {{match_precision}} e revocação
 {{match_recall}}; {{match_unmatched_share}} dos leads ficam sem par (domínios pessoais, empresas desconhecidas).
-Eles são mantidos e pontuados com variáveis do próprio lead, nunca descartados. O funil inteiro é SQL no dbt
+Eles são mantidos e pontuados com variáveis do próprio lead; a fila de contas e os monitores, que trabalham por
+conta, os deixam de fora. O funil inteiro é SQL no dbt
 (staging, marts, contratos e testes), e o mesmo SQL monta as variáveis para treino e para produção.
 :::
 
@@ -132,27 +136,33 @@ oportunidade em 90 dias:
 **Primeiro a verdade.** Com o efeito verdadeiro de cada conta conhecido, ligar para as {{k_full}} contas da semana
 com maior uplift verdadeiro, por oito trimestres, rende {{truth_oracle_uplift_arr}} de receita ganha em até 180
 dias, contra {{truth_oracle_propensity_arr}} pela propensão verdadeira (diferença {{truth_uplift_minus_propensity}},
-EP {{truth_uplift_minus_propensity_mcse}}, {{truth_reps}} mundos). A regra de pontos rende {{truth_legacy_arr}} e a
-ligação ao acaso {{truth_random_arr}}: a regra de pontos deixa {{truth_legacy_loss}} na mesa.
+EP {{truth_uplift_minus_propensity_mcse}}, {{truth_reps}} mundos), sempre contra não fazer ligação nenhuma. A regra
+legada (a fila de pontos, da qual os vendedores escolhem com o próprio julgamento) rende {{truth_legacy_arr}} e a
+ligação ao acaso {{truth_random_arr}}: a regra legada deixa {{truth_legacy_loss}} na mesa.
 
-**Depois, o que os dados ensinam** (mundos piloto, oito trimestres, {{uplift_reps}} mundos, receita incremental das
-contas que receberam ligação, toda regra com o mesmo holdout de 10% e exploração de 5%):
+**Depois, o que os dados ensinam** (mundos piloto, oito trimestres, {{uplift_reps}} mundos, toda regra com o mesmo
+holdout de 10% e exploração de 5%). Duas medidas verdadeiras: a soma do uplift verdadeiro das contas que cada regra
+ligou (o efeito de cada ligação por si) e a receita que a regra acrescentou contra não ligar, a medida acima, que
+também conta ligações que se sobrepõem no tempo:
 
-| Regra | Receita incremental verdadeira | Estimativa pelo holdout |
-|---|---|---|
-| pontos (legado) | {{rule_points_truth}} (EP {{rule_points_truth_mcse}}) | {{rule_points_holdout}} (EP {{rule_points_holdout_mcse}}) |
-| propensão (S2) | {{rule_propensity_truth}} (EP {{rule_propensity_truth_mcse}}) | {{rule_propensity_holdout}} (EP {{rule_propensity_holdout_mcse}}) |
-| uplift (T-learner) | {{rule_uplift_truth}} (EP {{rule_uplift_truth_mcse}}) | {{rule_uplift_holdout}} (EP {{rule_uplift_holdout_mcse}}) |
-| uplift ponderado por valor | {{rule_value_uplift_truth}} (EP {{rule_value_uplift_truth_mcse}}) | {{rule_value_uplift_holdout}} (EP {{rule_value_uplift_holdout_mcse}}) |
-| ao acaso | {{rule_random_truth}} (EP {{rule_random_truth_mcse}}) | {{rule_random_holdout}} (EP {{rule_random_holdout_mcse}}) |
+| Regra | Soma do uplift verdadeiro das contas ligadas | Receita realizada contra não ligar | Estimativa pelo holdout |
+|---|---|---|---|
+| pontos (só a nota, sem a escolha do vendedor) | {{rule_points_truth}} (EP {{rule_points_truth_mcse}}) | {{rule_points_realized}} (EP {{rule_points_realized_mcse}}) | {{rule_points_holdout}} (EP {{rule_points_holdout_mcse}}) |
+| propensão (S2) | {{rule_propensity_truth}} (EP {{rule_propensity_truth_mcse}}) | {{rule_propensity_realized}} (EP {{rule_propensity_realized_mcse}}) | {{rule_propensity_holdout}} (EP {{rule_propensity_holdout_mcse}}) |
+| uplift (T-learner) | {{rule_uplift_truth}} (EP {{rule_uplift_truth_mcse}}) | {{rule_uplift_realized}} (EP {{rule_uplift_realized_mcse}}) | {{rule_uplift_holdout}} (EP {{rule_uplift_holdout_mcse}}) |
+| uplift ponderado por valor | {{rule_value_uplift_truth}} (EP {{rule_value_uplift_truth_mcse}}) | {{rule_value_uplift_realized}} (EP {{rule_value_uplift_realized_mcse}}) | {{rule_value_uplift_holdout}} (EP {{rule_value_uplift_holdout_mcse}}) |
+| ao acaso | {{rule_random_truth}} (EP {{rule_random_truth_mcse}}) | {{rule_random_realized}} (EP {{rule_random_realized_mcse}}) | {{rule_random_holdout}} (EP {{rule_random_holdout_mcse}}) |
 
-As regras aprendidas não superam a regra de pontos. As listas aprendidas de propensão e de uplift têm
-{{overlap_learned}} em comum (as verdadeiras, {{overlap_true}}), então as duas regras ligam para contas diferentes;
-os modelos de uplift não são bons o bastante para transformar isso em mais receita. A ligação multiplica a chance
-de oportunidade por {{inflation_opp}}, mas a receita esperada só por {{inflation_arr}}, então otimizar por
-oportunidades criadas exageraria o valor das ligações. E {{spill_outside_called}} das contas deixadas fora da lista
-de uma semana recebem ligação numa semana seguinte, dentro da janela do desfecho: "sem ligação nesta semana" é um
-controle fraco.
+As regras aprendidas não superam a regra de pontos. Na receita realizada, pareada por mundo, uplift menos pontos dá
+{{real_uplift_minus_points}} (EP {{real_uplift_minus_points_mcse}}) e uplift ponderado por valor menos pontos
+{{real_value_uplift_minus_points}} (EP {{real_value_uplift_minus_points_mcse}}); na soma dos efeitos das ligações,
+o uplift ponderado por valor fica a menos de um EP da regra de pontos. As listas aprendidas de propensão e de
+uplift têm {{overlap_learned}} em comum (as verdadeiras, {{overlap_true}}), então as duas regras ligam para contas
+diferentes; os modelos de uplift não são bons o bastante para transformar isso em mais receita. A ligação aumenta a
+chance de oportunidade em {{inflation_opp}}, mas a receita esperada só em {{inflation_arr}} (aumentos relativos),
+então otimizar por oportunidades criadas exageraria o valor das ligações. E, sob a regra ao acaso que gerou os
+dados de treino, {{spill_outside_called}} das contas deixadas fora da lista de uma semana recebem ligação numa
+semana seguinte, dentro da janela do desfecho: "sem ligação nesta semana" é um controle fraco.
 
 A grade de distribuição do app, rodada à parte numa escala menor ({{rg_accounts}} contas, de {{rg_k_min}} a
 {{rg_k_max}} ligações por semana, exploração até {{rg_explore_max}}, {{rg_reps}} mundos), conta a mesma história: a
@@ -167,7 +177,7 @@ vezes o da verdade.
 | T-learner | {{qini_randomized_T}} | {{qini_observational_T}} |
 | X-learner | {{qini_randomized_X}} | {{qini_observational_X}} |
 | DR-learner | {{qini_randomized_DR}} | {{qini_observational_DR}} |
-| floresta causal | {{qini_randomized_causal_forest}} | {{qini_observational_causal_forest}} |
+| floresta causal (só os primeiros {{forest_reps}} mundos) | {{qini_randomized_causal_forest}} | {{qini_observational_causal_forest}} |
 
 **Uma checagem que falhou: paridade da floresta causal.** O grf do R e o econml do Python, ajustados nos mesmos dados
 aleatorizados, tinham de concordar acima de 0,9. Não concordaram: {{parity_arr180}} para receita e
@@ -185,7 +195,7 @@ ordenam as contas de modo diferente. O critério não mudou e a checagem fica re
 A regra de uplift retreina a cada trimestre com os desfechos das contas que ela mesma escolheu. A exploração, uma
 fração da capacidade usada em ligações ao acaso, é o remédio de manual:
 
-| Exploração | Receita incremental verdadeira, 8 trimestres | Custo contra nenhuma | Qini no 8º trimestre |
+| Exploração | Soma do uplift verdadeiro das contas ligadas, 8 trimestres | Custo contra nenhuma | Qini no 8º trimestre |
 |---|---|---|---|
 | 0% | {{loop_inc_arr_0}} | {{loop_explore_cost_0}} | {{loop_qini_last_0}} |
 | 5% | {{loop_inc_arr_5}} | {{loop_explore_cost_5}} | {{loop_qini_last_5}} |
@@ -213,8 +223,13 @@ por versão; a imagem o serve com FastAPI.
 | Airflow 2.10: `airflow dags test` em cada DAG | GitHub Actions |
 | Pipeline do Kubeflow | **compilado, não executado** (nenhum cluster Kubeflow o rodou) |
 | Imagem Docker no Kubernetes (kind) com {{ci_replicas}} réplicas e autoescala | GitHub Actions ([execução]({{ci_run}})): {{ci_requests}} requisições em {{ci_duration}} com concorrência {{ci_concurrency}}, {{ci_errors}} erros, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
-| Portão de promoção num pull request | GitHub Actions: no pull request de teste o portão rejeitou o desafiante e falhou sua checagem |
+| Portão de promoção num pull request | GitHub Actions ([execução](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50429570716)): num pull request de teste o portão rejeitou o desafiante e falhou sua checagem |
 | Treino, registro, publicação | notebook |
+
+A fila diária sorteia seu holdout e sua exploração como o simulador e marca o braço de cada linha (ligar, holdout,
+explorar). O comando semanal roda os monitores sem rótulo, do M1 ao M4, e pede retreino num alarme do M4, seguindo
+a melhor política de retreino na média, da seção 8; o M5 e o M6 precisam das janelas de rótulo e rodam no estudo de
+monitoramento.
 
 O mesmo desafiante passou no portão no mundo completo do notebook e falhou no mundo piloto do CI: um portão que
 compara dois bons modelos num só mundo oscila mais que a distância entre eles. Ele precisa de uma margem, ou de
@@ -243,11 +258,16 @@ Fração de mundos em que cada monitor detectou cada deriva (atraso mediano em d
 | Deriva | Tipo | M1 | M2 | M3 | M4 | M5 | M6 |
 |---|---|---|---|---|---|---|---|
 | D1 consentimento, março de 2024 | inofensiva | {{cell_d1_m1}} | {{cell_d1_m2}} | {{cell_d1_m3}} | {{cell_d1_m4}} | {{cell_d1_m5}} | {{cell_d1_m6}} |
-| D2 mídia social paga, julho de 2024 | nociva | {{cell_d2_m1}} | {{cell_d2_m2}} | {{cell_d2_m3}} | {{cell_d2_m4}} | {{cell_d2_m5}} | {{cell_d2_m6}} |
+| D2 mídia social paga, julho de 2024 (†) | nociva | {{cell_d2_m1}} | {{cell_d2_m2}} | {{cell_d2_m3}} | {{cell_d2_m4}} | {{cell_d2_m5}} | {{cell_d2_m6}} |
 | D3 cargo opcional, outubro de 2024 | inofensiva | {{cell_d3_m1}} | {{cell_d3_m2}} | {{cell_d3_m3}} | {{cell_d3_m4}} | {{cell_d3_m5}} | {{cell_d3_m6}} |
 | D4 congelamento de orçamento, fevereiro de 2025 | nociva | {{cell_d4_m1}} | {{cell_d4_m2}} | {{cell_d4_m3}} | {{cell_d4_m4}} | {{cell_d4_m5}} | {{cell_d4_m6}} |
 | D5 preço, junho de 2025 | nociva | {{cell_d5_m1}} | {{cell_d5_m2}} | {{cell_d5_m3}} | {{cell_d5_m4}} | {{cell_d5_m5}} | {{cell_d5_m6}} |
 | Alarmes falsos por ano | | {{fa_m1}} | {{fa_m2}} | {{fa_m3}} | {{fa_m4}} | {{fa_m5}} | {{fa_m6}} |
+
+† O gêmeo da D2 não é uma cópia exata antes do início: desligar a origem de mídia social paga também muda quais
+leads saem duplicados ao longo de todo o histórico, então o mundo da D2 treina seu próprio modelo com dados um
+pouco diferentes. O M1 e o M3 leem a nova origem diretamente; as células marcadas do M2, do M4 e do M6 podem contar
+alarmes sem relação com ela.
 
 **A previsão, escrita antes da rodada:** "M1 toca na mudança de rastreamento (D1, inofensiva) e não no congelamento
 de orçamento (D4, nocivo); M5 pega o congelamento algumas semanas depois." A primeira metade se confirmou:
@@ -258,23 +278,26 @@ poucos e tardios.
 
 **Por que o M5 ficou calado**, por um diagnóstico rodado depois do resultado e declarado antes de rodar (os
 primeiros {{m5d_reps}} mundos, o mundo do congelamento contra seu gêmeo sem o congelamento, monitores sem mudança).
-Primeiro, o rótulo: entre as contas que entraram no topo da fila nos setores congelados depois do início, o rótulo
-de oportunidade em 30 dias foi o mesmo com e sem o congelamento em todos os {{m5d_pairs}} pares (taxa de
-{{m5d_rate_hit}} nos dois). Uma oportunidade abre sozinha, a uma taxa que o congelamento corta, ou quando uma
-ligação de vendas é atendida, o que o congelamento não toca; as contas do topo da fila recebem ligação, então o
-congelamento mora quase todo na taxa de ganho, que um rótulo de "oportunidade criada" não enxerga. Segundo, o M5
-nunca acompanhou nenhum dos dois setores sozinho (menos de {{m5d_min_n}} entradas em todos os mundos). Terceiro,
-diluição: {{m5d_after}} entradas depois do início contra {{m5d_before}} antes, por mundo. No fluxo agregado a taxa de
-erro ficou {{m5d_seen}} acima da fonte, {{m5d_seen_twin}} no gêmeo, contra {{m5d_needed}} necessários. A previsão pediu ao M5
-uma deriva que seu rótulo não mostra; ela continua falha, e o M5 continua como foi desenhado. O congelamento aparece
-quando se sabe onde olhar: o portão piloto o achou na calibração por setor ({{check4r_did}}, EP {{check4r_did_mcse}},
-em mundos maiores), a medida que o M6 observa, mas o M6 o viu em {{det_d4_m6}} dos mundos aqui.
+No tamanho destes mundos o M5 não tinha espaço para tocar. Uma taxa de erro não passa de 1, e a taxa de erro do
+topo da fila na fonte foi de {{m5d_src_lo}} a {{m5d_src_hi}}, então um fluxo só podia subir de {{m5d_head_lo}} a
+{{m5d_head_hi}} acima dela, enquanto tocar pedia {{m5d_needed}} em média no fluxo agregado. Em todo fluxo que o M5
+acompanhava no fim de 2025 ({{m5d_short}} de {{m5d_groups}}, agregados e por setor) o excesso necessário foi maior
+que o espaço que sobrava; em {{m5d_src_alone}} dos {{m5d_reps}} fluxos agregados o próprio intervalo da fonte,
+fixado na implantação, já era. Os outros mundos de deriva têm a mesma fonte e fluxos do mesmo tamanho, o que
+combina com o M5 nunca tocar em deriva nenhuma e não dar alarme falso. Os setores congelados nunca foram
+acompanhados sozinhos (menos de {{m5d_min_n}} entradas em todos os mundos). Se o congelamento mexeu no rótulo de 30
+dias, o diagnóstico não sabe dizer: seus {{m5d_pairs}} pares tinham {{m5d_pos}} rótulos positivos, poucos demais
+para concluir. A previsão continua falha e o M5 continua como foi desenhado; uma checagem de poder em mundos sem
+deriva, antes do estudo, teria mostrado que ele não podia tocar neste tamanho. O congelamento aparece quando se
+sabe onde olhar: o portão piloto o achou na calibração por setor ({{check4r_did}}, EP {{check4r_did_mcse}}, em
+mundos maiores), a medida que o M6 observa, mas o M6 o viu em {{det_d4_m6}} dos mundos aqui.
 
 Os monitores sem rótulo tocam em mudanças que não prejudicam o modelo: o M3 pegou as duas derivas inofensivas
 ({{det_d1_m3}} e {{det_d3_m3}}). Na deriva nociva que chega às entradas, a nova origem de mídia social paga, o M3
 tocou após mediana de {{delay_d2_m3}} dias e o M1 após {{delay_d2_m1}}.
 
-**Retreino**, avaliado pelo uplift verdadeiro de receita das contas que o modelo de cada política poria na fila:
+**Retreino**, avaliado pela soma do uplift verdadeiro de receita das contas que o modelo de cada política poria na
+fila:
 
 | Política | Quando retreina | Retreinos | Contra nunca retreinar |
 |---|---|---|---|
@@ -284,7 +307,8 @@ tocou após mediana de {{delay_d2_m3}} dias e o M1 após {{delay_d2_m1}}.
 | R3 | num alarme do M4 ou do M5 | {{pol_R3_retrains}} | {{pol_R3_minus_r0}} (EP {{pol_R3_minus_r0_mcse}}) |
 | R4 | desafiante na sombra, promovido quando vence o campeão nos rótulos maduros | {{pol_R4_retrains}} | nunca promovido, igual ao R0 |
 
-Nenhuma política supera nunca retreinar além do ruído de Monte Carlo.
+Nenhuma política supera nunca retreinar além do ruído de Monte Carlo. O DAG de retreino segue a melhor na média, a
+R3, sem calendário.
 :::
 
 ::: {.rh-section}
@@ -307,8 +331,8 @@ estimado aqui.
 ::: {.rh-section}
 ## O portão piloto, como foi escrito, e o que errou
 
-Antes das rodadas completas, cinco previsões foram escritas com critério de aprovação e rodadas em mundos piloto.
-Duas erraram.
+Antes das rodadas completas, cinco previsões foram escritas com critério de aprovação e rodadas em mundos piloto
+(semente {{gate_first_seed}}, {{gate_first_reps}} mundos). Duas erraram.
 
 | Checagem | Previsão | Resultado |
 |---|---|---|
@@ -316,24 +340,27 @@ Duas erraram.
 | 2 | o top K verdadeiro por propensão e por uplift se sobrepõe em menos de 50% | passou ({{check2_overlap}}) |
 | 3 | o Qini da regra de uplift cai do 1º ao 4º trimestre de 2024 conforme o ciclo se alimenta | **errou**: 4º menos 1º foi {{check3_q4_minus_q1}} (EP {{check3_q4_minus_q1_mcse}}); começou abaixo do acaso ({{check3_qini_q1}}) |
 | 4 | o congelamento de fevereiro de 2025 baixa o AUC agregado em pelo menos 0,05 com pouca deriva nas entradas | **errou**: o AUC agregado subiu {{check4_auc_rise}} (EP {{check4_auc_rise_mcse}}) |
-| 5 | a ligação aumenta a chance de oportunidade mais que a receita esperada | passou ({{check5_rel_opp}} contra {{check5_rel_arr}}) |
+| 5 | a ligação aumenta a chance de oportunidade mais que a receita esperada | passou ({{check5_rel_opp}} contra {{check5_rel_arr}}, aumentos relativos) |
 
 A checagem 3 foi trocada, depois do erro, por uma checagem de exploração (10% contra nenhuma, 8º trimestre), que
 também falhou ({{check3r_diff}}, EP {{check3r_diff_mcse}}) e levou ao diagnóstico da seção 6. A checagem 4 virou
-calibração por setor, rodada em mundos de uma semente nova: {{check4r_did}} (EP {{check4r_did_mcse}}), passou. As
+calibração por setor, rodada em mundos de uma semente nova ({{gate_seed}}, {{gate_reps}} mundos): {{check4r_did}} (EP {{check4r_did_mcse}}), passou. As
 checagens revistas foram escolhidas depois dos erros; nada no mundo foi ajustado.
 :::
 
 ::: {.rh-section}
 ## 10. Limites
 
-* O mundo é um vendedor B2B SaaS plausível e cada taxa é uma hipótese. As afirmações são sobre qual método recupera
+* O mundo é uma empresa B2B SaaS plausível e cada taxa é uma hipótese. As afirmações são sobre qual método recupera
   a verdade neste mundo.
 * As regras de uplift aprendidas perdem para a regra de pontos aqui; um mundo com efeito mais forte e mais fácil de
   aprender poderia inverter isso.
 * O estudo de monitoramento rodou {{mon_reps}} mundos de {{mon_accounts}} contas, onde o teste por setor tem pouco
-  poder; o M5 aparece como foi desenhado, sem mudança depois que sua previsão falhou, e seu diagnóstico rodou
-  depois do resultado em {{m5d_reps}} mundos.
+  poder; o M5 aparece como foi desenhado, sem mudança depois que sua previsão falhou. Um diagnóstico rodado depois
+  do resultado em {{m5d_reps}} mundos mostrou que ele não tinha espaço para tocar neste tamanho; fluxos maiores não
+  foram testados aqui.
+* A fila diária não guarda memória entre rodadas: o intervalo de 13 semanas depois de uma ligação e a trava de 26
+  semanas de uma conta do holdout, que o simulador aplica, pedem um campo no CRM numa implantação real.
 * A Bank Marketing não tem contato ao acaso, então nenhum uplift é estimado nela.
 * O Kubernetes rodou no kind dentro do CI, não num cluster de nuvem; o Kubeflow foi compilado, não executado.
 :::

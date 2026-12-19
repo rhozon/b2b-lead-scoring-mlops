@@ -16,9 +16,13 @@ happened.
   production period, with five dated drifts (consent loss, a paid social program, optional job title, a
   budget freeze in finance and retail, a rise in deal value).
 - **Hidden state** (account fit, intent, response type, potential outcomes, true probabilities, consent
-  flags, the true lead-to-account key) never reaches an estimator: `Run.observed()` drops it, and only
-  evaluation code reads it.
-- **Freeze:** the generator and its estimands are frozen under the git tag `world-v1`.
+  flags) never reaches an estimator: `Run.observed()` drops it, and only evaluation code reads it.
+- **Account key:** the lead scorer, the monitors and the API see leads as the CRM does, with an e-mail and
+  a company field, and match them to accounts (`results/matching.json`). The account-level studies (pilot
+  gate, uplift, loop, routing grid) take the simulator's lead-to-account key and job roles instead of the
+  matched ones, a shortcut that matters only for the few leads matching misses.
+- **Freeze:** the generator and its estimands are frozen under the git tag `world-v1`, after the pilot
+  gate (which ran on the same engine) and before the full studies.
 - **Generated files** (worlds, warehouse, Monte Carlo outputs) live outside the repository under
   `LEADS_DATA`; only small derived files are committed (`results/`, `public/`).
 

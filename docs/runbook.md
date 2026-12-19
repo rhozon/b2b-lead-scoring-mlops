@@ -8,7 +8,7 @@ Operating the lead scorer. Commands assume the project environment (`uv sync`) a
 |---|---|---|---|
 | Daily scoring and CRM write-back | 06:00 every day | `daily_scoring` DAG, or the `daily-scoring` CronJob | `scores_<day>.parquet`, `queue_<day>.csv` |
 | Weekly monitors | Mondays 07:00 | `weekly_monitoring` DAG | `monitor_<day>.json` |
-| Retrain and promotion gate | first day of each quarter, and when a monitor alarms | `retrain` DAG | `promotion_<day>.json` |
+| Retrain and promotion gate | when the weekly report asks for it (an M4 alarm); no calendar by default (`LEADS_RETRAIN_SCHEDULE` sets one) | `retrain` DAG | `promotion_<day>.json` |
 
 The same steps by hand:
 
@@ -21,15 +21,23 @@ python -m leadflow.cli retrain --date 2024-07-01
 ## When a monitor alarms
 
 1. Read `monitor_<day>.json`: which monitor, which feature or segment, the statistic and its threshold.
-2. **Data quality or volume (M4), input profile (M1):** check the upstream exports first (a missing web
+   The weekly command runs M1 to M4; M5 and M6 need label windows and run in the monitoring study.
+2. **Data quality or volume (M3), input profile (M1):** check the upstream exports first (a missing web
    export, a changed form field, a new lead source). A pipeline fault is fixed upstream, not by retraining.
-3. **Scores (M2, M3) without an input cause:** compare the week's queue with the previous weeks by
-   segment. A real change in who engages is a reason to retrain; a single odd week is not.
-4. **Labels (M5, M6), a quarter later:** a fall in precision at K or in the opportunity rate against the
-   expected one, with stable inputs, is the signature of a change in conversion (a budget freeze). Only
-   label-based monitors can see it; retraining on recent labels is the response.
-5. The weekly DAG triggers `retrain` on any alarm. The retrain only proposes: nothing changes in
-   production until a pull request changes the pin.
+3. **Score distribution (M2) or expected precision (M4) without an input cause:** compare the week's queue
+   with the previous weeks by segment. A real change in who engages is a reason to retrain; a single odd
+   week is not.
+4. **Partial labels (M5) and matured labels (M6), a quarter later:** a rise in the miss rate of the top of
+   the queue or a fall in observed over expected, with stable inputs, is the signature of a change in
+   conversion (a budget freeze). In the monitoring study neither saw the February 2025 freeze in most
+   worlds: at that sample size M5 had no room to ring, and M6 needs months of matured labels.
+5. The weekly report asks for a retrain on an M4 alarm (`leadflow.tasks.RETRAIN_ON`, the label-free half
+   of the study's best policy on average, which was within noise of never retraining), and the weekly
+   DAG then triggers `retrain`. The retrain only proposes: nothing changes in production until a pull
+   request changes the pin.
+6. The daily queue marks each row's arm: `call`, `holdout` (do not call) or `explore`. The queue keeps no
+   memory between runs, so the simulator's 13-week cool-down after a call and 26-week lock of a holdout
+   account need a CRM field in a real deployment.
 
 ## Promoting a model
 

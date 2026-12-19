@@ -28,6 +28,7 @@ Searches run on 17 December 2026.
   - Kivimäki et al. (2025): average confidence is an unbiased and consistent estimator of accuracy under general assumptions (a calibrated model); compared with other estimators under covariate shift on synthetic data, with case-dependent results. Abstract read.
   - Podkopaev and Ramdas (2022): sequential test that raises an alarm when the risk on the target exceeds the source risk plus a tolerance, with time-uniform confidence sequences; it works with labels revealed in delayed batches and is built to ignore benign shifts. Full text read.
   - Rabanser, Günnemann and Lipton (2019): input-shift detectors flag shifts regardless of harm.
+  - Methods used by the monitors: Howard et al. (2021), the time-uniform confidence sequence behind M5; Benjamini and Hochberg (1995), across M1's features; Hanley and McNeil (1982), the standard error of an AUC in M6.
 - **Feedback and delay.** Lakkaraju et al. (2017), selective labels; Perdomo et al. (2020), performative prediction; Chapelle (2014), delayed feedback in conversion modeling.
 - **Experiments and production.** Deng et al. (2013), CUPED; Johari et al. (2022), always-valid inference; Breck et al. (2017), ML test score; Kreuzberger, Kühl and Hirschl (2023), MLOps architecture; Morris, White and Crowther (2019), ADEMP simulation design; Moro, Cortez and Rita (2014), Bank Marketing.
 
@@ -41,15 +42,18 @@ Searches run on 17 December 2026.
 
 No work found in this search evaluates the whole chain against a known truth and in incremental pipeline: lead and account scoring, routing under a weekly capacity, a randomized holdout, retraining on data the rule itself produced, and monitoring with delayed labels. Guduguntla et al. (2026) is the closest, on uplift targeting for B2B sales with a production A/B test, without the loop or the monitoring. The gap is one of integration and evaluation, not of a new method, and is stated as "not found in this search".
 
-## Verified references (DOI checked on Crossref or DataCite, 17/12/2026)
+## Verified references (DOI checked on Crossref or DataCite, 17/12/2026; the three monitor methods on 19/12/2026)
 
 - Athey, S., Tibshirani, J. and Wager, S. (2019). Generalized random forests. Annals of Statistics, 47(2). doi:10.1214/18-AOS1709
+- Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B, 57(1). doi:10.1111/j.2517-6161.1995.tb02031.x
 - Breck, E., Cai, S., Nielsen, E., Salib, M. and Sculley, D. (2017). The ML test score: a rubric for ML production readiness and technical debt reduction. IEEE Big Data. doi:10.1109/BigData.2017.8258038
 - Chapelle, O. (2014). Modeling delayed feedback in display advertising. KDD. doi:10.1145/2623330.2623634
 - Deng, A., Xu, Y., Kohavi, R. and Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. WSDM. doi:10.1145/2433396.2433413
 - Devriendt, F., Moldovan, D. and Verbeke, W. (2018). A literature survey and experimental evaluation of the state-of-the-art in uplift modeling. Big Data, 6(1). doi:10.1089/big.2017.0104
 - González-Flores, L., Rubiano-Moreno, J. and Sosa-Gómez, G. (2025). The relevance of lead prioritization: a B2B lead scoring model based on machine learning. Frontiers in Artificial Intelligence, 8. doi:10.3389/frai.2025.1554325
 - Guduguntla, V., Das, D. and Soni, K. (2026). VALOR: value-aware revenue uplift modeling with treatment-gated representation for B2B sales. Lecture Notes in Computer Science. doi:10.1007/978-3-032-37685-5_15
+- Hanley, J. A. and McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology, 143(1). doi:10.1148/radiology.143.1.7063747
+- Howard, S. R., Ramdas, A., McAuliffe, J. and Sekhon, J. (2021). Time-uniform, nonparametric, nonasymptotic confidence sequences. Annals of Statistics, 49(2). doi:10.1214/20-AOS1991
 - Johari, R., Koomen, P., Pekelis, L. and Walsh, D. (2022). Always valid inference: continuous monitoring of A/B tests. Operations Research, 70(3). doi:10.1287/opre.2021.2135
 - Kennedy, E. H. (2023). Towards optimal doubly robust estimation of heterogeneous causal effects. Electronic Journal of Statistics, 17(2). doi:10.1214/23-EJS2157
 - Kivimäki, J., Nurminen, J. K., Białek, J. and Kuberski, W. (2025). Confidence-based estimators for predictive performance in model monitoring. Journal of Artificial Intelligence Research, 82. doi:10.1613/jair.1.16709

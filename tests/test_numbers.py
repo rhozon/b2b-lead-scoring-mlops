@@ -27,11 +27,12 @@ def test_detection_cell_reads_share_and_median_delay():
     assert detection_cell(0.0, None, "en") == "0%"
 
 
-def test_readme_template_has_a_number_for_every_key():
+@pytest.mark.parametrize("name", ["README.md", "memo.md"])
+def test_templates_have_a_number_for_every_key(name):
     import re
 
     from scripts.numbers import ROOT, collect
 
-    text = (ROOT / "templates" / "README.md").read_text(encoding="utf-8")
+    text = (ROOT / "templates" / name).read_text(encoding="utf-8")
     items = collect().items
     assert sorted({k for k in re.findall(r"\{\{(\w+)\}\}", text) if k not in items}) == []

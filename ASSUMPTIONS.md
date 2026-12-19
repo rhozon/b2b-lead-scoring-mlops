@@ -21,3 +21,24 @@ No public source gives funnel rates of a B2B SaaS vendor with randomized sales o
 | Response types among eligible account-weeks | sure things, persuadables, lost causes, sleeping dogs; shares pinned in the config | assumption |
 
 The exact values, and the check that each share falls in its range, are in `configs/world.yaml` and `tests/test_world_pilot.py`.
+
+## Drifts and monitoring
+
+The five drifts are assumptions too, on fixed dates (the README describes them after the results):
+
+| Drift | Start | Size | Source |
+|---|---|---|---|
+| D1 consent: web sessions not exported | 2024-03-01 | 30% of sessions | assumption |
+| D2 paid social: a new low-intent lead source | 2024-07-01 | its own form rate, set in the config | assumption |
+| D3 job title optional | 2024-10-01 | 25% of new leads without a title | assumption |
+| D4 budget freeze in NAICS 52 and 44-45 | 2025-02-01 | opportunity hazard times 0.25, win chance times 0.3; inputs unchanged | assumption |
+| D5 price rise | 2025-06-01 | deal value times 1.15 | assumption |
+
+| Monitoring choice | Value | Source |
+|---|---|---|
+| Partial label for M5 | opportunity created within 30 days (the simulated CRM records calls, not meetings) | design choice |
+| Scale of the monitoring study | `mc`, 2,000 accounts | design choice |
+| False alarm level | 3-sigma limits on each weekly look (0.0027); M5 at 0.05 over all looks | design choice |
+| Reference window | the 52 weeks before deployment | design choice |
+
+Every monitor setting is recorded in `results/monitoring.json`.

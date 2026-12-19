@@ -1,7 +1,8 @@
 """Headline numbers for the README and the pages, read from results/ and never typed by hand.
 
     python -m scripts.numbers                      # writes results/numbers.json
-    python -m scripts.numbers --fill docs/templates/README.in.md README.md --lang en
+    python -m scripts.numbers --fill templates/README.md README.md --lang en
+    python -m scripts.numbers --fill templates/memo.md docs/memo.md --lang en
 
 Each number has a value and its EN and PT text. `--fill` replaces every {{key}} in a template with the
 text in the chosen language and stops with an error if a key is unknown, so a page never ships a

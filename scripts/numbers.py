@@ -126,6 +126,32 @@ def collect() -> Numbers:
         n.add("check4_auc_rise", -c4o["auc_drop"]["mean"], plain(3))
         n.add("check4_auc_rise_mcse", c4o["auc_drop"]["mcse"], plain(3))
         n.add("check4_psi", c4o["psi_max"]["mean"], plain(3))
+    sc = _read("scoring.json")
+    if sc:
+        for model in ("S0", "S1", "S2_naive", "S2", "S3"):
+            mm = sc["models"][model]
+            key = model.lower()
+            n.add(f"{key}_auc_truth", mm["auc_vs_truth"], plain(3))
+            n.add(f"{key}_lift_truth", mm["lift_at_k_truth"], plain(2))
+            if "calibration_slope_observed" in mm:
+                n.add(f"{key}_slope_obs", mm["calibration_slope_observed"], plain(2))
+                n.add(f"{key}_mean_pred", mm["mean_pred"], pct)
+        n.add("observed_rate_matured", sc["naive_vs_censored"]["observed_rate_matured"], pct)
+        n.add("naive_rate_at_cut", sc["naive_vs_censored"]["naive_label_rate_at_cut"], pct)
+        n.add("account_lift_truth", sc["account_score"]["lift_at_k_truth"], plain(2))
+        n.add("account_auc_truth", sc["account_score"]["auc_vs_truth"], plain(3))
+        n.add("value_spearman", sc["value_model"]["test_spearman_vs_true_arr"], plain(3))
+        n.add("value_auc", sc["value_model"]["test_auc_vs_true_arr"], plain(3))
+        n.add("value_size_elasticity", sc["value_model"]["size_elasticity"], plain(2))
+        n.add("train_rows_scoring", sc["meta"]["train_rows_complete"], plain(0))
+    gp = _read("grf_parity.json")
+    gd = _read("grf_parity_econml2000.json")
+    if gp and gd:
+        for outcome in ("arr180", "opp90"):
+            n.add(f"parity_{outcome}", gp[outcome]["pearson"], plain(2))
+            n.add(f"parity2000_{outcome}", gd[outcome]["pearson"], plain(2))
+            n.add(f"econml_self_{outcome}", gd["econml_self_agreement"][outcome]["pearson"], plain(2))
+        n.add("parity_controls", gp["n_train"] - gp["n_train_called"], plain(0))
     lp = _read("loop.json")
     if lp:
         r = lp["check_3_revised"]

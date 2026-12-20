@@ -10,7 +10,7 @@
     "deployed": "2024-01-01"
   },
   "image": "lead-scorer:ci",
-  "image_id": "sha256:2e04cb7cf2668fe4b548adcdfdbc7759d849774ebca405dca75db62e0b2d5641",
+  "image_id": "sha256:1347e278057406921dbfce1b71ba8c982fe185d370e5a698813a38f4e4c444af",
   "smoke": {
     "scored": 20,
     "model_version": "1",
@@ -23,44 +23,44 @@
     "duration": "30s",
     "concurrency": 8,
     "route": "POST /score through kubectl port-forward",
-    "requests_per_sec": 31.6117,
-    "mean_ms": 252.9,
-    "p10_ms": 179.4,
-    "p25_ms": 209.9,
-    "p50_ms": 249.8,
-    "p75_ms": 290.5,
-    "p90_ms": 330.6,
-    "p95_ms": 361.2,
-    "p99_ms": 437.4,
+    "requests_per_sec": 60.3277,
+    "mean_ms": 132.6,
+    "p10_ms": 97.5,
+    "p25_ms": 115.0,
+    "p50_ms": 130.2,
+    "p75_ms": 147.8,
+    "p90_ms": 171.8,
+    "p95_ms": 186.1,
+    "p99_ms": 224.9,
     "status_codes": {
-      "200": 954
+      "200": 1812
     },
-    "requests": 954,
+    "requests": 1812,
     "errors": 0
   },
-  "commit": "e7de75e427ddf4cd9817e7a1af814bfdcd79bdbd",
-  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50428135511",
+  "commit": "5d39c46602431c3a646005a5154e1b452e106d66",
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50620595636",
   "cluster": {
     "kind": true,
     "replicas_ready": 2,
     "hpa_status": {
       "conditions": [
         {
-          "lastTransitionTime": "2026-12-19T02:02:12Z",
-          "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
-          "reason": "ScaleDownStabilized",
+          "lastTransitionTime": "2026-12-20T11:45:33Z",
+          "message": "recommended size matches current size",
+          "reason": "ReadyForNewScale",
           "status": "True",
           "type": "AbleToScale"
         },
         {
-          "lastTransitionTime": "2026-12-19T02:02:42Z",
+          "lastTransitionTime": "2026-12-20T11:46:03Z",
           "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
           "reason": "ValidMetricFound",
           "status": "True",
           "type": "ScalingActive"
         },
         {
-          "lastTransitionTime": "2026-12-19T02:02:42Z",
+          "lastTransitionTime": "2026-12-20T11:46:03Z",
           "message": "the desired count is within the acceptable range",
           "reason": "DesiredWithinRange",
           "status": "False",
@@ -71,8 +71,8 @@
         {
           "resource": {
             "current": {
-              "averageUtilization": 1,
-              "averageValue": "2m"
+              "averageUtilization": 61,
+              "averageValue": "154m"
             },
             "name": "cpu"
           },

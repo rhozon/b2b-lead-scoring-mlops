@@ -47,7 +47,10 @@ python -m leadflow.cli retrain --date 2024-07-01
    publish it: `gh release create model-v<N> dist/lead_scorer-v<N>.zip`.
 3. Open a pull request that changes `deploy/champion.yaml` (version, data hash, asset URL). The `promote`
    workflow scores the current and the proposed model on a fresh pilot world, comments the gate's report
-   and fails the check when the gate fails.
+   and fails the check when the gate fails. To gate a model without a pull request, run `promote` by hand
+   (`gh workflow run promote.yml -f model_version=<N> -f data_hash=<hash> -f asset_url=<url>`): it scores
+   the same way against the champion pinned on the dispatched branch and writes the report to the job
+   summary.
 4. Merging the pull request runs `deploy`: registry rebuilt from the pin, image built with the model,
    rollout on the cluster, smoke test and load test (`deploy_report.json`).
 

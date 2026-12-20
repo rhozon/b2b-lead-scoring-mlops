@@ -1,4 +1,5 @@
-"""Promotion gate for a pull request that changes deploy/champion.yaml.
+"""Promotion gate for a proposed champion: a pull request that changes deploy/champion.yaml, or a
+manual run of the promote workflow that gives the proposed pin as inputs.
 
     python -m scripts.ci_promotion --base base_pin.yaml --pin deploy/champion.yaml --out promotion
 
@@ -7,7 +8,8 @@ against its pin's data hash, and scores both on a fresh pilot world from the sam
 2032, used nowhere else, so neither model has seen its accounts). The gate (configs/promotion.yaml)
 runs on the weeks after the proposed model's last training snapshot whose 90-day labels are final by
 its deployment date, as `leadflow.cli retrain` does on the training world. Writes <out>.md (the pull
-request comment) and <out>.json, and exits 1 when the gate fails or a hash does not match.
+request comment, or the job summary of a manual run) and <out>.json, and exits 1 when the gate fails or
+a hash does not match.
 """
 from __future__ import annotations
 
@@ -74,8 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     from leadflow.scorer import load_scorer
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", type=Path, required=True, help="the base branch's deploy/champion.yaml")
-    ap.add_argument("--pin", type=Path, required=True, help="the pull request's deploy/champion.yaml")
+    ap.add_argument("--base", type=Path, required=True, help="the current champion's pin (the base branch's deploy/champion.yaml)")
+    ap.add_argument("--pin", type=Path, required=True, help="the proposed pin (the pull request's deploy/champion.yaml or a manual run's inputs)")
     ap.add_argument("--out", type=Path, default=Path("promotion"))
     args = ap.parse_args(argv)
 

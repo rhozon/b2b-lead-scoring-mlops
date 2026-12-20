@@ -127,3 +127,24 @@ def test_retrain_triggers_follow_the_monitoring_study():
     weekly = (ROOT / "orchestration" / "airflow" / "dags" / "weekly_monitoring.py").read_text(encoding="utf-8")
     retrain = (ROOT / "orchestration" / "airflow" / "dags" / "retrain.py").read_text(encoding="utf-8")
     assert '.get("retrain")' in weekly and '"0 8 1 1,4,7,10 *"' not in retrain
+
+
+def test_promotion_gate_runs_by_hand_without_a_pull_request():
+    """The gate also runs from workflow_dispatch: the proposed pin comes from the run's inputs (passed
+    through env, never interpolated into the script), the base is the dispatched ref's pin, and the
+    verdict goes to the job summary; only a pull request gets a comment."""
+    import yaml
+
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "promote.yml").read_text(encoding="utf-8"))
+    on = wf.get("on", wf.get(True))
+    assert "pull_request" in on
+    inputs = on["workflow_dispatch"]["inputs"]
+    assert {"model_version", "data_hash", "asset_url"} <= set(inputs)
+    assert all(inputs[k].get("required") for k in ("model_version", "data_hash", "asset_url"))
+    steps = {s.get("name"): s for s in wf["jobs"]["gate"]["steps"]}
+    pin = steps["Proposed pin from the run's inputs"]
+    assert pin["if"] == "github.event_name == 'workflow_dispatch'"
+    assert "${{" not in pin["run"] and set(pin["env"]) == {"MODEL_VERSION", "DATA_HASH", "ASSET_URL"}
+    assert "proposed_pin.yaml" in steps["Promotion gate"]["run"]
+    assert "github.event_name == 'pull_request'" in steps["Comment on the pull request"]["if"]
+    assert "GITHUB_STEP_SUMMARY" in steps["Verdict in the job summary"]["run"]

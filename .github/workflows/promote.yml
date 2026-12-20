@@ -2,11 +2,23 @@ name: promote
 
 # A pull request that changes deploy/champion.yaml proposes a new champion. The gate scores the
 # current and the proposed model on a fresh pilot world and posts its report on the pull request;
-# the check fails when the gate does.
+# the check fails when the gate does. A manual run (workflow_dispatch) gates a pin given as inputs
+# against the dispatched ref's champion and writes the report to the job summary.
 on:
   pull_request:
     paths:
       - deploy/champion.yaml
+  workflow_dispatch:
+    inputs:
+      model_version:
+        description: "Proposed model version (the N of release model-vN)"
+        required: true
+      data_hash:
+        description: "Data hash the proposed model must carry"
+        required: true
+      asset_url:
+        description: "URL of the proposed model's release asset"
+        required: true
 
 permissions:
   contents: read
@@ -28,22 +40,43 @@ jobs:
           enable-cache: true
       - name: Install (locked)
         run: uv sync --locked --python 3.12
+      - name: Proposed pin from the run's inputs
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MODEL_VERSION: ${{ inputs.model_version }}
+          DATA_HASH: ${{ inputs.data_hash }}
+          ASSET_URL: ${{ inputs.asset_url }}
+        run: |
+          printf 'model_version: %s\ndata_hash: %s\nasset_url: %s\n' "$MODEL_VERSION" "$DATA_HASH" "$ASSET_URL" > proposed_pin.yaml
+          cat proposed_pin.yaml
       - name: Promotion gate
         id: gate
         continue-on-error: true
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if git show "origin/${{ github.base_ref }}:deploy/champion.yaml" > base_pin.yaml 2>/dev/null; then
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            uv run python -m scripts.ci_promotion --base deploy/champion.yaml --pin proposed_pin.yaml --out promotion
+          elif git show "origin/${BASE_REF}:deploy/champion.yaml" > base_pin.yaml 2>/dev/null; then
             uv run python -m scripts.ci_promotion --base base_pin.yaml --pin deploy/champion.yaml --out promotion
           else
             printf '### Promotion gate\n\nNo champion on the base branch: nothing to compare against.\n' > promotion.md
           fi
-      - name: Comment on the pull request
+      - name: Gate report
         if: always()
         run: |
           [ -f promotion.md ] || printf '### Promotion gate\n\nThe gate did not finish; see the workflow log.\n' > promotion.md
           echo "" >> promotion.md
           echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> promotion.md
-          gh pr comment "${{ github.event.pull_request.number }}" --body-file promotion.md
+      - name: Verdict in the job summary
+        if: always()
+        run: cat promotion.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --body-file promotion.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

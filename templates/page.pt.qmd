@@ -223,7 +223,7 @@ por versão; a imagem o serve com FastAPI.
 | Airflow 2.10: `airflow dags test` em cada DAG | GitHub Actions |
 | Pipeline do Kubeflow | **compilado, não executado** (nenhum cluster Kubeflow o rodou) |
 | Imagem Docker no Kubernetes (kind) com {{ci_replicas}} réplicas e autoescala | GitHub Actions ([execução]({{ci_run}})): {{ci_requests}} requisições em {{ci_duration}} com concorrência {{ci_concurrency}}, {{ci_errors}} erros, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
-| Portão de promoção num pull request | GitHub Actions ([execução](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50429570716)): num pull request de teste o portão rejeitou o desafiante e falhou sua checagem |
+| Portão de promoção, execução manual | GitHub Actions ([execução](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50623377130)): numa execução manual o portão rejeitou o desafiante e falhou sua checagem |
 | Treino, registro, publicação | notebook |
 
 A fila diária sorteia seu holdout e sua exploração como o simulador e marca o braço de cada linha (ligar, holdout,

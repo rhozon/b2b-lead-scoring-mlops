@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deploy-report", type=Path, default=None)
     ap.add_argument("--ci-run", default=None)
-    ap.add_argument("--promote-pr", default=None, help="URL of the promote workflow run (the gate on a pull request)")
+    ap.add_argument("--promote-pr", default=None, help="URL of the promote workflow run (the gate run by hand on challenger v2)")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--recompute", action="store_true")
     ap.add_argument("--out", type=Path, default=ROOT / "app" / "data.json")

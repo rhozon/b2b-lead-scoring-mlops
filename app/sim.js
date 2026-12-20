@@ -52,7 +52,7 @@
     a: { legend: ['rodou na integração contínua', 'roda localmente', 'compilado, não executado'],
       cards: ['Versão do modelo no deploy', 'Imagem (ID)', 'Latência p50 / p95', 'Requisições / erros na carga', 'Teste de fumaça'],
       h: ['Parte', 'Onde rodou', 'Evidência'], ci: 'integração contínua', local: 'localmente', compiled: 'compilado, não executado', pending: 'ainda não',
-      rows: ['Testes unitários e dbt', 'DAGs do Airflow (dags test)', 'Pipeline do Kubeflow', 'Imagem Docker, kind, fumaça e carga', 'Portão de promoção num pull request', 'Estudos de simulação'],
+      rows: ['Testes unitários e dbt', 'DAGs do Airflow (dags test)', 'Pipeline do Kubeflow', 'Imagem Docker, kind, fumaça e carga', 'Portão de promoção, execução manual', 'Estudos de simulação'],
       runlink: 'execução', say: 'A latência foi medida com hey por port-forward, num runner compartilhado do GitHub, por 30 segundos com 8 conexões: serve para comparar versões, não como latência de produção.',
       src: 'Origem do modelo: {s}.', smoke: '{n} notas, {w} com aviso' }
   } : {
@@ -95,7 +95,7 @@
     a: { legend: ['ran in continuous integration', 'runs locally', 'compiled, not executed'],
       cards: ['Model version in the deploy', 'Image (ID)', 'Latency p50 / p95', 'Requests / errors under load', 'Smoke test'],
       h: ['Part', 'Where it ran', 'Evidence'], ci: 'continuous integration', local: 'locally', compiled: 'compiled, not executed', pending: 'not yet',
-      rows: ['Unit tests and dbt', 'Airflow DAGs (dags test)', 'Kubeflow pipeline', 'Docker image, kind, smoke and load', 'Promotion gate on a pull request', 'Simulation studies'],
+      rows: ['Unit tests and dbt', 'Airflow DAGs (dags test)', 'Kubeflow pipeline', 'Docker image, kind, smoke and load', 'Promotion gate, manual run', 'Simulation studies'],
       runlink: 'run', say: 'Latency was measured with hey through port-forward on a shared GitHub runner, for 30 seconds at 8 connections: it compares versions, it is not a production latency.',
       src: 'Model source: {s}.', smoke: '{n} scored, {w} with warnings' }
   };
@@ -415,7 +415,7 @@
       [esc(t.rows[1]), esc(t.ci), link(c.ci_run)],
       [esc(t.rows[2]), esc(c.kfp_executed ? t.ci : t.compiled), link(c.ci_run)],
       [esc(t.rows[3]), esc(c.deploy_run ? t.ci : t.pending), link(c.deploy_run)],
-      [esc(t.rows[4]), esc(c.promote_pr ? t.ci : t.pending), c.promote_pr ? '<a href="' + esc(c.promote_pr) + '" rel="noopener">PR</a>' : NA],
+      [esc(t.rows[4]), esc(c.promote_pr ? t.ci : t.pending), link(c.promote_pr)],
       [esc(t.rows[5]), esc(t.local), NA]]));
   }
 

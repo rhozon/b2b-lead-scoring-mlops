@@ -1,0 +1,67 @@
+{
+  "day": "2024-07-01",
+  "champion_metrics": {
+    "lift_at_k": 3.7218188662061684,
+    "calibration_slope": 1.174422458157674,
+    "queue_share": {
+      "size:20-99": 0.7153846153846154,
+      "size:100-999": 0.2564102564102564,
+      "size:1000+": 0.028205128205128206,
+      "region:South": 0.30256410256410254,
+      "region:West": 0.29615384615384616,
+      "region:Midwest": 0.20256410256410257,
+      "region:Northeast": 0.1987179487179487
+    },
+    "weeks": [
+      "2024-01-08",
+      "2024-04-01"
+    ],
+    "accounts_scored": 42573
+  },
+  "challenger_metrics": {
+    "lift_at_k": 3.670158625802192,
+    "calibration_slope": 1.1514273956141172,
+    "queue_share": {
+      "size:20-99": 0.6487179487179487,
+      "size:100-999": 0.29102564102564105,
+      "size:1000+": 0.06025641025641026,
+      "region:South": 0.37051282051282053,
+      "region:Midwest": 0.2423076923076923,
+      "region:West": 0.22948717948717948,
+      "region:Northeast": 0.1576923076923077
+    },
+    "weeks": [
+      "2024-01-08",
+      "2024-04-01"
+    ],
+    "accounts_scored": 42573
+  },
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "lift at K 3.670 is below the champion's 3.722"
+    ]
+  },
+  "passed": false,
+  "reasons": [
+    "lift at K 3.670 is below the champion's 3.722"
+  ],
+  "hashes_match": true,
+  "gate_world": {
+    "scale": "pilot",
+    "seed": 2032,
+    "k": 60
+  },
+  "current": {
+    "version": "1",
+    "trained_through": "2023-10-02",
+    "data_hash": "7dc82916005dff20"
+  },
+  "proposed": {
+    "version": "2",
+    "trained_through": "2024-01-01",
+    "data_hash": "08729b6503977532"
+  },
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50623377130",
+  "note": "report of the promote job in the run above, a manual run (workflow_dispatch) on challenger v2 (GitHub Actions artifact promotion); run and note are the only keys added"
+}

@@ -61,7 +61,7 @@ Orchestration is a set of plain task functions behind `leadflow.cli`; the Airflo
 | Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions (`orchestration` job) | same workflow |
 | Kubeflow pipeline | **compiled, not executed**: compiled to YAML in CI; no Kubeflow cluster ran it | same workflow |
 | Docker image; Kubernetes on kind with 2 replicas and an autoscaler; smoke and load test | GitHub Actions ([`deploy` run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50620595636)) | smoke test: 20 leads scored, 6 with warnings; load test: 1,812 requests in 30 s at concurrency 8 through `kubectl port-forward`, 0 errors, p50 130 ms, p95 186 ms, p99 225 ms; image `sha256:1347e2780574`; report in `results/ci_deploy.json` |
-| Promotion gate | GitHub Actions (`promote`), on a pull request | [`promote` run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50429570716) on a test pull request: the gate compared challenger v2 with champion v1 on CI's pilot world, rejected v2 and failed its check |
+| Promotion gate | GitHub Actions (`promote`), run by hand | [`promote` run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50623377130): a manual run of the gate compared challenger v2 with champion v1 on CI's pilot world, rejected v2 and failed its check; report in `results/ci_promotion.json`. On a pull request that changes `deploy/champion.yaml` the same gate comments its report |
 | Training, MLflow registry, model release | laptop; the model zip is the GitHub Release asset `model-v1`, pinned in `deploy/champion.yaml` | [release model-v1](https://github.com/rhozon/b2b-lead-scoring-mlops/releases/tag/model-v1) |
 | Simulation studies | laptop | times under Reproduce |
 

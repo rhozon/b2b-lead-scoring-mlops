@@ -84,10 +84,10 @@ cada decisão de retreino; e um planejador de holdout.
 
 ```{=html}
 <link rel="stylesheet" href="../../assets/case32/sim.css?v=1">
-<div id="lsm-app" data-src="../../assets/case32/data.json?v=1"></div>
+<div id="lsm-app" data-src="../../assets/case32/data.json?v=2"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../../assets/case32/core.js?v=1"></script>
-<script src="../../assets/case32/sim.js?v=1"></script>
+<script src="../../assets/case32/sim.js?v=2"></script>
 ```
 :::
 

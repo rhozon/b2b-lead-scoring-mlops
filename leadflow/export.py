@@ -2,13 +2,16 @@
 the routing grid, the monitoring timeline, the holdout planner and the CI facts.
 
 Anything the simulator knows and a real company would not (true uplift, true probabilities) is
-exported only under keys that start with `truth_`; `hidden_keys` finds any that slipped through.
+exported only under keys that start with `truth_`; `hidden_keys` finds any that slipped through by name,
+`truth_leaks` by value.
 """
 from __future__ import annotations
 
 import json
 import math
+from collections.abc import Iterable, Iterator
 from datetime import date
+from fractions import Fraction
 from typing import Any
 
 import numpy as np
@@ -66,6 +69,31 @@ def hidden_keys(obj: Any, path: str = "", under_truth: bool = False) -> list[str
         for i, v in enumerate(obj):
             found += hidden_keys(v, f"{path}.{i}", under_truth)
     return found
+
+
+def _leaves(obj: Any, path: str = "", under_truth: bool = False) -> Iterator[tuple[str, bool, Any]]:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _leaves(v, f"{path}.{k}" if path else str(k), under_truth or str(k).startswith("truth_"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _leaves(v, f"{path}.{i}", under_truth)
+    else:
+        yield path, under_truth, obj
+
+
+def _telling(v: Any) -> bool:
+    """A number that cannot sit in two places by chance: not whole, not rounded, not a small ratio."""
+    return (isinstance(v, float) and math.isfinite(v) and round(v, 4) != v
+            and abs(float(Fraction(v).limit_denominator(1000)) - v) > 1e-12)
+
+
+def truth_leaks(obj: Any, known: Iterable[Any] = ()) -> list[str]:
+    """Paths outside `truth_*` keys that hold the exact value of a true quantity, whatever the key is
+    called: one of the `known` values, or one that `obj` itself also holds under a `truth_*` key."""
+    leaves = list(_leaves(obj))
+    true = {v for v in known if _telling(v)} | {v for _, under, v in leaves if under and _telling(v)}
+    return [path for path, under, v in leaves if not under and isinstance(v, float) and v in true]
 
 
 def interp_policy(routing: dict[str, Any], policy: str, k: float, explore: float) -> dict[str, float]:
@@ -158,13 +186,24 @@ def routing_block(grid: dict[str, Any] | None) -> dict[str, Any] | None:
     return {**{k: grid[k] for k in keep}, "meta": {k: grid["meta"][k] for k in ("scale", "base_k", "reps", "holdout")}}
 
 
+TRUE_ARR = ("inc_arr", "minus_R0")   # what the monitoring study reads from the world, not from data
+
+
+def study_true_values(study: dict[str, Any] | None) -> list[Any]:
+    """Every true ARR statistic of the monitoring study's policies."""
+    return [v for p in study["summary"]["policies"].values() for q in TRUE_ARR for v in (p[q] or {}).values()] if study else []
+
+
 def monitoring_block(timeline: dict[str, Any] | None, study: dict[str, Any] | None) -> dict[str, Any] | None:
     if timeline is None:
         return None
     out: dict[str, Any] = {"timeline": timeline}
     if study is not None:
-        out["study"] = {k: study["summary"][k] for k in ("detection", "false_alarms_per_year_null", "policies",
-                                                          "best_policy_by_mean_inc_arr")}
+        s = study["summary"]
+        out["study"] = {**{k: s[k] for k in ("detection", "false_alarms_per_year_null")},
+                        "policies": {name: {(f"truth_{q}" if q in TRUE_ARR else q): v for q, v in p.items()}
+                                     for name, p in s["policies"].items()},
+                        "truth_best_policy": s["best_policy_by_mean_inc_arr"]}
         out["study_meta"] = {k: study["meta"].get(k) for k in ("scale", "reps", "alpha_per_weekly_look")}
     return out
 
@@ -193,16 +232,19 @@ def build(root, queue: dict[str, Any] | None, timeline: dict[str, Any] | None,
     funnel = _read(res / "funnel.json")
     world = _read(res / "world_full.json") or {}
     rates = [r["opp90_rate"] for r in funnel["by_source"] if r.get("opp90_rate") is not None] if funnel else []
+    study = _read(res / "monitoring.json")
     data = {"meta": {"world": world.get("world_id"), "n_accounts": world.get("n_accounts"),
                      "commit": (_read(res / "scoring.json") or {}).get("meta", {}).get("commit")},
             "funnel": funnel_block(funnel) if funnel else None,
             "queue": queue,
             "routing": routing_block(_read(res / "routing_grid.json")),
-            "monitoring": monitoring_block(timeline, _read(res / "monitoring.json")),
+            "monitoring": monitoring_block(timeline, study),
             "holdout": holdout_block(300, float(np.median(rates)) if rates else 0.1),
             "ci": ci_block(deploy_report, ci_run, promote_pr)}
-    if hidden_keys(data):
-        raise ValueError(f"hidden state outside truth_* keys: {hidden_keys(data)[:5]}")
+    clean = _clean(data)
+    leaks = hidden_keys(clean) + truth_leaks(clean, known=study_true_values(study))
+    if leaks:
+        raise ValueError(f"hidden state outside truth_* keys: {leaks[:5]}")
     return data
 
 

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from leadflow.export import HOLDOUT_Z, hidden_keys, interp_policy, strict_json
+from leadflow.export import HOLDOUT_Z, hidden_keys, interp_policy, strict_json, truth_leaks
 from leadflow.holdout import power_duration
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +52,45 @@ def test_queue_rows_carry_truth_when_the_run_is_given(tiny_run, tiny_export, tin
     rows = q["rows"]
     assert len(rows) and rows.truth_uplift_arr.notna().all() and rows.truth_uplift_opp.notna().all()
     assert rows["rank"].tolist() == list(range(1, len(rows) + 1))
+
+
+def test_truth_leaks_finds_a_true_value_under_a_plain_key():
+    data = {"study": {"truth_arr": {"mean": 960764.8452409824}, "auc": 0.71234567, "n": 100, "gain": 0.5},
+            "copy": [{"value": 960764.8452409824}], "round": 960765.0}
+    assert truth_leaks(data) == ["copy.0.value"]
+    assert truth_leaks(data, known=[0.71234567, 100.0, 0.5]) == ["study.auc", "copy.0.value"]
+
+
+def test_monitoring_study_exports_true_arr_only_as_truth():
+    from leadflow.export import monitoring_block
+
+    study = json.loads((ROOT / "results" / "monitoring.json").read_text(encoding="utf-8"))
+    block = monitoring_block({"weeks": []}, study)
+    true_values = [v for p in study["summary"]["policies"].values() for q in ("inc_arr", "minus_R0")
+                   for v in p[q].values()]
+    assert truth_leaks(block, known=true_values) == []
+    got = block["study"]["policies"]["R3"]
+    want = study["summary"]["policies"]["R3"]
+    assert got["truth_inc_arr"] == want["inc_arr"] and got["truth_minus_R0"] == want["minus_R0"]
+    assert got["n_retrain"] == want["n_retrain"]
+    assert block["study"]["truth_best_policy"] == study["summary"]["best_policy_by_mean_inc_arr"]
+
+
+def test_build_refuses_a_true_value_outside_truth_keys():
+    from leadflow.export import build
+
+    study = json.loads((ROOT / "results" / "monitoring.json").read_text(encoding="utf-8"))
+    leaked = study["summary"]["policies"]["R1"]["inc_arr"]["mean"]
+    with pytest.raises(ValueError, match="queue.rows.0.value"):
+        build(ROOT, {"rows": [{"value": leaked}]}, {"weeks": []})
+
+
+def test_published_app_data_holds_no_true_value_outside_truth_keys():
+    data = json.loads((ROOT / "app" / "data.json").read_text(encoding="utf-8"))
+    study = json.loads((ROOT / "results" / "monitoring.json").read_text(encoding="utf-8"))
+    true_values = [v for p in study["summary"]["policies"].values() for q in ("inc_arr", "minus_R0")
+                   for v in p[q].values()]
+    assert hidden_keys(data) == [] and truth_leaks(data, known=true_values) == []
 
 
 @needs_node

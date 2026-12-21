@@ -316,11 +316,11 @@
     box.appendChild(table(t.ph, Object.keys(tl.policies).map(function (p) {
       var sp = st && st.policies && st.policies[p];
       return [esc(p), esc(t.pol[p] || ''), nf(tl.policies[p].n_retrain), money(tl.policies[p].truth_inc_arr),
-        sp ? money(sp.inc_arr.mean) + ' (' + money(sp.inc_arr.mcse) + ')' : NA, sp ? nf(sp.n_retrain.mean, 1) : NA];
+        sp ? money(sp.truth_inc_arr.mean) + ' (' + money(sp.truth_inc_arr.mcse) + ')' : NA, sp ? nf(sp.n_retrain.mean, 1) : NA];
     })));
     if (!st) { notIn(box); return; }
     box.appendChild(el('p', 'lsm-note', esc(fill(t.study, { s: m.study_meta.scale, n: m.study_meta.reps }))));
-    box.appendChild(el('p', 'lsm-say', esc(fill(t.best, { p: st.best_policy_by_mean_inc_arr + ' (' + (t.pol[st.best_policy_by_mean_inc_arr] || '') + ')' }))));
+    box.appendChild(el('p', 'lsm-say', esc(fill(t.best, { p: st.truth_best_policy + ' (' + (t.pol[st.truth_best_policy] || '') + ')' }))));
     box.appendChild(el('h4', null, esc(t.det)));
     box.appendChild(table([T.m.dh[0]].concat(MONS.map(function (mm) { return t.mon[mm]; })), Object.keys(st.detection).map(function (name) {
       var dd = st.detection[name];

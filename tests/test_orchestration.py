@@ -139,12 +139,14 @@ def test_promotion_gate_runs_by_hand_without_a_pull_request():
     on = wf.get("on", wf.get(True))
     assert "pull_request" in on
     inputs = on["workflow_dispatch"]["inputs"]
-    assert {"model_version", "data_hash", "asset_url"} <= set(inputs)
-    assert all(inputs[k].get("required") for k in ("model_version", "data_hash", "asset_url"))
+    fields = {"model_version", "data_hash", "asset_url", "asset_sha256"}
+    assert fields <= set(inputs) and all(inputs[k].get("required") for k in fields)
     steps = {s.get("name"): s for s in wf["jobs"]["gate"]["steps"]}
     pin = steps["Proposed pin from the run's inputs"]
     assert pin["if"] == "github.event_name == 'workflow_dispatch'"
-    assert "${{" not in pin["run"] and set(pin["env"]) == {"MODEL_VERSION", "DATA_HASH", "ASSET_URL"}
+    assert "${{" not in pin["run"] and set(pin["env"]) == {k.upper() for k in fields}
+    # quoted, or YAML would read an all-digit hash as a number
+    assert all(f'{k}: "%s"' in pin["run"] for k in ("data_hash", "asset_sha256"))
     assert "proposed_pin.yaml" in steps["Promotion gate"]["run"]
     assert "github.event_name == 'pull_request'" in steps["Comment on the pull request"]["if"]
     assert "GITHUB_STEP_SUMMARY" in steps["Verdict in the job summary"]["run"]
@@ -164,3 +166,55 @@ def test_workflows_pin_actions_by_commit_and_state_their_permissions():
         for u in uses:
             assert re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", u.strip()), (path.name, u)
         assert yaml.safe_load(text)["permissions"]["contents"] == "read", path.name
+
+
+def _pinned_release(tmp_path, monkeypatch, tiny_scorer, sha=None) -> Path:
+    """A release asset holding the tiny scorer, which `gh release download` serves, and its pin."""
+    import shutil
+    import subprocess
+
+    from leadflow.registry import Pin, file_sha256, write_pin
+    from leadflow.scorer import save_scorer
+
+    save_scorer(tiny_scorer, tmp_path / "m")
+    asset = Path(shutil.make_archive(str(tmp_path / "lead_scorer-v1"), "zip", root_dir=tmp_path / "m"))
+    run = subprocess.run
+
+    def gh(cmd, *a, **k):
+        if cmd[0] != "gh":
+            return run(cmd, *a, **k)
+        return shutil.copy(asset, cmd[cmd.index("--dir") + 1])
+
+    monkeypatch.setattr(subprocess, "run", gh)
+    pin = Pin(1, tiny_scorer.data_hash, "https://example.org/releases/download/model-v1/lead_scorer-v1.zip",
+              sha or file_sha256(asset))
+    return write_pin(pin, tmp_path / "pin.yaml")
+
+
+def test_registry_loads_the_pinned_asset_when_its_sha256_matches(tmp_path, monkeypatch, tiny_scorer):
+    from leadflow.registry import load_pin
+    from scripts.ci_registry_from_pin import main
+
+    monkeypatch.setenv("LEADS_DATA", str(tmp_path / "data"))
+    pin = _pinned_release(tmp_path, monkeypatch, tiny_scorer)
+    s = main(["--pin", str(pin), "--out", str(tmp_path / "out")])
+    assert s["data_hash"] == tiny_scorer.data_hash and s["asset_sha256"] == load_pin(pin).asset_sha256
+
+
+def test_no_pinned_asset_is_unpickled_before_its_sha256_is_checked(tmp_path, monkeypatch, tiny_scorer):
+    import joblib
+    import pytest
+
+    import scripts.ci_promotion as gate
+    import scripts.ci_registry_from_pin as deploy
+
+    pin = _pinned_release(tmp_path, monkeypatch, tiny_scorer, sha="0" * 64)
+
+    def unpickled(*a, **k):
+        raise AssertionError("the asset was unpickled")
+
+    monkeypatch.setattr(joblib, "load", unpickled)
+    with pytest.raises(SystemExit, match="sha256"):
+        deploy.main(["--pin", str(pin), "--out", str(tmp_path / "out")])
+    with pytest.raises(SystemExit, match="sha256"):
+        gate.main(["--base", str(pin), "--pin", str(pin), "--out", str(tmp_path / "promotion")])

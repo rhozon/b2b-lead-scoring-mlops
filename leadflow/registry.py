@@ -3,11 +3,12 @@
 Tracking and registry live in MLflow on a local SQLite file (`LEADS_DATA/mlflow.db`, artifacts in
 `LEADS_DATA/mlartifacts`); no hosted service. A registered version is exported as a zipped MLflow
 model folder, published as a GitHub Release asset, and the champion is pinned in
-`deploy/champion.yaml` (model version, data hash, asset URL). Promoting is a pull request that
+`deploy/champion.yaml` (model version, data hash, asset URL and SHA-256). Promoting is a pull request that
 changes the pin; CI rebuilds a throwaway registry from the asset and applies the alias.
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import re
 import shutil
@@ -165,11 +166,16 @@ class Pin:
     model_version: int
     data_hash: str
     asset_url: str
+    asset_sha256: str
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def load_pin(path: Path = PIN_PATH) -> Pin:
     d = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return Pin(int(d["model_version"]), str(d["data_hash"]), str(d["asset_url"]))
+    return Pin(int(d["model_version"]), str(d["data_hash"]), str(d["asset_url"]), str(d["asset_sha256"]))
 
 
 def write_pin(pin: Pin, path: Path = PIN_PATH, note: str | None = None) -> Path:

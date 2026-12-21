@@ -19,6 +19,9 @@ on:
       asset_url:
         description: "URL of the proposed model's release asset"
         required: true
+      asset_sha256:
+        description: "SHA-256 of that asset, checked before it is loaded"
+        required: true
 
 permissions:
   contents: read
@@ -46,8 +49,10 @@ jobs:
           MODEL_VERSION: ${{ inputs.model_version }}
           DATA_HASH: ${{ inputs.data_hash }}
           ASSET_URL: ${{ inputs.asset_url }}
+          ASSET_SHA256: ${{ inputs.asset_sha256 }}
         run: |
-          printf 'model_version: %s\ndata_hash: %s\nasset_url: %s\n' "$MODEL_VERSION" "$DATA_HASH" "$ASSET_URL" > proposed_pin.yaml
+          printf 'model_version: %s\ndata_hash: "%s"\nasset_url: %s\nasset_sha256: "%s"\n' \
+            "$MODEL_VERSION" "$DATA_HASH" "$ASSET_URL" "$ASSET_SHA256" > proposed_pin.yaml
           cat proposed_pin.yaml
       - name: Promotion gate
         id: gate

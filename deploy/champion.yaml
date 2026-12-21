@@ -2,3 +2,4 @@
 model_version: 1
 data_hash: 7dc82916005dff20
 asset_url: https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v1/lead_scorer-v1.zip
+asset_sha256: 51f4ffab927fa89b62d4c1e6efaccca53d6b4ffd0d28dcb5346eefec731f3b16

@@ -4,7 +4,7 @@ manual run of the promote workflow that gives the proposed pin as inputs.
     python -m scripts.ci_promotion --base base_pin.yaml --pin deploy/champion.yaml --out promotion
 
 Downloads the current champion (the base branch's pin) and the proposed one, checks each asset
-against its pin's data hash, and scores both on a fresh pilot world from the same generator (seed
+against its pin (the SHA-256 before loading it, the data hash after), and scores both on a fresh pilot world from the same generator (seed
 2032, used nowhere else, so neither model has seen its accounts). The gate (configs/promotion.yaml)
 runs on the weeks after the proposed model's last training snapshot whose 90-day labels are final by
 its deployment date, as `leadflow.cli retrain` does on the training world. Writes <out>.md (the pull
@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     models, hashes_ok = {}, True
     for role, path in (("current", args.base), ("proposed", args.pin)):
         pin = load_pin(path)
-        m = load_scorer(fetch_asset(pin.asset_url, tmp / role))
+        m = load_scorer(fetch_asset(pin, tmp / role))
         hashes_ok &= m.data_hash == pin.data_hash
         models[role] = m
     con, k = gate_world()

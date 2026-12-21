@@ -35,9 +35,15 @@ def test_gate_blocks_starved_segment():
 
 
 def test_pin_roundtrip(tmp_path):
-    pin = Pin(3, "0123abcd4567ef89", "https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v3/lead_scorer-v3.zip")
+    pin = Pin(3, "0123abcd4567ef89", "https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v3/lead_scorer-v3.zip",
+              "ab" * 32)
     path = write_pin(pin, tmp_path / "champion.yaml", note="champion")
     assert load_pin(path) == pin
+
+
+def test_champion_pin_names_the_released_zip():
+    pin = load_pin()
+    assert len(pin.asset_sha256) == 64 and pin.asset_url.endswith(f"/model-v{pin.model_version}/lead_scorer-v{pin.model_version}.zip")
 
 
 def test_registry_log_register_alias_export(tmp_path, monkeypatch, tiny_scorer, tiny_export):

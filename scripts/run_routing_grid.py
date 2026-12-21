@@ -11,8 +11,9 @@ ARR of the accounts called from the rule's list. Truth: the true ARR uplift of t
 (and, as truth_inc_arr_all, of every account called or explored). Common random numbers: within a
 replicate every cell shares one world seed.
 
-Rows of each replicate go to LEADS_DATA/routing/<scale>-seed<seed>/rep-<r>.json (a stopped run
-resumes); results/routing_grid.json holds the grid means, their Monte Carlo errors and every row.
+Rows of each replicate go to LEADS_DATA/routing/<scale>-seed<seed>/<code key>/rep-<r>.json (a stopped
+run resumes; after a change of code the key is new and it starts over); results/routing_grid.json holds
+the grid means, their Monte Carlo errors and every row.
 """
 from __future__ import annotations
 
@@ -26,10 +27,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from leadflow.anchors import data_dir
 from leadflow.loop import holdout_value, propensity_rule, run_production, static_rule, uplift_rule
 from leadflow.rng import rep_seed, stream
-from leadflow.runinfo import commit_id, peak_memory_mb
+from leadflow.runinfo import commit_id, peak_memory_mb, rep_folder
 from leadflow.scoring import account_features
 from leadflow.truth import true_uplift
 from leadflow.world import HORIZON, World, load_world_config
@@ -121,8 +121,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "results" / "routing_grid.json"))
     args = ap.parse_args()
     t0 = time.time()
-    folder = data_dir() / "routing" / f"{args.scale}-seed{args.seed}"
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = rep_folder("routing", args.scale, args.seed, Path(__file__), ROOT)
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:
         parts = list(ex.map(_one, [args.scale] * args.reps, [args.seed] * args.reps, range(args.reps),
                             [str(folder)] * args.reps))

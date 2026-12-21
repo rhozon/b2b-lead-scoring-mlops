@@ -11,8 +11,9 @@ onsets in the null world, per year. Policies: in the world with every drift, eac
 every Monday from the monitors of the model in force; its value is the true ARR uplift of the K
 accounts that model would put in the week's queue, summed over the two years.
 
-Rows of each replicate are kept in LEADS_DATA/monitoring/<scale>-seed<seed>/rep-<r>.json, so a run
-that stops can be resumed; results/monitoring.json holds the summary and every row.
+Rows of each replicate are kept in LEADS_DATA/monitoring/<scale>-seed<seed>/<code key>/rep-<r>.json, so
+a run that stops can be resumed; the key changes with the code, so a rerun after a change starts over.
+results/monitoring.json holds the summary and every row.
 """
 from __future__ import annotations
 
@@ -26,7 +27,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from leadflow.anchors import data_dir
 from leadflow.retrain import (
     ALPHA_LOOK,
     MONITORS,
@@ -38,7 +38,7 @@ from leadflow.retrain import (
     run_rep,
     scenario_config,
 )
-from leadflow.runinfo import commit_id, peak_memory_mb
+from leadflow.runinfo import commit_id, peak_memory_mb, rep_folder
 
 ROOT = Path(__file__).resolve().parents[1]
 PREDICTION = ("Design 5.7, written before running: M1 rings on the tracking change (D1, benign) and not on the "
@@ -111,8 +111,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "results" / "monitoring.json"))
     args = ap.parse_args()
     t0 = time.time()
-    folder = data_dir() / "monitoring" / f"{args.scale}-seed{args.seed}"
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = rep_folder("monitoring", args.scale, args.seed, Path(__file__), ROOT)
     if args.jobs == 1:
         per = [_one(args.scale, args.seed, r, str(folder)) for r in range(args.reps)]
     else:

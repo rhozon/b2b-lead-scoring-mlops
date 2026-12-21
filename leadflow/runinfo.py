@@ -1,10 +1,14 @@
-"""Run metadata written next to results: the commit that produced them and peak memory."""
+"""Run metadata written next to results (the commit that produced them, peak memory), and the folder where
+a study keeps its replicates."""
 from __future__ import annotations
 
 import ctypes
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
+
+from .anchors import data_dir
 
 
 def commit_id(root: Path) -> str:
@@ -17,6 +21,25 @@ def commit_id(root: Path) -> str:
         return head + ("+uncommitted" if dirty else "")
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
+
+
+def code_key(root: Path, script: Path) -> str:
+    """Short hash of what a replicate is computed from: the package (the scoring service aside), the
+    configs, the staging SQL and the study's own script. Line ends do not count."""
+    files = [p for p in (root / "leadflow").rglob("*.py") if "serve" not in p.relative_to(root).parts]
+    files += [*(root / "configs").glob("*.yaml"), *(root / "warehouse" / "models" / "staging").glob("*.sql"), script]
+    h = hashlib.sha256()
+    for rel, p in sorted((p.relative_to(root).as_posix(), p) for p in files):
+        h.update(rel.encode() + b"\0" + p.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return h.hexdigest()[:12]
+
+
+def rep_folder(study: str, scale: str, seed: int, script: Path, root: Path) -> Path:
+    """LEADS_DATA/<study>/<scale>-seed<seed>/<code key>/, created. A stopped run resumes from the
+    replicates it finds there; after a change of code the key is new and every replicate runs again."""
+    folder = data_dir() / study / f"{scale}-seed{seed}" / code_key(root, script)
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
 
 
 def peak_memory_mb() -> float | None:

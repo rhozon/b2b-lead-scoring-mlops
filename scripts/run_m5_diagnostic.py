@@ -10,8 +10,9 @@ the same accounts and weeks labelled in the D4 world and in its null twin; (b) M
 split into the excess miss rate it saw and the excess it needed; (c) how many of the hit sectors'
 labelled first entries fall after the start.
 
-Rows of each replicate are kept in LEADS_DATA/m5_diagnostic/<scale>-seed<seed>/rep-<r>.json, so a
-run that stops can be resumed; results/m5_diagnostic.json holds the summary and every row.
+Rows of each replicate are kept in LEADS_DATA/m5_diagnostic/<scale>-seed<seed>/<code key>/rep-<r>.json,
+so a run that stops can be resumed; the key changes with the code, so a rerun after a change starts
+over. results/m5_diagnostic.json holds the summary and every row.
 """
 from __future__ import annotations
 
@@ -25,7 +26,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from leadflow.anchors import data_dir
 from leadflow.diagnostics import entries_around, m5_margin, matched_drop
 from leadflow.retrain import (
     PROD,
@@ -36,7 +36,7 @@ from leadflow.retrain import (
     scenario_config,
     weekly_states,
 )
-from leadflow.runinfo import commit_id, peak_memory_mb
+from leadflow.runinfo import commit_id, peak_memory_mb, rep_folder
 from scripts.run_monitoring_mc import share, stat
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -144,8 +144,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "results" / "m5_diagnostic.json"))
     args = ap.parse_args()
     t0 = time.time()
-    folder = data_dir() / "m5_diagnostic" / f"{args.scale}-seed{args.seed}"
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = rep_folder("m5_diagnostic", args.scale, args.seed, Path(__file__), ROOT)
     if args.jobs == 1:
         per = [_one(args.scale, args.seed, r, str(folder)) for r in range(args.reps)]
     else:

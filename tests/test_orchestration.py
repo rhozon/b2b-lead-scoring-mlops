@@ -148,3 +148,19 @@ def test_promotion_gate_runs_by_hand_without_a_pull_request():
     assert "proposed_pin.yaml" in steps["Promotion gate"]["run"]
     assert "github.event_name == 'pull_request'" in steps["Comment on the pull request"]["if"]
     assert "GITHUB_STEP_SUMMARY" in steps["Verdict in the job summary"]["run"]
+
+
+def test_workflows_pin_actions_by_commit_and_state_their_permissions():
+    import re
+
+    import yaml
+
+    files = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+    assert len(files) == 3
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        uses = re.findall(r"uses:\s*(.+)", text)
+        assert uses, path.name
+        for u in uses:
+            assert re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", u.strip()), (path.name, u)
+        assert yaml.safe_load(text)["permissions"]["contents"] == "read", path.name

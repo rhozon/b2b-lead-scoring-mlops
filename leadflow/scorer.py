@@ -41,8 +41,9 @@ def complete_frame(X: pd.DataFrame) -> pd.DataFrame:
     for c in LEAD_FIELDS:
         v = Xr[c] if c in Xr else pd.Series([None] * len(Xr))
         if c in LEAD_NUMERIC_FIELDS:
-            num = pd.to_numeric(v, errors="coerce").astype(float)
-            out[c] = num.where(np.isfinite(num) & num.between(*RANGES[c]))
+            num = pd.to_numeric(v, errors="coerce").to_numpy(dtype=float)
+            lo, hi = RANGES[c]
+            out[c] = np.where(np.isfinite(num) & (num >= lo) & (num <= hi), num, np.nan)
         else:
             out[c] = v.where(v.notna(), None).map(lambda s: None if s is None else str(s)).astype(object)
     return out
@@ -74,19 +75,15 @@ def input_warnings(X: pd.DataFrame, raw: pd.DataFrame, cats: dict[str, list[str]
             elif s not in known:
                 out[i].append(f"Unseen {c} '{s}': scored as missing.")
     for c in numeric:
-        sent_num = pd.to_numeric(raw[c], errors="coerce").astype(float) if c in raw else pd.Series(np.nan, index=X.index)
-        outside = (np.isfinite(sent_num) & X[c].isna()).to_numpy()
-        for i in np.flatnonzero(outside):
-            out[i].append(f"{c} {sent_num.iloc[i]:g} is out of range: scored as missing.")
-        if c in MISSING_BY_DESIGN:
-            continue
-        miss = X[c].isna().to_numpy() & ~outside
-        if c == "log_employees":
-            miss = miss & ~acc
-        for i in np.flatnonzero(miss):
+        for i in np.flatnonzero(X[c].isna().to_numpy()):
             sent = raw[c].iloc[i] if c in raw else None
-            bad = sent is not None and not pd.isna(sent)
-            out[i].append(f"{c} {'is not a finite number' if bad else 'missing'}: scored as missing.")
+            if sent is None or pd.isna(sent):
+                if c not in MISSING_BY_DESIGN and not (c == "log_employees" and acc[i]):
+                    out[i].append(f"{c} missing: scored as missing.")
+                continue
+            num = pd.to_numeric(sent, errors="coerce")
+            why = f"{num:g} is out of range" if np.isfinite(num) else "is not a finite number"
+            out[i].append(f"{c} {why}: scored as missing.")
     return out
 
 

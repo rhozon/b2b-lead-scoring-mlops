@@ -61,5 +61,5 @@ week's label windows are known. The study of which monitor sees which drift, and
 - Labels arrive 90 days late, so the label-based monitors see a change a quarter after it happens.
 - The model's own calls change what it learns from (feedback loop); exploration and the holdout are what
   keep a clean comparison, and their value is measured in `results/loop.json`.
-- Unseen categories and missing values are scored as missing and reported in `warnings`; they are not
-  imputed from other fields.
+- Unseen categories, missing values and numbers outside their range (a negative age, a flag above 1) are
+  scored as missing and reported in `warnings`; they are not imputed from other fields.

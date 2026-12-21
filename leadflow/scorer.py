@@ -2,8 +2,9 @@
 and the one scoring function the CLI, the API and the DAGs call.
 
 A scoring input is a lead feature row as `features.features_asof(..., level="lead")` returns it.
-Missing fields, non-finite numbers and categories the model never saw are scored as missing (the
-booster has a branch for missing values) and reported in a `warnings` list, never as an error.
+Missing fields, non-finite numbers, numbers outside `RANGES` and categories the model never saw are
+scored as missing (the booster has a branch for missing values) and reported in a `warnings` list,
+never as an error: one odd lead does not cost the rest of its batch.
 """
 from __future__ import annotations
 
@@ -22,20 +23,26 @@ LEAD_NUMERIC_FIELDS = [*LEAD_COUNTS, "legacy_points", "lead_age_days", "days_sin
                        "log_employees", "active_13w", "customer", "open_opp"]
 LEAD_FIELDS = ["lead_id", "account_id", *LEAD_CATS, *LEAD_NUMERIC_FIELDS]
 SCORER_FILE = "scorer.joblib"
+# What each number can be: counts, points and ages start at zero, flags stop at one, days_since_touch
+# looks back 13 weeks, and 16 on the log scale is about 9 million employees.
+RANGES: dict[str, tuple[float, float]] = {
+    **dict.fromkeys([*LEAD_COUNTS, "legacy_points", "lead_age_days", "account_calls_13w"], (0.0, np.inf)),
+    **dict.fromkeys(["active_13w", "customer", "open_opp"], (0.0, 1.0)),
+    "days_since_touch": (0.0, 91.0), "log_employees": (0.0, 16.0)}
 # days_since_touch is missing by design for a lead with no engagement in the 13-week window
 MISSING_BY_DESIGN = {"days_since_touch"}
 
 
 def complete_frame(X: pd.DataFrame) -> pd.DataFrame:
     """Every lead field present: absent columns become missing, numbers become floats with non-finite
-    values set missing, categories become strings or missing."""
+    and out-of-range values set missing, categories become strings or missing."""
     out = pd.DataFrame(index=range(len(X)))
     Xr = X.reset_index(drop=True)
     for c in LEAD_FIELDS:
         v = Xr[c] if c in Xr else pd.Series([None] * len(Xr))
         if c in LEAD_NUMERIC_FIELDS:
             num = pd.to_numeric(v, errors="coerce").astype(float)
-            out[c] = num.where(np.isfinite(num))
+            out[c] = num.where(np.isfinite(num) & num.between(*RANGES[c]))
         else:
             out[c] = v.where(v.notna(), None).map(lambda s: None if s is None else str(s)).astype(object)
     return out
@@ -43,7 +50,7 @@ def complete_frame(X: pd.DataFrame) -> pd.DataFrame:
 
 def input_warnings(X: pd.DataFrame, raw: pd.DataFrame, cats: dict[str, list[str]], numeric: list[str]) -> list[list[str]]:
     """Per row, what the scorer had to treat as missing. `X` is the completed frame, `raw` the input
-    as sent (to tell an absent or non-finite number from a valid one)."""
+    as sent (to tell an absent number from one that cannot be used)."""
     raw = raw.reset_index(drop=True)
     n = len(X)
     out: list[list[str]] = [[] for _ in range(n)]
@@ -67,9 +74,13 @@ def input_warnings(X: pd.DataFrame, raw: pd.DataFrame, cats: dict[str, list[str]
             elif s not in known:
                 out[i].append(f"Unseen {c} '{s}': scored as missing.")
     for c in numeric:
+        sent_num = pd.to_numeric(raw[c], errors="coerce").astype(float) if c in raw else pd.Series(np.nan, index=X.index)
+        outside = (np.isfinite(sent_num) & X[c].isna()).to_numpy()
+        for i in np.flatnonzero(outside):
+            out[i].append(f"{c} {sent_num.iloc[i]:g} is out of range: scored as missing.")
         if c in MISSING_BY_DESIGN:
             continue
-        miss = X[c].isna().to_numpy()
+        miss = X[c].isna().to_numpy() & ~outside
         if c == "log_employees":
             miss = miss & ~acc
         for i in np.flatnonzero(miss):

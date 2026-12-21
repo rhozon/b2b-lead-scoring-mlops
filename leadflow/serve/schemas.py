@@ -1,6 +1,7 @@
 """Request and response bodies of the scoring service. A lead is sent as its feature row (the
 columns `features.features_asof(..., level="lead")` returns); every feature is optional, and what is
-missing is reported in `warnings`."""
+missing or cannot be right (a negative age, a flag above 1) is scored as missing and
+reported in `warnings`, so one odd lead does not cost its batch."""
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field

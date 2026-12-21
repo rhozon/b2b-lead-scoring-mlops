@@ -217,7 +217,7 @@ serves it with FastAPI.
 | Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions |
 | Kubeflow pipeline | **compiled, not executed** (no Kubeflow cluster ran it) |
 | Docker image on Kubernetes (kind) with {{ci_replicas}} replicas and an autoscaler | GitHub Actions ([run]({{ci_run}})): {{ci_requests}} requests in {{ci_duration}} at concurrency {{ci_concurrency}}, {{ci_errors}} errors, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
-| Promotion gate, run by hand | GitHub Actions ([run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50623377130)): a manual run of the gate rejected the challenger and failed its check |
+| Promotion gate, run by hand | GitHub Actions ([run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50854859025)): a manual run of the gate rejected the challenger and failed its check |
 | Training, registry, release | laptop |
 
 The daily queue draws its holdout and exploration as the simulator does and marks each row's arm (call, holdout,

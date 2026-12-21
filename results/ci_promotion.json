@@ -62,6 +62,6 @@
     "trained_through": "2024-01-01",
     "data_hash": "08729b6503977532"
   },
-  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50623377130",
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50854859025",
   "note": "report of the promote job in the run above, a manual run (workflow_dispatch) on challenger v2 (GitHub Actions artifact promotion); run and note are the only keys added"
 }

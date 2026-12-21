@@ -2055,24 +2055,24 @@
     "pt": "5,1"
   },
   "ci_p50": {
-    "value": 130.2,
-    "en": "130",
-    "pt": "130"
+    "value": 105.1,
+    "en": "105",
+    "pt": "105"
   },
   "ci_p95": {
-    "value": 186.1,
-    "en": "186",
-    "pt": "186"
+    "value": 149.0,
+    "en": "149",
+    "pt": "149"
   },
   "ci_p99": {
-    "value": 224.9,
-    "en": "225",
-    "pt": "225"
+    "value": 174.1,
+    "en": "174",
+    "pt": "174"
   },
   "ci_requests": {
-    "value": 1812.0,
-    "en": "1,812",
-    "pt": "1.812"
+    "value": 2245.0,
+    "en": "2,245",
+    "pt": "2.245"
   },
   "ci_errors": {
     "value": 0.0,
@@ -2106,18 +2106,18 @@
   },
   "ci_run": {
     "value": null,
-    "en": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50620595636",
-    "pt": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50620595636"
+    "en": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50858394393",
+    "pt": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50858394393"
   },
   "ci_image": {
     "value": null,
-    "en": "1347e2780574",
-    "pt": "1347e2780574"
+    "en": "2dd873f7f9e4",
+    "pt": "2dd873f7f9e4"
   },
   "test_count": {
-    "value": 164.0,
-    "en": "164",
-    "pt": "164"
+    "value": 187.0,
+    "en": "187",
+    "pt": "187"
   },
   "test_count_slow": {
     "value": 2.0,

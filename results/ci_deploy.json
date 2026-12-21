@@ -2,6 +2,7 @@
   "model": {
     "source": "pin",
     "asset": "https://github.com/rhozon/b2b-lead-scoring-mlops/releases/download/model-v1/lead_scorer-v1.zip",
+    "asset_sha256": "51f4ffab927fa89b62d4c1e6efaccca53d6b4ffd0d28dcb5346eefec731f3b16",
     "pinned_version": 1,
     "registry_version": 1,
     "model_version": "1",
@@ -10,7 +11,7 @@
     "deployed": "2024-01-01"
   },
   "image": "lead-scorer:ci",
-  "image_id": "sha256:1347e278057406921dbfce1b71ba8c982fe185d370e5a698813a38f4e4c444af",
+  "image_id": "sha256:2dd873f7f9e45965df7f032033d9f41b464ad8f3813b11bcf33a77c6ca314fc5",
   "smoke": {
     "scored": 20,
     "model_version": "1",
@@ -23,44 +24,44 @@
     "duration": "30s",
     "concurrency": 8,
     "route": "POST /score through kubectl port-forward",
-    "requests_per_sec": 60.3277,
-    "mean_ms": 132.6,
-    "p10_ms": 97.5,
-    "p25_ms": 115.0,
-    "p50_ms": 130.2,
-    "p75_ms": 147.8,
-    "p90_ms": 171.8,
-    "p95_ms": 186.1,
-    "p99_ms": 224.9,
+    "requests_per_sec": 74.7061,
+    "mean_ms": 107.1,
+    "p10_ms": 80.1,
+    "p25_ms": 94.2,
+    "p50_ms": 105.1,
+    "p75_ms": 118.0,
+    "p90_ms": 136.6,
+    "p95_ms": 149.0,
+    "p99_ms": 174.1,
     "status_codes": {
-      "200": 1812
+      "200": 2245
     },
-    "requests": 1812,
+    "requests": 2245,
     "errors": 0
   },
-  "commit": "5d39c46602431c3a646005a5154e1b452e106d66",
-  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50620595636",
+  "commit": "4c7b28cae1fa0cee6aa1306b7b70413f08ae6ef2",
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50858394393",
   "cluster": {
     "kind": true,
     "replicas_ready": 2,
     "hpa_status": {
       "conditions": [
         {
-          "lastTransitionTime": "2026-12-20T11:45:33Z",
+          "lastTransitionTime": "2026-12-21T17:32:47Z",
           "message": "recommended size matches current size",
           "reason": "ReadyForNewScale",
           "status": "True",
           "type": "AbleToScale"
         },
         {
-          "lastTransitionTime": "2026-12-20T11:46:03Z",
+          "lastTransitionTime": "2026-12-21T17:33:02Z",
           "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
           "reason": "ValidMetricFound",
           "status": "True",
           "type": "ScalingActive"
         },
         {
-          "lastTransitionTime": "2026-12-20T11:46:03Z",
+          "lastTransitionTime": "2026-12-21T17:33:02Z",
           "message": "the desired count is within the acceptable range",
           "reason": "DesiredWithinRange",
           "status": "False",
@@ -71,8 +72,8 @@
         {
           "resource": {
             "current": {
-              "averageUtilization": 61,
-              "averageValue": "154m"
+              "averageUtilization": 68,
+              "averageValue": "171m"
             },
             "name": "cpu"
           },

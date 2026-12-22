@@ -1,7 +1,7 @@
 {
   "meta": {
     "world_id": "full-seed32",
-    "commit": "5d1637f",
+    "commit": "d37f696",
     "k": 300,
     "train_dates": [
       "2022-04-04",
@@ -38,10 +38,10 @@
     "test_rows": 55436,
     "truth": "no-call chance of an opportunity on the lead's account within 90 days (true_probs)",
     "seconds": {
-      "fit": 275.5,
-      "total": 336.6
+      "fit": 287.6,
+      "total": 360.8
     },
-    "peak_memory_mb": 5489.1
+    "peak_memory_mb": 5489.2
   },
   "models": {
     "S0": {
@@ -459,90 +459,90 @@
       "lead_id": "00Q0000000005nYEAQ",
       "score": 0.35294117647058826,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 2 days ago.",
-        "The company has about 714 employees."
+        "The company has about 714 employees.",
+        "Visited the website in 3 sessions in the last 4 weeks."
       ]
     },
     {
       "lead_id": "00Q0000000003KkEAI",
       "score": 0.2972972972972973,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 1 day ago.",
-        "Visited the website in 3 sessions in the last 4 weeks."
+        "Visited the website in 3 sessions in the last 4 weeks.",
+        "The company has about 832 employees."
       ]
     },
     {
       "lead_id": "00Q0000000002MaEAI",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 5 days ago.",
-        "Visited the website in 4 sessions in the last 4 weeks."
+        "Visited the website in 4 sessions in the last 4 weeks.",
+        "Became a lead 611 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000001YPEAY",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Visited the website in 5 sessions in the last 4 weeks.",
-        "Last engaged 5 days ago."
+        "Last engaged 5 days ago.",
+        "Became a lead 652 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000003FNEAY",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 3 days ago.",
-        "Visited the website in 3 sessions in the last 4 weeks."
+        "Visited the website in 3 sessions in the last 4 weeks.",
+        "Became a lead 556 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000000dzEAA",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 3 days ago.",
-        "Became a lead 699 days ago."
+        "Became a lead 699 days ago.",
+        "Visited the website in 3 sessions in the last 4 weeks."
       ]
     },
     {
       "lead_id": "00Q00000000034gEAA",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 1 day ago.",
-        "Visited the website in 5 sessions in the last 4 weeks."
+        "Visited the website in 5 sessions in the last 4 weeks.",
+        "Became a lead 567 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000000DeEAI",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 6 days ago.",
-        "Visited the website in 3 sessions in the last 4 weeks."
+        "Visited the website in 3 sessions in the last 4 weeks.",
+        "Became a lead 720 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000000BNEAY",
       "score": 0.24124513618677043,
       "reasons": [
-        "The account is not a customer yet.",
         "Last engaged 1 day ago.",
-        "Visited the website in 6 sessions in the last 4 weeks."
+        "Visited the website in 6 sessions in the last 4 weeks.",
+        "Became a lead 722 days ago."
       ]
     },
     {
       "lead_id": "00Q0000000001biEAA",
       "score": 0.23366834170854273,
       "reasons": [
-        "The account is not a customer yet.",
         "Became a lead 650 days ago.",
-        "The company has about 713 employees."
+        "The company has about 713 employees.",
+        "Last engaged 12 days ago."
       ]
     }
   ]

@@ -16,7 +16,7 @@ Lead and account scoring from model to incremental pipeline, in production and m
 - **Propensity and uplift call different accounts.** The true top lists overlap 10.3%; calling by true uplift beats calling by true propensity by $1.11M (SE $535K). Learned from data, neither beats the points rule.
 - **The feedback loop.** An uplift rule that retrains on its own calls ranks below random, partly because it learns against controls that are called later, and exploration does not fix it: 10% exploration costs $45K over eight quarters and ends at a Qini of -0.102, against -0.091 with none.
 - **Monitoring.** No monitor saw the February 2025 budget freeze (conversion falls, inputs unchanged) in more than 3% of 100 worlds. The prediction that the sequential risk monitor would catch it failed: at the size of these worlds it had no room to ring. The input drift monitor rang on a benign tracking change in 100% of worlds.
-- **Retraining.** No policy beats never retraining beyond Monte Carlo noise: the best on average, R3, adds $4K (SE $26K).
+- **Retraining.** No policy beats never retraining beyond Monte Carlo noise: the best on average, R3, adds $3K (SE $26K).
 - **Real drift.** On Bank Marketing, random splits give an AUC of 0.803; a split in time gives 0.557.
 - **In production, in CI.** The scorer runs on Kubernetes (kind) with 2 replicas: p95 149 ms at concurrency 8, 0 errors in 2,245 requests.
 
@@ -150,7 +150,7 @@ Under the uplift rule with 5% exploration, the 10% holdout gave up $25K of true 
 
 ### Monitoring a model whose labels arrive late
 
-The deployed score (S2) runs from January 2024 to December 2025 under six monitors, in 100 simulated worlds at the `mc` scale (2,000 accounts; the run took 8.1 hours on 4 workers). Each world carries one drift and has a twin without it; a monitor detects the drift when it rings in the drift world and not in the twin. The monitor settings were fixed on worlds without drift, before any drift result was read.
+The deployed score (S2) runs from January 2024 to December 2025 under six monitors, in 100 simulated worlds at the `mc` scale (2,000 accounts; the run took 7.6 hours on 4 workers). Each world carries one drift and has a twin without it; a monitor detects the drift when it rings in the drift world and not in the twin. The monitor settings were fixed on worlds without drift, before any drift result was read.
 
 | Monitor | Labels | What it watches |
 |---|---|---|
@@ -187,9 +187,9 @@ The label-free monitors ring on changes that do not hurt the model: M3 caught bo
 | Policy | When it retrains | Retrains | Sum of the true uplift of the accounts queued | Against never retraining |
 |---|---|---|---|---|
 | R0 | never | 0.0 | $957K (SE $42K) | |
-| R1 | every quarter | 8.0 | $919K (SE $36K) | -$38K (SE $35K) |
-| R2 | on an M1 or M3 alarm | 19.9 | $935K (SE $37K) | -$21K (SE $36K) |
-| R3 | on an M4 or M5 alarm | 1.6 | $961K (SE $43K) | $4K (SE $26K) |
+| R1 | every quarter | 7.0 | $928K (SE $36K) | -$28K (SE $37K) |
+| R2 | on an M1 or M3 alarm | 18.9 | $939K (SE $37K) | -$17K (SE $36K) |
+| R3 | on an M4 or M5 alarm | 1.4 | $960K (SE $42K) | $3K (SE $26K) |
 | R4 | a quarterly challenger in shadow, promoted when it beats the champion on matured labels | 0.0 | $957K (SE $42K) | $0 (SE $0) |
 
 No policy beats never retraining beyond Monte Carlo noise. R4's challenger was never promoted, so R4 is R0. Retraining every quarter (R1) or on every input alarm (R2) comes out below never retraining, within about one SE. The retrain DAG follows the best policy on average, R3: no calendar, and a retrain when the weekly report shows an M4 alarm (M5 needs label windows the weekly command does not have).
@@ -265,7 +265,7 @@ Python 3.12 with `uv sync`; generated data go to `LEADS_DATA` (default `~/data/b
 | Uplift | `python -m scripts.run_uplift` | 26 min |
 | Loop | `python -m scripts.run_loop` | 13 min |
 | Control-set diagnostic | `python -m scripts.run_loop --controls holdout --explore 0.05 0.10 0.20 --out results/loop_controls_holdout.json` | 7 min |
-| Monitoring | `python -m scripts.run_monitoring_mc --reps 100` | 486 min |
+| Monitoring | `python -m scripts.run_monitoring_mc --reps 100` | 455 min |
 | M5 diagnostic | `python -m scripts.run_m5_diagnostic --reps 10` | 2 min |
 | Bank Marketing | `python -m scripts.run_bank` | 6 min |
 | Routing grid | `python -m scripts.run_routing_grid` | 86 min |
@@ -282,7 +282,7 @@ The laptop and CI stand in for a cloud stack: see [docs/cloud_mapping.md](docs/c
 
 ## Tests
 
-187 tests (`pytest -m "not slow"` and `pytest -m slow`), plus JavaScript checks of the app.
+189 tests (`pytest -m "not slow"` and `pytest -m slow`), plus JavaScript checks of the app.
 
 ## License
 

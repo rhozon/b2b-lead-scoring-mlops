@@ -955,9 +955,9 @@
     "pt": "2.000"
   },
   "mon_hours": {
-    "value": 8.09511111111111,
-    "en": "8.1",
-    "pt": "8,1"
+    "value": 7.582750000000001,
+    "en": "7.6",
+    "pt": "7,6"
   },
   "mon_jobs": {
     "value": 4.0,
@@ -1615,79 +1615,79 @@
     "pt": "0,0"
   },
   "pol_R1_inc_arr": {
-    "value": 918764.7436648138,
-    "en": "$919K",
-    "pt": "US$ 919 mil"
+    "value": 928484.8283420769,
+    "en": "$928K",
+    "pt": "US$ 928 mil"
   },
   "pol_R1_inc_arr_mcse": {
-    "value": 36482.70768465799,
+    "value": 36253.8640354244,
     "en": "$36K",
     "pt": "US$ 36 mil"
   },
   "pol_R1_minus_r0": {
-    "value": -37897.060637176466,
-    "en": "-$38K",
-    "pt": "-US$ 38 mil"
+    "value": -28176.975959913292,
+    "en": "-$28K",
+    "pt": "-US$ 28 mil"
   },
   "pol_R1_minus_r0_mcse": {
-    "value": 34940.99806942446,
-    "en": "$35K",
-    "pt": "US$ 35 mil"
+    "value": 36609.99364880851,
+    "en": "$37K",
+    "pt": "US$ 37 mil"
   },
   "pol_R1_retrains": {
-    "value": 8.0,
-    "en": "8.0",
-    "pt": "8,0"
+    "value": 7.0,
+    "en": "7.0",
+    "pt": "7,0"
   },
   "pol_R2_inc_arr": {
-    "value": 935165.0373122761,
-    "en": "$935K",
-    "pt": "US$ 935 mil"
+    "value": 939312.5496623052,
+    "en": "$939K",
+    "pt": "US$ 939 mil"
   },
   "pol_R2_inc_arr_mcse": {
-    "value": 36501.74251915386,
+    "value": 36892.54566587105,
     "en": "$37K",
     "pt": "US$ 37 mil"
   },
   "pol_R2_minus_r0": {
-    "value": -21496.766989713895,
-    "en": "-$21K",
-    "pt": "-US$ 21 mil"
+    "value": -17349.254639685183,
+    "en": "-$17K",
+    "pt": "-US$ 17 mil"
   },
   "pol_R2_minus_r0_mcse": {
-    "value": 36033.49963037228,
+    "value": 36370.26685340008,
     "en": "$36K",
     "pt": "US$ 36 mil"
   },
   "pol_R2_retrains": {
-    "value": 19.94,
-    "en": "19.9",
-    "pt": "19,9"
+    "value": 18.9,
+    "en": "18.9",
+    "pt": "18,9"
   },
   "pol_R3_inc_arr": {
-    "value": 960764.8452409824,
-    "en": "$961K",
-    "pt": "US$ 961 mil"
+    "value": 959969.1157496033,
+    "en": "$960K",
+    "pt": "US$ 960 mil"
   },
   "pol_R3_inc_arr_mcse": {
-    "value": 42709.905358309436,
-    "en": "$43K",
-    "pt": "US$ 43 mil"
+    "value": 42498.730898336355,
+    "en": "$42K",
+    "pt": "US$ 42 mil"
   },
   "pol_R3_minus_r0": {
-    "value": 4103.040938992114,
-    "en": "$4K",
-    "pt": "US$ 4 mil"
+    "value": 3307.31144761303,
+    "en": "$3K",
+    "pt": "US$ 3 mil"
   },
   "pol_R3_minus_r0_mcse": {
-    "value": 26358.22737822636,
+    "value": 26257.05850870583,
     "en": "$26K",
     "pt": "US$ 26 mil"
   },
   "pol_R3_retrains": {
-    "value": 1.58,
-    "en": "1.6",
-    "pt": "1,6"
+    "value": 1.43,
+    "en": "1.4",
+    "pt": "1,4"
   },
   "pol_R4_inc_arr": {
     "value": 956661.80430199,
@@ -1720,12 +1720,12 @@
     "pt": "R3"
   },
   "pol_best_minus_r0": {
-    "value": 4103.040938992114,
-    "en": "$4K",
-    "pt": "US$ 4 mil"
+    "value": 3307.31144761303,
+    "en": "$3K",
+    "pt": "US$ 3 mil"
   },
   "pol_best_minus_r0_mcse": {
-    "value": 26358.22737822636,
+    "value": 26257.05850870583,
     "en": "$26K",
     "pt": "US$ 26 mil"
   },
@@ -2225,9 +2225,9 @@
     "pt": "2dd873f7f9e4"
   },
   "test_count": {
-    "value": 187.0,
-    "en": "187",
-    "pt": "187"
+    "value": 189.0,
+    "en": "189",
+    "pt": "189"
   },
   "test_count_slow": {
     "value": 2.0,
@@ -2265,9 +2265,9 @@
     "pt": "7"
   },
   "minutes_monitoring": {
-    "value": 486.0,
-    "en": "486",
-    "pt": "486"
+    "value": 455.0,
+    "en": "455",
+    "pt": "455"
   },
   "minutes_m5d": {
     "value": 2.0,

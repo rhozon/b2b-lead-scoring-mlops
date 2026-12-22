@@ -87,6 +87,16 @@ Four scores, all fitted with what was known on 2024-01-01 and judged against the
 - **A label leak found and fixed.** The first version of the lead labels dropped every snapshot of a lead with no matched account unless the lead converted later, which selects those leads on the outcome. Unmatched leads then showed a much higher label rate than matched ones, and some scored near certainty. After the fix (a test reproduces it) the S2 calibration slope went from 0.27 to 1.00 and its lift at K from 3.23 to 4.86 (the run before the fix is kept in `results/scoring_before_label_fix.json`); the table shows the fixed run.
 - **Account score.** Accounts are ranked by their best lead's score: AUC 0.620, lift at K 4.29.
 - **Value.** A two-part value model (chance of a win times deal size, from firm size and sector) sets deal size (size elasticity 0.46) but cannot rank expected ARR (Spearman 0.001 against the truth): in this world the chance of winning, not firm size, sets the order. Expected value is the score's chance times the deal size, never the value model alone.
+- **Segments for marketing.** A Gaussian mixture on firm size, engagement and the marketing points, with the number of segments chosen by BIC between 4 and 6, splits the 21,926 accounts known on 2024-01-01 into 6 profiles. They serve campaigns, not the sales queue, and no estimator reads them:
+
+| Segment | What sets it apart from the average account | Share of accounts |
+|---|---|---|
+| 1 | Low form fills, low webinar attendance | 63% |
+| 2 | High form fills, low webinar attendance, high roles engaged | 17% |
+| 3 | High webinar attendance | 13% |
+| 4 | High webinar attendance, high known contacts, high e-mail clicks | 4% |
+| 5 | High form fills, high web visits, high tracked page visits | 2% |
+| 6 | High marketing points, high tracked page visits, high web visits | 1% |
 
 ### Routing: propensity against uplift
 
@@ -129,6 +139,14 @@ The uplift rule retrains every quarter on the outcomes of the accounts it chose.
 | 20% | $1.82M | $102K | -0.093 |
 
 Exploration cost money and did not fix the learning: the Qini stays below random at every share. A diagnostic declared before it ran tested one explanation: the rule learns from called accounts against every other eligible account, and many of those controls are called in later weeks, inside their outcome window. Using only the holdout as controls (drawn at random from the list and locked out of calls for 26 weeks) raised the 8th-quarter Qini by 0.070 (SE 0.022) at 10% exploration, which supports the hypothesis, but the rule stays below random (-0.032). The holdout comes only from inside the list, so effects on explored accounts outside it are extrapolated.
+
+### The holdout: what it costs and what it can tell
+
+Under the uplift rule with 5% exploration, the 10% holdout gave up $25K of true ARR uplift a quarter, the effect its accounts would have had if called. What that buys depends on the question.
+
+- **Do calls work?** Yes, and the holdout shows it. In the first world of the uplift study, called accounts on the random rule's list opened an opportunity within 90 days 13.0 points more often than held-out ones (always-valid interval 10.2 to 15.8 points, against a base rate of 3.2%). The result was read every week, counting the accounts enrolled up to that week, each once its 90-day outcome was known. The always-valid interval (Johari et al. 2022), which may be read at every look without inflating the error, stays above zero from look 14 of 79 on; the fixed interval, valid for a single look, from look 5. At the last look the always-valid interval is 1.6 times as wide as the fixed one: that width is the price of looking every week.
+- **Which rule is better?** Not within a quarter. The points rule beat the learned uplift rule by $36K a quarter in realized ARR (SE $19K), the same order as the holdout's cost, while one quarter's holdout estimate of a rule in one world has a standard error of about $172K, 5 times that gap. At this size the holdout does not pay for itself by choosing between rules this close; what it buys quickly is knowing whether calls add anything at all.
+- **CUPED** (Deng et al. 2013), with each account's engagement in the 13 weeks before the decision as covariate, cut the variance of the outcome among held-out accounts by only 0.8% (SE 0.4%). Engagement before the call says little about whether an opportunity opens in the next 90 days, so CUPED does not shorten the holdout here.
 
 ### Monitoring a model whose labels arrive late
 

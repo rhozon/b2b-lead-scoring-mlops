@@ -75,6 +75,41 @@ def count_tests() -> dict[str, int]:
     return {"collected": run("slow or not slow"), "slow": run("slow")}
 
 
+SEGMENT_PT = {"company size": "porte", "web visits": "visitas ao site", "recent web visits": "visitas recentes ao site",
+              "pricing page views": "visitas à página de preços", "tracked page visits": "visitas a páginas rastreadas",
+              "e-mail clicks": "cliques em e-mail", "form fills": "formulários preenchidos",
+              "webinar attendance": "presença em webinars", "roles engaged": "cargos engajados",
+              "known contacts": "contatos conhecidos", "marketing points": "pontos de marketing",
+              "recent calls": "ligações recentes", "existing customers": "clientes"}
+
+
+def segment_text(description: str) -> tuple[str, str]:
+    """A segment's description without its share, in EN and PT: "High form fills, low webinar
+    attendance (17% of accounts)" gives "High form fills, low webinar attendance" and "Acima da média
+    em formulários preenchidos; abaixo em presença em webinars". An unknown measure stops the run."""
+    body = description.rsplit(" (", 1)[0]
+    if body.lower().startswith("close to the average"):
+        return body, "Perto da média em todas as medidas"
+    high: list[str] = []
+    low: list[str] = []
+    for part in body.split(", "):
+        level, label = part.split(" ", 1)
+        if label not in SEGMENT_PT:
+            raise SystemExit(f"segment measure without a PT label: {label}")
+        (high if level.lower() == "high" else low).append(SEGMENT_PT[label])
+
+    def joined(xs: list[str]) -> str:
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " e " + xs[-1]
+
+    pt = []
+    if high:
+        pt.append("acima da média em " + joined(high))
+    if low:
+        pt.append(("abaixo em " if high else "abaixo da média em ") + joined(low))
+    s = "; ".join(pt)
+    return body, s[0].upper() + s[1:]
+
+
 def detection_cell(share: float, median_days: float | None, lang: str) -> str:
     """Share of worlds where a monitor saw a drift, with the median delay in days when it did."""
     s = pct(share, lang, 0)
@@ -161,6 +196,36 @@ def collect() -> Numbers:
                 n.add(f"qini_{group}_{learner}_mcse", s["mcse"], plain(3))
         n.add("uplift_reps", u["meta"]["reps"], plain(0))
         n.add("forest_reps", u["learners"]["randomized"]["causal_forest"]["n"], plain(0))
+        # the holdout: CUPED, the always-valid interval on the first world, and what one quarter of
+        # holdout can tell apart
+        pl = u["planner"]
+        cr = pl["cuped_variance_ratio"]
+        n.add("cuped_cut", 1 - cr["mean"], pct)
+        n.add("cuped_cut_mcse", cr["mcse"], pct)
+        seq = pl["sequential_first_world"]
+        def stays_above_zero(lo: list[float]) -> int:
+            """The first look (from 1) after which the interval's lower end never falls to zero again."""
+            last_down = max((i for i, x in enumerate(lo, 1) if x <= 0), default=0)
+            return last_down + 1
+
+        end = seq[-1]
+        n.add("seq_looks", len(seq), plain(0))
+        n.add("seq_stay_av", stays_above_zero([s["lo"] for s in seq]), plain(0))
+        n.add("seq_stay_fixed", stays_above_zero([s["fixed_lo"] for s in seq]), plain(0))
+        n.add("seq_diff_end", end["diff"], points)
+        n.add("seq_lo_end", end["lo"], lambda x, lang: _num(100 * x, 1, lang))   # "10.2 to 15.8 points"
+        n.add("seq_hi_end", end["hi"], points)
+        n.add("seq_width_ratio", (end["hi"] - end["lo"]) / (end["fixed_hi"] - end["fixed_lo"]), plain(1))
+        n.add("holdout_base_rate", pl["base_rate_opp90"], pct)
+        bqr = pd.DataFrame(u["by_quarter_rows"])
+        nq = bqr.quarter.nunique()
+        gap = tot["points"] - tot["uplift"]
+        n.add("voi_gap_q", gap.mean() / nq, money)
+        n.add("voi_gap_q_mcse", gap.std(ddof=1) / len(gap) ** 0.5 / nq, money)
+        se_q = float(bqr[bqr.rule.isin(["points", "uplift"])].holdout_se.median())
+        n.add("voi_hold_se_q", se_q, money)
+        n.add("voi_se_over_gap", se_q / (gap.mean() / nq), plain(0))
+        n.add("uplift_quarters", nq, plain(0))
     if p:
         c4 = p["checks"]["4_d4_segment_calibration"]
         n.add("check4r_did", c4["did_log_oe"]["mean"], plain(3))
@@ -193,6 +258,17 @@ def collect() -> Numbers:
         n.add("value_auc", sc["value_model"]["test_auc_vs_true_arr"], plain(3))
         n.add("value_size_elasticity", sc["value_model"]["size_elasticity"], plain(2))
         n.add("train_rows_scoring", sc["meta"]["train_rows_complete"], plain(0))
+        segs = sorted(sc["segments"], key=lambda s: s["segment"])
+        total = sum(s["accounts"] for s in segs)
+        rows_en, rows_pt = [], []
+        for s in segs:
+            en, pt = segment_text(s["description"])
+            share = s["accounts"] / total
+            rows_en.append(f"| {s['segment']} | {en} | {pct(share, 'en', 0)} |")
+            rows_pt.append(f"| {s['segment']} | {pt} | {pct(share, 'pt', 0)} |")
+        n.text("seg_rows", "\n".join(rows_en), "\n".join(rows_pt))
+        n.add("seg_count", len(segs), plain(0))
+        n.add("seg_accounts", total, plain(0))
     gp = _read("grf_parity.json")
     gd = _read("grf_parity_econml2000.json")
     if gp and gd:
@@ -222,6 +298,7 @@ def collect() -> Numbers:
             tag = str(int(round(100 * float(ex))))
             n.add(f"loop_inc_arr_{tag}", sum(q["inc_arr"]["mean"] for q in block.values()), money)
             n.add(f"loop_explore_cost_{tag}", sum(q["explore_cost"]["mean"] for q in block.values()), money)
+            n.add(f"loop_holdout_cost_q_{tag}", sum(q["holdout_cost"]["mean"] for q in block.values()) / len(block), money)
             last = sorted(block)[-1]
             n.add(f"loop_qini_last_{tag}", block[last]["qini"]["mean"], plain(3))
             n.add(f"loop_qini_last_{tag}_mcse", block[last]["qini"]["mcse"], plain(3))

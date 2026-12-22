@@ -123,6 +123,13 @@ opportunity within 90 days:
 * **Value.** A two-part value model sets deal size (size elasticity {{value_size_elasticity}}) but cannot rank
   expected ARR (Spearman {{value_spearman}} against the truth): in this world the chance of winning sets the
   order, not firm size. Expected value is the score's chance times the deal size, never the value model alone.
+* **Segments for marketing.** A Gaussian mixture on firm size, engagement and the marketing points, with the
+  number of segments chosen by BIC, splits the {{seg_accounts}} accounts known on 2024-01-01 into {{seg_count}}
+  profiles. They serve campaigns, not the sales queue, and no estimator reads them.
+
+| Segment | What sets it apart from the average account | Share of accounts |
+|---|---|---|
+{{seg_rows}}
 :::
 
 ::: {.rh-section}
@@ -202,6 +209,27 @@ account, and many of those controls get called later, inside their outcome windo
 controls raised the 8th-quarter Qini by {{diag_minus_all_10}} (SE {{diag_minus_all_10_mcse}}) at 10% exploration,
 which {{diag_reading}}, but the rule stays below random ({{diag_qini_10}}). The holdout comes only from inside the
 list, so effects on explored accounts outside it are extrapolated.
+
+**What the holdout costs and what it can tell.** Under the uplift rule with 5% exploration, the 10% holdout gave up
+{{loop_holdout_cost_q_5}} of true ARR uplift a quarter, the effect its accounts would have had if called. What that
+buys depends on the question.
+
+* **Do calls work?** Yes, and the holdout shows it. In the first world of the uplift study, called accounts on the
+  random rule's list opened an opportunity within 90 days {{seq_diff_end}} more often than held-out ones
+  (always-valid interval {{seq_lo_end}} to {{seq_hi_end}}, against a base rate of {{holdout_base_rate}}). Read
+  every week, counting the accounts enrolled so far once their outcomes were known, the always-valid interval
+  (Johari et al. 2022) stays above zero from look {{seq_stay_av}} of {{seq_looks}} on, and the fixed interval,
+  valid for a single look, from look {{seq_stay_fixed}}. At the last look the always-valid interval is
+  {{seq_width_ratio}} times as wide: that width is the price of looking every week.
+* **Which rule is better?** Not within a quarter. The points rule beat the learned uplift rule by {{voi_gap_q}} a
+  quarter in realized ARR (SE {{voi_gap_q_mcse}}), the same order as the holdout's cost, while one quarter's
+  holdout estimate of a rule in one world has a standard error of about {{voi_hold_se_q}}, {{voi_se_over_gap}}
+  times that gap. At this size the holdout does not pay for itself by choosing between rules this close; what it
+  buys quickly is knowing whether calls add anything at all.
+* **CUPED** (Deng et al. 2013), with each account's engagement in the 13 weeks before the decision as covariate,
+  cut the variance of the outcome among held-out accounts by only {{cuped_cut}} (SE {{cuped_cut_mcse}}): engagement
+  before the call says little about whether an opportunity opens in the next 90 days, so CUPED does not shorten
+  the holdout here.
 :::
 
 ::: {.rh-section}

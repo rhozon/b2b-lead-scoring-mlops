@@ -27,6 +27,17 @@ def test_detection_cell_reads_share_and_median_delay():
     assert detection_cell(0.0, None, "en") == "0%"
 
 
+def test_segment_descriptions_in_both_languages():
+    from scripts.numbers import segment_text
+
+    en, pt = segment_text("High form fills, low webinar attendance, high roles engaged (17% of accounts)")
+    assert en == "High form fills, low webinar attendance, high roles engaged"
+    assert pt == "Acima da média em formulários preenchidos e cargos engajados; abaixo em presença em webinars"
+    assert segment_text("Low form fills (63% of accounts)")[1] == "Abaixo da média em formulários preenchidos"
+    with pytest.raises(SystemExit, match="mystery"):
+        segment_text("High mystery score (5% of accounts)")
+
+
 @pytest.mark.parametrize("name", ["README.md", "memo.md", "page.en.qmd", "page.pt.qmd"])
 def test_templates_have_a_number_for_every_key(name):
     import re

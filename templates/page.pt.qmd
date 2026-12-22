@@ -128,6 +128,13 @@ oportunidade em 90 dias:
   {{value_size_elasticity}}), mas não ordena a receita esperada (Spearman {{value_spearman}} contra a verdade):
   neste mundo a chance de ganhar define a ordem, não o porte. Valor esperado é a chance da nota vezes o tamanho do
   negócio, nunca o modelo de valor sozinho.
+* **Segmentos para marketing.** Uma mistura gaussiana sobre porte, engajamento e pontos de marketing, com o número
+  de segmentos escolhido pelo BIC, divide as {{seg_accounts}} contas conhecidas em 2024-01-01 em {{seg_count}}
+  perfis. Eles servem a campanhas, não à fila de vendas, e nenhum estimador os lê.
+
+| Segmento | O que o separa da conta média | Parte das contas |
+|---|---|---|
+{{seg_rows}}
 :::
 
 ::: {.rh-section}
@@ -208,6 +215,27 @@ as outras elegíveis, e muitos desses controles recebem ligação depois, dentro
 holdout como controle subiu o Qini do 8º trimestre em {{diag_minus_all_10}} (EP {{diag_minus_all_10_mcse}}) com
 exploração de 10%, o que {{diag_reading}}, mas a regra continua abaixo do acaso ({{diag_qini_10}}). O holdout sai só
 de dentro da lista, então o efeito nas contas exploradas fora dela é extrapolado.
+
+**O que o holdout custa e o que ele consegue dizer.** Na regra de uplift com 5% de exploração, o holdout de 10% abriu
+mão de {{loop_holdout_cost_q_5}} de uplift verdadeiro em ARR por trimestre, o efeito que suas contas teriam se
+fossem ligadas. O que isso compra depende da pergunta.
+
+* **Ligar funciona?** Sim, e o holdout mostra. No primeiro mundo do estudo de uplift, as contas ligadas da lista da
+  regra aleatória tiveram taxa de oportunidade em até 90 dias {{seq_diff_end}} acima das do holdout (intervalo sempre
+  válido de {{seq_lo_end}} a {{seq_hi_end}}, para uma taxa base de {{holdout_base_rate}}). Lido toda semana,
+  contando as contas inscritas até ali assim que seus desfechos eram conhecidos, o intervalo sempre válido (Johari
+  et al. 2022) fica acima de zero a partir da leitura {{seq_stay_av}} de {{seq_looks}}, e o intervalo fixo, válido
+  para uma leitura só, a partir da leitura {{seq_stay_fixed}}. Na última leitura o intervalo sempre válido é
+  {{seq_width_ratio}} vezes mais largo: essa largura é o preço de olhar toda semana.
+* **Qual regra é melhor?** Não dentro de um trimestre. A regra de pontos superou a de uplift aprendida em
+  {{voi_gap_q}} por trimestre em ARR realizado (EP {{voi_gap_q_mcse}}), da mesma ordem que o custo do holdout,
+  enquanto a estimativa do holdout de uma regra em um trimestre, num mundo, tem erro padrão de cerca de
+  {{voi_hold_se_q}}, {{voi_se_over_gap}} vezes essa diferença. Neste tamanho o holdout não se paga escolhendo entre
+  regras tão próximas; o que ele compra rápido é saber se as ligações acrescentam alguma coisa.
+* **CUPED** (Deng et al. 2013), com o engajamento de cada conta nas 13 semanas antes da decisão como covariável,
+  reduziu a variância do desfecho nas contas do holdout em só {{cuped_cut}} (EP {{cuped_cut_mcse}}): o engajamento
+  antes da ligação diz pouco sobre abrir oportunidade nos 90 dias seguintes, então o CUPED não encurta o holdout
+  aqui.
 :::
 
 ::: {.rh-section}

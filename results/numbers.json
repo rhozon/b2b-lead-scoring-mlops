@@ -419,6 +419,81 @@
     "en": "5",
     "pt": "5"
   },
+  "cuped_cut": {
+    "value": 0.008178666722696404,
+    "en": "0.8%",
+    "pt": "0,8%"
+  },
+  "cuped_cut_mcse": {
+    "value": 0.004361392074696385,
+    "en": "0.4%",
+    "pt": "0,4%"
+  },
+  "seq_looks": {
+    "value": 79.0,
+    "en": "79",
+    "pt": "79"
+  },
+  "seq_stay_av": {
+    "value": 14.0,
+    "en": "14",
+    "pt": "14"
+  },
+  "seq_stay_fixed": {
+    "value": 5.0,
+    "en": "5",
+    "pt": "5"
+  },
+  "seq_diff_end": {
+    "value": 0.12993298585256888,
+    "en": "13.0 points",
+    "pt": "13,0 pontos"
+  },
+  "seq_lo_end": {
+    "value": 0.10195932377441272,
+    "en": "10.2",
+    "pt": "10,2"
+  },
+  "seq_hi_end": {
+    "value": 0.15790664793072504,
+    "en": "15.8 points",
+    "pt": "15,8 pontos"
+  },
+  "seq_width_ratio": {
+    "value": 1.5944844403029392,
+    "en": "1.6",
+    "pt": "1,6"
+  },
+  "holdout_base_rate": {
+    "value": 0.03154008438818566,
+    "en": "3.2%",
+    "pt": "3,2%"
+  },
+  "voi_gap_q": {
+    "value": 35578.75,
+    "en": "$36K",
+    "pt": "US$ 36 mil"
+  },
+  "voi_gap_q_mcse": {
+    "value": 18871.22437620932,
+    "en": "$19K",
+    "pt": "US$ 19 mil"
+  },
+  "voi_hold_se_q": {
+    "value": 171561.38103076656,
+    "en": "$172K",
+    "pt": "US$ 172 mil"
+  },
+  "voi_se_over_gap": {
+    "value": 4.822018228036863,
+    "en": "5",
+    "pt": "5"
+  },
+  "uplift_quarters": {
+    "value": 8.0,
+    "en": "8",
+    "pt": "8"
+  },
   "check4r_did": {
     "value": -0.42531733704315283,
     "en": "-0.425",
@@ -599,6 +674,21 @@
     "en": "400,848",
     "pt": "400.848"
   },
+  "seg_rows": {
+    "value": null,
+    "en": "| 1 | Low form fills, low webinar attendance | 63% |\n| 2 | High form fills, low webinar attendance, high roles engaged | 17% |\n| 3 | High webinar attendance | 13% |\n| 4 | High webinar attendance, high known contacts, high e-mail clicks | 4% |\n| 5 | High form fills, high web visits, high tracked page visits | 2% |\n| 6 | High marketing points, high tracked page visits, high web visits | 1% |",
+    "pt": "| 1 | Abaixo da média em formulários preenchidos e presença em webinars | 63% |\n| 2 | Acima da média em formulários preenchidos e cargos engajados; abaixo em presença em webinars | 17% |\n| 3 | Acima da média em presença em webinars | 13% |\n| 4 | Acima da média em presença em webinars, contatos conhecidos e cliques em e-mail | 4% |\n| 5 | Acima da média em formulários preenchidos, visitas ao site e visitas a páginas rastreadas | 2% |\n| 6 | Acima da média em pontos de marketing, visitas a páginas rastreadas e visitas ao site | 1% |"
+  },
+  "seg_count": {
+    "value": 6.0,
+    "en": "6",
+    "pt": "6"
+  },
+  "seg_accounts": {
+    "value": 21926.0,
+    "en": "21,926",
+    "pt": "21.926"
+  },
   "parity_arr180": {
     "value": 0.559237003223326,
     "en": "0.56",
@@ -699,6 +789,11 @@
     "en": "$0",
     "pt": "US$ 0"
   },
+  "loop_holdout_cost_q_0": {
+    "value": 25634.567327681034,
+    "en": "$26K",
+    "pt": "US$ 26 mil"
+  },
   "loop_qini_last_0": {
     "value": -0.09091800691620716,
     "en": "-0.091",
@@ -718,6 +813,11 @@
     "value": 19851.432413471874,
     "en": "$20K",
     "pt": "US$ 20 mil"
+  },
+  "loop_holdout_cost_q_5": {
+    "value": 25455.715814049672,
+    "en": "$25K",
+    "pt": "US$ 25 mil"
   },
   "loop_qini_last_5": {
     "value": -0.08314230083616932,
@@ -739,6 +839,11 @@
     "en": "$45K",
     "pt": "US$ 45 mil"
   },
+  "loop_holdout_cost_q_10": {
+    "value": 22900.337230531197,
+    "en": "$23K",
+    "pt": "US$ 23 mil"
+  },
   "loop_qini_last_10": {
     "value": -0.10192498374119427,
     "en": "-0.102",
@@ -758,6 +863,11 @@
     "value": 102265.45079933715,
     "en": "$102K",
     "pt": "US$ 102 mil"
+  },
+  "loop_holdout_cost_q_20": {
+    "value": 21346.340930210405,
+    "en": "$21K",
+    "pt": "US$ 21 mil"
   },
   "loop_qini_last_20": {
     "value": -0.09259665786501002,

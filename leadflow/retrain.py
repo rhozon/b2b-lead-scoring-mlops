@@ -9,7 +9,9 @@
 | R4 | a challenger trained each quarter runs in shadow and is promoted only when it beats the
 |    | champion on matured labels |
 
-Alarm-driven policies wait `min_gap_days` after a retrain before acting on a new alarm.
+The model deployed at the start counts as the latest retrain, so no policy refits on the day it was
+deployed. Alarm-driven policies wait `min_gap_days` after a retrain, or after the deployment, before
+acting on a new alarm.
 """
 from __future__ import annotations
 
@@ -36,6 +38,10 @@ class RetrainPolicy:
     challenger: bool = False
     min_gap_days: int = 28
     last: date | None = None
+
+    def start(self, deployed: date) -> None:
+        """A model trained on `deployed` goes into force: it counts as the latest retrain."""
+        self.last = deployed
 
     def decide(self, states: list[MonitorState], day: date) -> Decision:
         if self.challenger:
@@ -397,6 +403,7 @@ def policy_run(wd: WorldData, policy: RetrainPolicy, seed: int, trace: list[dict
     policy's decisions, the true ARR uplift of the weekly queue that model would build, and the
     minutes spent fitting. With `trace`, each week that retrains or promotes is appended to it."""
     dep = deploy(wd, PROD[0], seed)
+    policy.start(dep.deployed)
     minutes, n_retrain, n_fit, inc = dep.fit_seconds / 60, 0, 1, 0.0
     chal: Deployed | None = None
     for d in wd.prod:

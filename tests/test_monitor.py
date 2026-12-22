@@ -118,6 +118,31 @@ def test_retrain_policies_decide():
     assert pol["R4"].decide([st("challenger", True)], D) == "promote_challenger"
 
 
+def test_deployment_counts_as_the_latest_retrain(monkeypatch):
+    """No policy refits on the day the first model was deployed: the quarterly policy starts with the
+    next quarter and an alarm policy waits its minimum gap from the deployment, as after any retrain."""
+    from datetime import timedelta
+
+    import leadflow.retrain as rt
+    from leadflow.monitor import MonitorState
+
+    class FakeWorld:
+        prod = [rt.PROD[0] + timedelta(weeks=i) for i in range(104)]
+
+    monkeypatch.setattr(rt, "deploy", lambda wd, day, seed: rt.Deployed(model=None, deployed=day, fit_seconds=0.0))
+    monkeypatch.setattr(rt, "weekly_states", lambda wd, dep, day: [MonitorState("m1", day, 1.0, True, "alarm")])
+    monkeypatch.setattr(rt, "_queue_value", lambda wd, dep, day: 0.0)
+    runs = {}
+    for name in ("R1", "R2"):
+        trace: list[dict] = []
+        runs[name] = (rt.policy_run(FakeWorld(), POLICIES[name](), seed=1, trace=trace), [e["week"] for e in trace])
+    r1, weeks1 = runs["R1"]
+    assert str(rt.PROD[0]) not in weeks1 and weeks1[0] == "2024-04-01"
+    assert r1["n_retrain"] == 7                                       # Apr, Jul, Oct 2024; Jan to Oct 2025
+    r2, weeks2 = runs["R2"]
+    assert weeks2[0] == str(rt.PROD[0] + timedelta(days=28))         # the alarm rings from day one
+
+
 def test_detection_delay_counts_only_alarms_the_null_twin_lacks():
     from leadflow.retrain import excess_delay
 

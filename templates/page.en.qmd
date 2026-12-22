@@ -128,7 +128,7 @@ opportunity within 90 days:
   profiles. They serve campaigns, not the sales queue, and no estimator reads them.
 
 | Segment | What sets it apart from the average account | Share of accounts |
-|---|---|---|
+|----|--------------------------|--------|
 {{seg_rows}}
 :::
 

@@ -133,7 +133,7 @@ oportunidade em 90 dias:
   perfis. Eles servem a campanhas, não à fila de vendas, e nenhum estimador os lê.
 
 | Segmento | O que o separa da conta média | Parte das contas |
-|---|---|---|
+|----|--------------------------|--------|
 {{seg_rows}}
 :::
 

@@ -7,6 +7,7 @@ on:
     paths:
       - orchestration/kfp/**
       - scripts/ci_kfp_run.py
+      - Dockerfile
       - .github/workflows/kubeflow.yml
   workflow_dispatch:
 

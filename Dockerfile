@@ -19,6 +19,7 @@ WORKDIR /app
 COPY configs/ configs/
 COPY public/susb_firms.csv public/susb_firms.csv
 COPY leadflow/ leadflow/
+COPY warehouse/models/staging/ warehouse/models/staging/
 COPY model/ model/
 ENV PATH=/venv/bin:$PATH \
     PYTHONPATH=/app \

@@ -236,3 +236,39 @@ def test_kfp_report_reads_steps_and_flags_a_missing_or_extra_retrain():
     assert problems(quiet, "SUCCEEDED", both) == [] and problems(forced, "SUCCEEDED", {**both, "retrain": {}}) == []
     assert problems(quiet, "SUCCEEDED", {**both, "retrain": {}}) and problems(forced, "SUCCEEDED", both)
     assert problems(quiet, "FAILED", both) == ["run state FAILED"]
+
+
+def test_the_files_the_image_copies_are_enough_for_the_batch_tasks(tmp_path, tiny_export, tiny_scorer):
+    """The daily task run from a folder with only what the Dockerfile copies, as the CronJob and the
+    Kubeflow components run it: a file the package reads and the image lacks fails here."""
+    import os
+    import re
+    import shutil
+    import subprocess
+    import sys
+
+    from leadflow.scorer import save_scorer
+    from leadflow.world import write_raw
+
+    allowed = [ln[1:].rstrip("/") for ln in (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
+               if ln.startswith("!")]
+    app = tmp_path / "app"
+    for src in re.findall(r"^COPY (?!--from)(\S+) ", (ROOT / "Dockerfile").read_text(encoding="utf-8"), re.M):
+        src = src.rstrip("/")
+        assert src in allowed, f"{src} is copied by the Dockerfile and left out by .dockerignore"
+        if src in ("model", "deploy/requirements-image.txt"):
+            continue
+        dst = app / src
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if (ROOT / src).is_dir():
+            shutil.copytree(ROOT / src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+        else:
+            shutil.copy(ROOT / src, dst)
+    save_scorer(tiny_scorer, tmp_path / "model")
+    write_raw(tiny_export[0], tmp_path / "raw")
+    env = {**os.environ, "PYTHONPATH": str(app), "LEADS_MODEL_DIR": str(tmp_path / "model"),
+           "LEADS_RAW": str(tmp_path / "raw"), "LEADS_OUT": str(tmp_path / "runs")}
+    r = subprocess.run([sys.executable, "-m", "leadflow.cli", "daily", "--date", "2024-03-04", "--scale", "tiny",
+                        "--seed", "8"], cwd=app, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    assert (tmp_path / "runs" / "queue_2024-03-04.csv").exists()

@@ -2,6 +2,7 @@
 !configs/
 !public/susb_firms.csv
 !leadflow/
+!warehouse/models/staging/
 !model/
 !deploy/requirements-image.txt
 **/__pycache__

@@ -14,10 +14,11 @@ and the Kubeflow components are thin wrappers that call them; a test parses both
 they call the same functions. The Airflow tasks use `ExternalPythonOperator` (a `PythonOperator` that runs
 the callable in another interpreter) pointed at the project's locked environment, so Airflow's constraints
 file never pins the model's libraries. CI runs `airflow dags test` on each DAG with Airflow 2.10 installed
-from its constraints file, and compiles the Kubeflow pipeline.
+from its constraints file, and compiles the Kubeflow pipeline; a separate workflow runs it on Kubeflow Pipelines in a kind cluster.
 
 ## Consequences
 
 - The same command works by hand, in a CronJob, in Airflow and in Kubeflow.
-- The Kubeflow pipeline is compiled in CI; whether it also ran on a cluster is stated in the README.
+- Running the pipeline in the image showed two gaps the scoring service never touches: the staging SQL and
+  statsmodels were missing, so the CronJob would have failed too. Tests now check the image's files and libraries.
 - Two environments on an Airflow worker (Airflow's and the project's) are the price of not mixing pins.

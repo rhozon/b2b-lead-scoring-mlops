@@ -84,10 +84,10 @@ cada decisão de retreino; e um planejador de holdout.
 
 ```{=html}
 <link rel="stylesheet" href="../../assets/case32/sim.css?v=1">
-<div id="lsm-app" data-src="../../assets/case32/data.json?v=2"></div>
+<div id="lsm-app" data-src="../../assets/case32/data.json?v=3"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../../assets/case32/core.js?v=1"></script>
-<script src="../../assets/case32/sim.js?v=2"></script>
+<script src="../../assets/case32/sim.js?v=3"></script>
 ```
 :::
 
@@ -249,7 +249,7 @@ por versão; a imagem o serve com FastAPI.
 |---|---|
 | Lint, tipos, testes unitários e de integração; build e frescor das fontes no dbt num mundo piloto | GitHub Actions, a cada push |
 | Airflow 2.10: `airflow dags test` em cada DAG | GitHub Actions |
-| Pipeline do Kubeflow | **compilado, não executado** (nenhum cluster Kubeflow o rodou) |
+| Pipeline do Kubeflow, no Kubeflow Pipelines 2.18.3 (kind) com um mundo pequeno | GitHub Actions ([execução](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/52139117828)): duas execuções concluídas, uma sem alarme (o retreino foi pulado) e uma com o retreino pedido à mão, cujo desafiante o portão rejeitou |
 | Imagem Docker no Kubernetes (kind) com {{ci_replicas}} réplicas e autoescala | GitHub Actions ([execução]({{ci_run}})): {{ci_requests}} requisições em {{ci_duration}} com concorrência {{ci_concurrency}}, {{ci_errors}} erros, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
 | Portão de promoção, execução manual | GitHub Actions ([execução](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50854859025)): numa execução manual o portão rejeitou o desafiante e falhou sua checagem |
 | Treino, registro, publicação | notebook |
@@ -390,7 +390,8 @@ checagens revistas foram escolhidas depois dos erros; nada no mundo foi ajustado
 * A fila diária não guarda memória entre rodadas: o intervalo de 13 semanas depois de uma ligação e a trava de 26
   semanas de uma conta do holdout, que o simulador aplica, pedem um campo no CRM numa implantação real.
 * A Bank Marketing não tem contato ao acaso, então nenhum uplift é estimado nela.
-* O Kubernetes rodou no kind dentro do CI, não num cluster de nuvem; o Kubeflow foi compilado, não executado.
+* O Kubernetes e o Kubeflow rodaram no kind dentro do CI, não num cluster de nuvem; as execuções do Kubeflow usaram
+  um mundo pequeno, e o retreino nelas foi pedido à mão, não por um alarme.
 :::
 
 ::: {.rh-section}

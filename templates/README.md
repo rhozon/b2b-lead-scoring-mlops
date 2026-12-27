@@ -59,7 +59,7 @@ Orchestration is a set of plain task functions behind `leadflow.cli`; the Airflo
 | Lint (ruff), types (mypy), unit and integration tests | GitHub Actions, every push (`ci`) | `.github/workflows/ci.yml` |
 | dbt build and source freshness on a pilot world; legacy against randomized uplift data on four pilot worlds | GitHub Actions (`ci`, slow steps) | same workflow |
 | Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions (`orchestration` job) | same workflow |
-| Kubeflow pipeline | **compiled, not executed**: compiled to YAML in CI; no Kubeflow cluster ran it | same workflow |
+| Kubeflow pipeline, on Kubeflow Pipelines 2.18.3 | GitHub Actions (`kubeflow`), on a kind cluster, with a tiny world baked into the image | [`kubeflow` run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/52139117828): two runs succeeded. In a week with no alarm the monitors and the daily scoring ran and the retrain was skipped; with the retrain asked by hand (`force_retrain`) it ran too, and the gate rejected its challenger (calibration slope 1.46, outside 0.8 to 1.2). No monitor asked for a retrain in either week; no CRM write-back. Report in `results/ci_kfp.json` |
 | Docker image; Kubernetes on kind with {{ci_replicas}} replicas and an autoscaler; smoke and load test | GitHub Actions ([`deploy` run]({{ci_run}})) | smoke test: {{ci_smoke_scored}} leads scored, {{ci_smoke_warnings}} with warnings; load test: {{ci_requests}} requests in {{ci_duration}} at concurrency {{ci_concurrency}} through `kubectl port-forward`, {{ci_errors}} errors, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms; image `sha256:{{ci_image}}`; report in `results/ci_deploy.json` |
 | Promotion gate | GitHub Actions (`promote`), run by hand | [`promote` run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50854859025): a manual run of the gate compared challenger v2 with champion v1 on CI's pilot world, rejected v2 and failed its check; report in `results/ci_promotion.json`. On a pull request that changes `deploy/champion.yaml` the same gate comments its report |
 | Training, MLflow registry, model release | laptop; the model zip is the GitHub Release asset `model-v1`, pinned in `deploy/champion.yaml` | [release model-v1](https://github.com/rhozon/b2b-lead-scoring-mlops/releases/tag/model-v1) |
@@ -245,7 +245,7 @@ Revealed here, after the results:
 - The daily queue draws the holdout and exploration as the simulator does but keeps no memory between runs: the simulator's 13-week cool-down after a call and 26-week lock of a holdout account need a CRM field in a real deployment.
 - The control-set diagnostic draws controls only from the list's holdout, so effects on explored accounts outside the list are extrapolated.
 - A promotion gate that compares two models on one world is fragile: the same challenger passed the gate on the laptop's full world and failed it on CI's pilot world. A gate needs a margin, or several worlds or weeks.
-- Kubeflow was compiled, not executed; Kubernetes ran on kind inside CI, not on a cloud cluster.
+- Kubernetes and Kubeflow ran on kind inside CI, not on a cloud cluster. The Kubeflow runs used a tiny world, and their retrain was asked by hand, not by an alarm.
 
 ## Reproduce
 

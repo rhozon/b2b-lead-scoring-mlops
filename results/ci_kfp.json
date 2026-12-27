@@ -1,0 +1,112 @@
+{
+  "run": "https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/52139117828",
+  "commit": "1111e98e60f251af0c0b0524f432b712057876f1",
+  "kfp": "2.18.3",
+  "world": "tiny-seed8",
+  "runs": [
+    {
+      "name": "week-without-alarm",
+      "day": "2024-03-04",
+      "force_retrain": false,
+      "run_id": "1c730e61-f245-4e3e-8d93-f09bcc8ac463",
+      "state": "SUCCEEDED",
+      "steps": {
+        "weekly-monitor": {
+          "state": "SUCCEEDED",
+          "seconds": 20.0
+        },
+        "daily": {
+          "state": "SUCCEEDED",
+          "seconds": 10.0
+        }
+      },
+      "results": {
+        "daily": {
+          "date": "2024-03-04",
+          "model_version": "tiny-seed8",
+          "leads_scored": 519,
+          "leads_with_warnings": 126,
+          "accounts": 342,
+          "queue_rows": 6,
+          "queue_arms": {
+            "call": 5,
+            "holdout": 1
+          },
+          "write_back": {
+            "skipped": "no CRM url"
+          },
+          "scores": "/data/runs/scores_2024-03-04.parquet",
+          "queue": "/data/runs/queue_2024-03-04.csv",
+          "seconds": 0.3
+        },
+        "weekly-monitor": {
+          "report": "/data/runs/monitor_2024-03-04.json",
+          "alarms": [],
+          "retrain": false,
+          "forced": false
+        }
+      },
+      "problems": []
+    },
+    {
+      "name": "retrain-by-hand",
+      "day": "2024-07-01",
+      "force_retrain": true,
+      "run_id": "eeaddc85-f31c-4b8c-9c49-16f1d052e871",
+      "state": "SUCCEEDED",
+      "steps": {
+        "retrain": {
+          "state": "SUCCEEDED",
+          "seconds": 20.0
+        },
+        "daily": {
+          "state": "SUCCEEDED",
+          "seconds": 10.0
+        },
+        "weekly-monitor": {
+          "state": "SUCCEEDED",
+          "seconds": 10.0
+        }
+      },
+      "results": {
+        "retrain": {
+          "report": "/data/runs/promotion_2024-07-01.json",
+          "gate": {
+            "passed": false,
+            "reasons": [
+              "calibration slope 1.460 is outside [0.8, 1.2]"
+            ]
+          },
+          "version": null
+        },
+        "daily": {
+          "date": "2024-07-01",
+          "model_version": "tiny-seed8",
+          "leads_scored": 530,
+          "leads_with_warnings": 124,
+          "accounts": 350,
+          "queue_rows": 6,
+          "queue_arms": {
+            "call": 5,
+            "holdout": 1
+          },
+          "write_back": {
+            "skipped": "no CRM url"
+          },
+          "scores": "/data/runs/scores_2024-07-01.parquet",
+          "queue": "/data/runs/queue_2024-07-01.csv",
+          "seconds": 0.2
+        },
+        "weekly-monitor": {
+          "report": "/data/runs/monitor_2024-07-01.json",
+          "alarms": [
+            "m1"
+          ],
+          "retrain": false,
+          "forced": true
+        }
+      },
+      "problems": []
+    }
+  ]
+}

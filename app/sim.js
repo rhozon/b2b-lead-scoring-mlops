@@ -49,7 +49,7 @@
       cards: ['Semanas inscrevendo', 'Semanas até a resposta (com maturação)', 'Contas em holdout no total', 'Contas ligadas no total'],
       axH: 'Parcela em holdout', axW: 'Semanas até a resposta',
       say: 'Quantas semanas um holdout precisa para enxergar o efeito com 80% de poder e alfa de 5% bilateral, mais o tempo para o resultado amadurecer. Holdout maior responde mais cedo, mas cada conta em holdout é uma ligação a menos naquela semana.' },
-    a: { legend: ['rodou na integração contínua', 'roda localmente', 'compilado, não executado'],
+    a: { legend: ['rodou na integração contínua', 'roda localmente'],
       cards: ['Versão do modelo no deploy', 'Imagem (ID)', 'Latência p50 / p95', 'Requisições / erros na carga', 'Teste de fumaça'],
       h: ['Parte', 'Onde rodou', 'Evidência'], ci: 'integração contínua', local: 'localmente', compiled: 'compilado, não executado', pending: 'ainda não',
       rows: ['Testes unitários e dbt', 'DAGs do Airflow (dags test)', 'Pipeline do Kubeflow', 'Imagem Docker, kind, fumaça e carga', 'Portão de promoção, execução manual', 'Estudos de simulação'],
@@ -92,7 +92,7 @@
       cards: ['Weeks enrolling', 'Weeks to the answer (with maturity)', 'Held-out accounts in all', 'Called accounts in all'],
       axH: 'Share held out', axW: 'Weeks to the answer',
       say: 'How many weeks a holdout needs to see the effect with 80% power at a two-sided 5% alpha, plus the time the outcome takes to mature. A larger holdout answers sooner, but each held-out account is one call fewer that week.' },
-    a: { legend: ['ran in continuous integration', 'runs locally', 'compiled, not executed'],
+    a: { legend: ['ran in continuous integration', 'runs locally'],
       cards: ['Model version in the deploy', 'Image (ID)', 'Latency p50 / p95', 'Requests / errors under load', 'Smoke test'],
       h: ['Part', 'Where it ran', 'Evidence'], ci: 'continuous integration', local: 'locally', compiled: 'compiled, not executed', pending: 'not yet',
       rows: ['Unit tests and dbt', 'Airflow DAGs (dags test)', 'Kubeflow pipeline', 'Docker image, kind, smoke and load', 'Promotion gate, manual run', 'Simulation studies'],
@@ -384,7 +384,7 @@
     s += svgBox(750, 150, 140, 70, 'box', P ? ['Volta ao CRM', 'nota, razões,', 'avisos'] : ['Back to the CRM', 'score, reasons,', 'warnings']);
     s += arrow(820, 100, 820, 148);
     s += svgBox(200, 150, 220, 70, 'ci', P ? ['Airflow', 'diário, semanal, retreino', '(dags test na CI)'] : ['Airflow', 'daily, weekly, retrain', '(dags test in CI)']);
-    s += svgBox(440, 150, 220, 70, 'compiled', P ? ['Kubeflow', 'mesmo ciclo semanal', '(compilado, não executado)'] : ['Kubeflow', 'same weekly cycle', '(compiled, not executed)']);
+    s += svgBox(440, 150, 220, 70, 'ci', P ? ['Kubeflow', 'mesmo ciclo semanal', '(2 execuções na CI)'] : ['Kubeflow', 'same weekly cycle', '(2 runs in CI)']);
     s += svgBox(300, 260, 260, 60, 'box', P ? ['Funções de tarefa', 'leadflow.cli run_*'] : ['Task functions', 'leadflow.cli run_*']);
     s += arrow(310, 220, 380, 258) + arrow(550, 220, 480, 258);
     s += svgBox(10, 260, 250, 70, 'box', P ? ['Monitores M1 a M6', 'semanais, rótulos atrasados'] : ['Monitors M1 to M6', 'weekly, delayed labels']);
@@ -399,7 +399,7 @@
     var t = T.a, c = d.ci || {};
     box.appendChild(el('div', null, archSvg()));
     var lg = el('div', 'lsm-legend');
-    [['rgba(0,120,90,.25)', t.legend[0]], ['rgba(29,95,176,.2)', t.legend[1]], ['rgba(127,127,127,.25)', t.legend[2]]].forEach(function (x) {
+    [['rgba(0,120,90,.25)', t.legend[0]], ['rgba(29,95,176,.2)', t.legend[1]]].forEach(function (x) {
       var s = el('span'), i = el('i'); i.style.background = x[0]; s.appendChild(i); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s);
     });
     box.appendChild(lg);
@@ -413,7 +413,7 @@
     box.appendChild(table(t.h, [
       [esc(t.rows[0]), esc(t.ci), link(c.ci_run)],
       [esc(t.rows[1]), esc(t.ci), link(c.ci_run)],
-      [esc(t.rows[2]), esc(c.kfp_executed ? t.ci : t.compiled), link(c.ci_run)],
+      [esc(t.rows[2]), esc(c.kfp_executed ? t.ci : t.compiled), link(c.kfp_run)],
       [esc(t.rows[3]), esc(c.deploy_run ? t.ci : t.pending), link(c.deploy_run)],
       [esc(t.rows[4]), esc(c.promote_pr ? t.ci : t.pending), link(c.promote_pr)],
       [esc(t.rows[5]), esc(t.local), NA]]));

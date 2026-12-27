@@ -13,7 +13,8 @@ Two blocks are computed here (and kept in LEADS_DATA/app/, so a rerun only rebui
   of the monitoring study).
 
 The funnel, the routing grid and the monitoring study come from results/; a study that has not run
-leaves its block null.
+leaves its block null. Whether the Kubeflow pipeline ran on a cluster is read from results/ci_kfp.json,
+the report of the kubeflow workflow.
 """
 from __future__ import annotations
 
@@ -62,6 +63,15 @@ def compute_timeline() -> dict:
     return timeline(*TIMELINE)
 
 
+def kfp_block(path: Path) -> dict:
+    """The Kubeflow run for the architecture tab: executed only when every run in the report succeeded."""
+    if not path.exists():
+        return {"kfp_executed": False, "kfp_run": None}
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    done = bool(rep["runs"]) and all(r["state"] == "SUCCEEDED" and not r["problems"] for r in rep["runs"])
+    return {"kfp_executed": done, "kfp_run": rep["run"]}
+
+
 def _cached(path: Path, make, recompute: bool) -> dict:
     if path.exists() and not recompute:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -86,7 +96,9 @@ def main(argv: list[str] | None = None) -> None:
     queue = _cached(folder / "queue.json", lambda: compute_queue(args.jobs), args.recompute)
     tl = _cached(folder / "timeline.json", compute_timeline, args.recompute)
     report = json.loads(args.deploy_report.read_text(encoding="utf-8")) if args.deploy_report else None
-    size = export(args.out, build(ROOT, queue, tl, report, args.ci_run, args.promote_pr))
+    data = build(ROOT, queue, tl, report, args.ci_run, args.promote_pr)
+    data["ci"].update(kfp_block(ROOT / "results" / "ci_kfp.json"))
+    size = export(args.out, data)
     print(json.dumps({"out": str(args.out), "bytes": size, "queue_seconds": queue.get("seconds"),
                       "timeline_seconds": tl.get("seconds")}))
 

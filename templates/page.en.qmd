@@ -81,10 +81,10 @@ and a holdout planner.
 
 ```{=html}
 <link rel="stylesheet" href="../assets/case32/sim.css?v=1">
-<div id="lsm-app" data-src="../assets/case32/data.json?v=2"></div>
+<div id="lsm-app" data-src="../assets/case32/data.json?v=3"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../assets/case32/core.js?v=1"></script>
-<script src="../assets/case32/sim.js?v=2"></script>
+<script src="../assets/case32/sim.js?v=3"></script>
 ```
 :::
 
@@ -243,7 +243,7 @@ serves it with FastAPI.
 |---|---|
 | Lint, types, unit and integration tests; dbt build and source freshness on a pilot world | GitHub Actions, every push |
 | Airflow 2.10: `airflow dags test` on each DAG | GitHub Actions |
-| Kubeflow pipeline | **compiled, not executed** (no Kubeflow cluster ran it) |
+| Kubeflow pipeline, on Kubeflow Pipelines 2.18.3 (kind) with a tiny world | GitHub Actions ([run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/52139117828)): two runs succeeded, one with no alarm (the retrain was skipped) and one with the retrain asked by hand, whose challenger the gate rejected |
 | Docker image on Kubernetes (kind) with {{ci_replicas}} replicas and an autoscaler | GitHub Actions ([run]({{ci_run}})): {{ci_requests}} requests in {{ci_duration}} at concurrency {{ci_concurrency}}, {{ci_errors}} errors, p50 {{ci_p50}} ms, p95 {{ci_p95}} ms, p99 {{ci_p99}} ms |
 | Promotion gate, run by hand | GitHub Actions ([run](https://github.com/rhozon/b2b-lead-scoring-mlops/actions/runs/50854859025)): a manual run of the gate rejected the challenger and failed its check |
 | Training, registry, release | laptop |
@@ -376,7 +376,8 @@ checks were chosen after the misses; nothing in the world was tuned.
 * The daily queue keeps no memory between runs: the simulator's 13-week cool-down after a call and 26-week lock of
   a holdout account need a CRM field in a real deployment.
 * Bank Marketing has no random contact, so no uplift is estimated on it.
-* Kubernetes ran on kind inside CI, not on a cloud cluster; Kubeflow was compiled, not executed.
+* Kubernetes and Kubeflow ran on kind inside CI, not on a cloud cluster; the Kubeflow runs used a tiny world, and
+  their retrain was asked by hand, not by an alarm.
 :::
 
 ::: {.rh-section}

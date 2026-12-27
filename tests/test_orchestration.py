@@ -158,7 +158,7 @@ def test_workflows_pin_actions_by_commit_and_state_their_permissions():
     import yaml
 
     files = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
-    assert len(files) == 3
+    assert len(files) == 4
     for path in files:
         text = path.read_text(encoding="utf-8")
         uses = re.findall(r"uses:\s*(.+)", text)
@@ -218,3 +218,21 @@ def test_no_pinned_asset_is_unpickled_before_its_sha256_is_checked(tmp_path, mon
         deploy.main(["--pin", str(pin), "--out", str(tmp_path / "out")])
     with pytest.raises(SystemExit, match="sha256"):
         gate.main(["--base", str(pin), "--pin", str(pin), "--out", str(tmp_path / "promotion")])
+
+
+def test_kfp_report_reads_steps_and_flags_a_missing_or_extra_retrain():
+    from datetime import datetime
+
+    from scripts.ci_kfp_run import RUNS, printed_results, problems, step_rows
+
+    t0, t1 = datetime(2026, 12, 27, 12, 0, 0), datetime(2026, 12, 27, 12, 0, 42)
+    rows = step_rows([{"display_name": "daily", "state": "SUCCEEDED", "start_time": t0, "end_time": t1},
+                      {"display_name": "daily-driver", "state": "SUCCEEDED", "start_time": t0, "end_time": t1},
+                      {"display_name": "retrain", "state": "SKIPPED"}])
+    assert rows == {"daily": {"state": "SUCCEEDED", "seconds": 42.0}, "retrain": {"state": "SKIPPED", "seconds": None}}
+    assert printed_results('time="x"\n[KFP Executor] RESULT {"alarms": []}\nother') == [{"alarms": []}]
+    quiet, forced = RUNS
+    both: dict = {"weekly-monitor": {}, "daily": {}}
+    assert problems(quiet, "SUCCEEDED", both) == [] and problems(forced, "SUCCEEDED", {**both, "retrain": {}}) == []
+    assert problems(quiet, "SUCCEEDED", {**both, "retrain": {}}) and problems(forced, "SUCCEEDED", both)
+    assert problems(quiet, "FAILED", both) == ["run state FAILED"]

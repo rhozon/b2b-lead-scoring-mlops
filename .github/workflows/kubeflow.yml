@@ -1,0 +1,78 @@
+name: kubeflow
+
+# Install Kubeflow Pipelines on a kind cluster and run the weekly pipeline there twice, on a tiny
+# world: a week with no alarm (the retrain step is skipped) and a retrain asked by hand.
+on:
+  push:
+    paths:
+      - orchestration/kfp/**
+      - scripts/ci_kfp_run.py
+      - .github/workflows/kubeflow.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      LEADS_DATA: ${{ github.workspace }}/../leads-data
+      KFP_VERSION: "2.18.3"
+      LEADS_IMAGE: lead-scorer-kfp:ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked --python 3.12
+      - name: Tiny world and its model
+        run: |
+          uv run python -m scripts.world --scale tiny --seed 8 --out "$LEADS_DATA/raw/tiny-seed8"
+          uv run python -m scripts.ci_registry_from_pin --tiny --out model
+      - name: Images
+        run: |
+          docker build -t lead-scorer:ci .
+          docker build -t "$LEADS_IMAGE" --build-arg KFP_VERSION="$KFP_VERSION" -f orchestration/kfp/Dockerfile "$LEADS_DATA"
+      - name: Compile the pipeline
+        run: |
+          uv venv --python 3.12 ../kfp-venv
+          uv pip install --python ../kfp-venv/bin/python "kfp==$KFP_VERSION"
+          ../kfp-venv/bin/python orchestration/kfp/pipeline.py --compile kfp_pipeline.yaml
+      - name: kind cluster
+        uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1.14.0
+        with:
+          cluster_name: leads
+      - name: Kubeflow Pipelines
+        run: |
+          kind load docker-image "$LEADS_IMAGE" --name leads
+          BASE=github.com/kubeflow/pipelines/manifests/kustomize
+          kubectl apply -k "$BASE/cluster-scoped-resources?ref=$KFP_VERSION"
+          kubectl wait --for=condition=established --timeout=60s crd/applications.app.k8s.io
+          kubectl apply -k "$BASE/env/platform-agnostic?ref=$KFP_VERSION"
+          kubectl -n kubeflow wait --for=condition=Available deployment --all --timeout=900s
+      - name: Run the pipeline twice
+        run: |
+          kubectl -n kubeflow port-forward svc/ml-pipeline 8888:8888 > port-forward.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS localhost:8888/apis/v2beta1/healthz && break; sleep 5; done
+          ../kfp-venv/bin/python -m scripts.ci_kfp_run --package kfp_pipeline.yaml --out kfp_report.json
+      - name: Cluster state
+        if: always()
+        run: |
+          kubectl -n kubeflow get pods -o wide || true
+          kubectl -n kubeflow get events --sort-by=.lastTimestamp | tail -40 || true
+          for p in $(kubectl -n kubeflow get pods -l pipeline/runid -o name); do
+            echo "== $p"; kubectl -n kubeflow logs "$p" --all-containers --tail=60 || true
+          done > pipeline_pods.log 2>&1
+          df -h / | tail -1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: kfp_report
+          path: |
+            kfp_report.json
+            kfp_pipeline.yaml
+            pipeline_pods.log

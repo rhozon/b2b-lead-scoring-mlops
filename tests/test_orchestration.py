@@ -272,3 +272,23 @@ def test_the_files_the_image_copies_are_enough_for_the_batch_tasks(tmp_path, tin
                         "--seed", "8"], cwd=app, env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-800:]
     assert (tmp_path / "runs" / "queue_2024-03-04.csv").exists()
+
+
+def test_the_image_installs_every_library_the_package_imports():
+    """Imports inside functions count: the promotion gate, for one, imports statsmodels only when it runs.
+    MLflow and EconML stay out on purpose: the image carries its model and never opens a registry, and
+    only the uplift study uses EconML."""
+    import sys
+
+    distribution = {"sklearn": "scikit-learn", "yaml": "pyyaml"}
+    pins = {ln.split("==")[0].strip() for ln in (ROOT / "deploy" / "requirements-image.txt").read_text().splitlines()
+            if "==" in ln}
+    used: dict[str, set[str]] = {}
+    for path in sorted((ROOT / "leadflow").rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                     else [node.module or ""] if isinstance(node, ast.ImportFrom) and node.level == 0 else [])
+            for top in {n.split(".")[0] for n in names} - set(sys.stdlib_module_names) - {"leadflow"}:
+                used.setdefault(distribution.get(top, top), set()).add(path.name)
+    missing = {lib: sorted(files) for lib, files in used.items() if lib not in pins | {"mlflow", "econml"}}
+    assert not missing, missing

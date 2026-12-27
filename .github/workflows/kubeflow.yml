@@ -8,6 +8,7 @@ on:
       - orchestration/kfp/**
       - scripts/ci_kfp_run.py
       - Dockerfile
+      - deploy/requirements-image.txt
       - .github/workflows/kubeflow.yml
   workflow_dispatch:
 
